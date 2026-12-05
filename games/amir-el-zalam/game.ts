@@ -151,7 +151,7 @@ export const nextRoleReveal = (state: AmirGameState): AmirGameState => {
     return {
       ...state,
       currentRevealIndex: 0,
-      phase: "mafia",
+      phase: "ready",
     }
   }
 

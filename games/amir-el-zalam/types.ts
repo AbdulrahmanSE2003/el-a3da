@@ -5,6 +5,7 @@ export type AmirEliminationReason = "killed" | "voted" | "exposed"
 export type AmirPhase =
   | "setup"
   | "role-reveal"
+  | "ready"
   | "mafia"
   | "police"
   | "doctor"

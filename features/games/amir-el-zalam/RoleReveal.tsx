@@ -1,6 +1,6 @@
 "use client"
 
-import { Eye, EyeOff } from "lucide-react"
+import { Eye } from "lucide-react"
 import { useState } from "react"
 
 import { revealNextPlayer } from "@/games/amir-el-zalam"
@@ -41,7 +41,7 @@ const RoleReveal = ({ game, onChange }: RoleRevealProps) => {
           <div>
             <p className="text-sm text-ink-soft">دورك يا</p>
 
-            <h1 className="mt-1 text-4xl font-black text-ink">{player.name}</h1>
+            <h1 className="mt-1 text-4xl font-black text-ink ">{player.name}</h1>
           </div>
 
           <span className="font-mono text-xs text-ink-soft">

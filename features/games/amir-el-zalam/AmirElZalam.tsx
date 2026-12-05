@@ -26,6 +26,9 @@ const AmirElZalam = () => {
     case "role-reveal":
       return <RoleReveal game={game} onChange={setGame} />
 
+    case "ready":
+      return <div className={``}>ss</div>
+
     case "mafia":
       return <MafiaPhase game={game} onChange={setGame} />
 

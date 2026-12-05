@@ -13,6 +13,9 @@ const buttonVariants = cva(
         default:
           "border-2 border-ink bg-copper text-paper shadow-[4px_4px_0px_0px_var(--color-ink)] hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_var(--color-ink)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",
 
+        marketing:
+          "rounded-[0.7rem] bg-[#402a20]/95 px-6 py-3 text-sm font-semibold text-amber-50 transition-colors duration-300 hover:bg-[#402a20]",
+
         // زر مفرغ (ورق + حبر)
         outline:
           "border-2 border-ink bg-paper text-ink shadow-[4px_4px_0px_0px_var(--color-ink)] hover:translate-x-[2px] hover:translate-y-[2px] hover:bg-paper-warm hover:shadow-[2px_2px_0px_0px_var(--color-ink)] active:translate-x-[4px] active:translate-y-[4px] active:shadow-none",

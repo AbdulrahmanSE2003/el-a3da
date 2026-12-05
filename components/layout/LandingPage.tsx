@@ -1,11 +1,26 @@
 "use client"
 
-import { ArrowLeft, Dice5, MessageCircle, Sparkles } from "lucide-react"
+import {
+  ArrowLeft,
+  Dice5,
+  MessageCircle,
+  ShieldCheck,
+  Sparkles,
+  UserStarIcon,
+  Zap,
+} from "lucide-react"
 import Link from "next/link"
 import Navbar from "./Navbar"
 import Hero from "@/features/marketing/home/Hero"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
+import { cn } from "cn"
+
+const benfits = [
+  { icon: ShieldCheck, text: "آمن وموثوق", stamp: "100%" },
+  { icon: UserStarIcon, text: "تجربة مريحة", stamp: "واستثنائية" },
+  { icon: Zap, text: "ألعاب متنوعة", stamp: "وممتعة" },
+]
 
 const LandingPage = () => {
   const router = useRouter()
@@ -21,40 +36,35 @@ const LandingPage = () => {
   }, [router])
 
   return (
-    <main className="min-h-screen bg-paper text-ink">
-      {/* NAV */}
+    <main
+      className="marketing-theme min-h-screen bg-amber-50 text-[#402a20]"
+      data-accent-theme="marketing"
+    >
       <Navbar />
-
       {/* HERO */}
       <Hero />
 
       {/* INTRO */}
-      <section className="border-t border-ink/10">
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-24 lg:grid-cols-2 lg:px-10 lg:py-32">
-          <div>
-            <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-              THE IDEA
-            </p>
+      <section className="bg-amber-100/50 p-6 px-32">
+        <div className={`grid gap-32 md:grid-cols-3`}>
+          {benfits.map((p, i) => (
+            <div
+              key={i}
+              className={`flex flex-col items-center gap-2.5 rounded-[0.65rem] border border-zinc-200 bg-amber-50 p-6 shadow transition-shadow duration-700 hover:shadow-xl`}
+            >
+              <p.icon
+                className={cn(
+                  "size-14",
+                  p.icon === Zap
+                    ? "fill-[#dea528] stroke-[#dea528] stroke-0"
+                    : "stroke-[1.5px]"
+                )}
+              />
 
-            <h2 className="mt-4 text-4xl leading-tight font-black sm:text-5xl">
-              القعدة مش تطبيق ألعاب بس.
-            </h2>
-          </div>
-
-          <div className="flex flex-col justify-end">
-            <p className="text-lg leading-9 text-ink-soft">
-              هي المكان اللي تلم فيه صحابك وتبدأ القعدة من غير ما حد يقول:
-              <br />
-              <span className="font-bold text-ink">
-                &quot;نعمل إيه بقى؟&quot;
-              </span>
-            </p>
-
-            <div className="mt-8 flex items-center gap-3 text-sm font-bold">
-              <span className="h-px w-12 bg-copper" />
-              ألعاب · كلام · تحديات · ضحك
+              <span className="font-semibold">{p.text}</span>
+              <span className="">{p.stamp}</span>
             </div>
-          </div>
+          ))}
         </div>
       </section>
 

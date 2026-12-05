@@ -1,7 +1,7 @@
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
 import Header from "@/components/layout/Header"
-import ZadArea from "@/features/zad/components/ZadArea"
+import ZadArea from "@/features/zad/ZadArea"
 
 export default function TopicsPage() {
   return (

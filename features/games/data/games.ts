@@ -1,4 +1,4 @@
-import { Bomb, Dices, Ghost, Glasses, LucideIcon } from "lucide-react"
+import { Bomb, Dices, Ghost, Glasses, LucideIcon, Mic2Icon } from "lucide-react"
 import { GameTheme } from "../lib/gameTheme"
 
 export interface GameItem {
@@ -51,5 +51,13 @@ export const GAMES_LIST: GameItem[] = [
     status: "لسه عالرمالة⏳",
     icon: Glasses,
     theme: "emerald",
+  },
+  {
+    id: "ekni3ni",
+    title: "إقنعني",
+    description: "دورك تقنعهم بأي حاجة، مهما كانت هبلة 🎤",
+    status: "لسه عالرمالة⏳",
+    icon: Mic2Icon,
+    theme: "midnight",
   },
 ]

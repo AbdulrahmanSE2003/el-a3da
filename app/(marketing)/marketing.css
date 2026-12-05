@@ -1,0 +1,54 @@
+[data-accent-theme="marketing"] {
+
+  --ink: #0F0D0A;
+  --ink-soft: #2C2820;
+  --ink-glow: #AF5308;
+
+  --paper: #F5F0E8;
+  --paper-warm: #EDE8DF;
+
+  --copper: #B5832A;
+  --steam: #C8BFB0;
+
+  --accent-theme: #B5832A;
+  --accent-theme-foreground: #FFFFFF;
+
+  --background: #F5F0E8;
+  --foreground: #0F0D0A;
+
+  --card: #EDE8DF;
+  --card-foreground: #0F0D0A;
+
+  --popover: #EDE8DF;
+  --popover-foreground: #0F0D0A;
+
+  --primary: #B5832A;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #E2DACB;
+  --secondary-foreground: #0F0D0A;
+
+  --muted: #E2DACB;
+  --muted-foreground: #6B6255;
+
+  --accent: #E2DACB;
+  --accent-foreground: #0F0D0A;
+
+  --destructive: #8B2E2E;
+
+  --border: #C8BFB0;
+  --input: #C8BFB0;
+  --ring: #B5832A;
+
+  --sidebar: #EDE8DF;
+  --sidebar-foreground: #0F0D0A;
+  --sidebar-primary: #B5832A;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E2DACB;
+  --sidebar-accent-foreground: #0F0D0A;
+  --sidebar-border: #C8BFB0;
+  --sidebar-ring: #B5832A;
+
+  --radius: 0.625rem;
+}
+
