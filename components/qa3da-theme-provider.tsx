@@ -22,7 +22,14 @@ const Qa3daThemeContext = React.createContext<Qa3daThemeContextValue | null>(
 function applyAccentTheme(theme: Qa3daAccentTheme) {
   if (typeof document === "undefined") return
 
-  document.documentElement.setAttribute("data-accent-theme", theme)
+  // Accent themes are platform-only: apply to the platform section so the
+  // scoped theme CSS ([data-app="platform"][data-accent-theme="..."]) only
+  // affects platform routes. Marketing and admin inherit globals.
+  const target =
+    document.querySelector<HTMLElement>('[data-app="platform"]') ??
+    document.documentElement
+
+  target.setAttribute("data-accent-theme", theme)
 }
 
 function Qa3daThemeProvider({ children }: { children: React.ReactNode }) {

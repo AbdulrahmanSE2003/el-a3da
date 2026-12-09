@@ -1,9 +1,9 @@
-import { Cairo, IBM_Plex_Mono } from "next/font/google"
 import "./globals.css"
+import { Cairo, IBM_Plex_Mono } from "next/font/google"
 import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
+import { DarkModeWrapper } from "@/components/ui/dark-mode-gesture"
 import { Metadata, Viewport } from "next"
-import { ContentSyncBootstrap } from "@/lib/content/sync-bootstrap"
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -48,39 +48,9 @@ export default function RootLayout({
         ibmPlexMono.variable
       )}
     >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-      (function () {
-        try {
-          var key = "qa3da-accent-theme";
-          var theme = localStorage.getItem(key);
-          var validThemes = [
-            "cafe",
-            "original-green",
-            "night-blue",
-            "ember-red",
-            "velvet-purple"
-          ];
-
-          if (!validThemes.includes(theme)) {
-            theme = "cafe";
-          }
-
-          document.documentElement.setAttribute(
-            "data-accent-theme",
-            theme
-          );
-        } catch (e) {}
-      })();
-    `,
-          }}
-        />
-      </head>
-      <body className="min-h-screen bg-paper font-sans text-foreground">
+      <body className="min-h-screen bg-background font-sans text-foreground">
         <ThemeProvider>
-          <ContentSyncBootstrap />
+          <DarkModeWrapper />
           {children}
         </ThemeProvider>
       </body>

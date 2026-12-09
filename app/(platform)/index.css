@@ -1,5 +1,4 @@
-[data-accent-theme="marketing"] {
-
+[data-app="platform"] {
   --ink: #0F0D0A;
   --ink-soft: #2C2820;
   --ink-glow: #AF5308;
@@ -9,6 +8,7 @@
 
   --copper: #B5832A;
   --steam: #C8BFB0;
+  --danger-brand: #8B2E2E;
 
   --accent-theme: #B5832A;
   --accent-theme-foreground: #FFFFFF;
@@ -48,7 +48,4 @@
   --sidebar-accent-foreground: #0F0D0A;
   --sidebar-border: #C8BFB0;
   --sidebar-ring: #B5832A;
-
-  --radius: 0.625rem;
 }
-

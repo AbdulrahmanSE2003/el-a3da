@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider } from "next-themes"
-import { Qa3daThemeProvider } from "@/components/qa3da-theme-provider"
 
 function ThemeProvider({
   children,
@@ -16,7 +15,7 @@ function ThemeProvider({
       disableTransitionOnChange
       {...props}
     >
-      <Qa3daThemeProvider>{children}</Qa3daThemeProvider>
+      {children}
     </NextThemesProvider>
   )
 }

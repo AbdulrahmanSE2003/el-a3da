@@ -1,14 +1,18 @@
 import Navbar from "@/components/layout/Navbar"
 import { ReactNode } from "react"
 
+import "./index.css"
+import Footer from "@/components/layout/Footer"
+
 export default function MarketingLayout({ children }: { children: ReactNode }) {
   return (
     <section
-      className="marketing-theme min-h-screen bg-background text-foreground"
-      data-accent-theme="marketing"
+      className="marketing-theme flex min-h-screen flex-col bg-background text-foreground"
+      data-app="marketing"
     >
       <Navbar />
-      {children}
+      <main className={`flex-1`}>{children}</main>
+      <Footer />
     </section>
   )
 }

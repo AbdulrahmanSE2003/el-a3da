@@ -44,7 +44,7 @@ export function DownloadModal() {
           قريباً على App Store و Google Play
         </h3>
         <p className="text-xs leading-6 text-paper/60">
-          بنشتغل على النسخة الـ native. — القعدة شغالة دلوقتي كـ PWA.
+          بنشتغل على النسخة الـ native.
         </p>
       </section>
 

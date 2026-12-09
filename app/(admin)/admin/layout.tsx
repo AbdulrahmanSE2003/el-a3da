@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { AdminShell } from "@/features/admin/components/admin-shell"
 import { requireAdminPage } from "@/features/admin/server/auth"
+import "./index.css"
 
 export const metadata: Metadata = {
   title: "لوحة المطوّر — القعدة",
@@ -16,5 +17,9 @@ export default async function AdminLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   await requireAdminPage("/admin")
 
-  return <AdminShell>{children}</AdminShell>
+  return (
+    <div className={``} data-app="admin">
+      <AdminShell>{children}</AdminShell>
+    </div>
+  )
 }

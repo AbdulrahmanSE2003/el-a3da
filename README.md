@@ -4,8 +4,7 @@ A mobile-first, Arabic-first party platform for real gatherings. Qa3da turns a
 phone into a shared hub for party games, conversation starters, challenges, and
 reflective content — with no player accounts and no setup ceremony.
 
-The app is installable as a PWA, keeps working offline after the first load, and
-syncs content from Neon PostgreSQL without interrupting an active game session.
+The app syncs content from Neon PostgreSQL without interrupting an active game session.
 
 ## Features
 
@@ -18,9 +17,7 @@ syncs content from Neon PostgreSQL without interrupting an active game session.
     sound cues (round start, timer tick, explosion), and a mute control.
 - **Content experiences** — topics, challenges, Sheikh El Hara, and Zad El Qa3da,
   plus managed content sets that are not yet linked to a dedicated page.
-- **Offline-first content** — IndexedDB cache with bundled `contents/*.ts`
-  fallbacks. A missing or failed sync never blocks the first render or an active
-  session.
+- **Offline content** — IndexedDB cache with bundled `contents/*.ts` fallbacks. A missing or failed sync never blocks the first render or an active session.
 - **DB-driven content sets** — content sets and versions come from Neon. New
   sets are exposed by the public API and the admin dashboard without editing a
   hardcoded list of six names.
@@ -42,7 +39,7 @@ syncs content from Neon PostgreSQL without interrupting an active game session.
 | Framework      | Next.js `16.3.4` (App Router, Server Actions)                  |
 | UI             | React `19.2.8`, TypeScript, Tailwind CSS v4, Radix UI          |
 | Database       | Neon PostgreSQL via `@neondatabase/serverless`                 |
-| Offline/PWA    | Serwist service worker, IndexedDB                              |
+| Content sync   | IndexedDB cache                                          |
 | Object storage | Neon Object Storage (S3-compatible) for feedback screenshots   |
 | Data fetching  | Native `fetch` + a small client content-sync layer             |
 | Testing        | Pure Node `tsx` scripts (no browser or test-runner dependency) |
@@ -226,9 +223,7 @@ Qa3da is a standard Next.js application. Set the environment variables from
 sent with the `Secure` flag.
 
 The repository does not include a provider-specific deployment configuration.
-The PWA service worker is generated during the production build. Do not point a
-deployment at the Neon production branch until the schema and content have been
-reviewed and migrated deliberately.
+Do not point a deployment at the Neon production branch until the schema and content have been reviewed and migrated deliberately.
 
 ## Limitations
 
