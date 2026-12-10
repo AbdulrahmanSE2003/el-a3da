@@ -1,31 +1,31 @@
-import Link from "next/link"
-import { ArrowLeft } from "lucide-react"
+import Image from "next/image"
+import AboutIllu from "@/public/images/illustrations/about.png"
 
 export default function AboutIntro() {
   return (
-    <>
-      <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-        ABOUT
-      </p>
+    <section
+      className={`grid min-h-[90svh] w-full gap-5 overflow-hidden py-16 sm:grid-cols-2`}
+    >
+      <div className={``}>
+        <h1 className="mt-4 text-5xl leading-tight font-black">عن القعدة</h1>
+        <h3 className="mt-4 text-4xl leading-tight font-black text-accent-theme">
+          أكثر من منصة ألعاب
+        </h3>
 
-      <h1 className="mt-4 text-5xl leading-tight font-black">عن القعدة</h1>
-
-      <div className="mt-8 space-y-5 text-lg leading-9 text-ink-soft">
-        <p>
-          القعدة فكرة بسيطة — لمّ أصحابك من غير تخطيط، من غير ما حد يسأل
-          <span className="font-bold text-ink"> &quot;هنعمل إيه؟&quot;</span>
-        </p>
-
-        <p>مفيش أكاونتات. مفيش بيانات. مجرد شلة وقعدة.</p>
+        <div className="mt-8 space-y-3 text-lg leading-9 text-ink-soft">
+          <p>
+            القعدة هي مساحة تجمعنا.. نلعب فيها..نضحك.
+            <br /> ونصنع ذكريات جديدة مع أصحابنا
+          </p>
+        </div>
       </div>
-
-      <Link
-        href="/platform"
-        className="mt-10 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-4 text-sm font-bold text-paper transition-transform hover:-translate-y-1"
-      >
-        ابدأ قعدة
-        <ArrowLeft className="size-4" />
-      </Link>
-    </>
+      <div className={`w-full`}>
+        <Image
+          src={AboutIllu}
+          className={`scale-125 rotate-y-180`}
+          alt="about illustration"
+        />
+      </div>
+    </section>
   )
 }

@@ -19,7 +19,7 @@ const Story = () => {
   return (
     <section className="relative bg-rose-gold px-6 py-24 sm:py-32">
       <div className="mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-2 lg:gap-20">
-      {/* Organic section transition */}
+        {/* Organic section transition */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 -top-8 z-30 overflow-hidden text-rose-gold sm:-top-14"
