@@ -31,7 +31,7 @@ const Benefits = () => {
       {/* Organic section transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-10 z-30 overflow-hidden text-rose-gold sm:-top-14"
+        className="pointer-events-none absolute inset-x-0 -top-8 z-30 overflow-hidden text-rose-gold sm:-top-14"
       >
         <svg
           viewBox="0 0 1440 120"

@@ -3,15 +3,13 @@
 import Image from "next/image"
 import Link from "next/link"
 import LogoDark from "@/public/images/app-icon.jpeg"
-import LogoLight from "@/public/images/app-icon-light.jpeg"
 import { usePathname } from "next/navigation"
 import { cn } from "cn"
 import { Button } from "../ui/button"
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
-import { useEffect, useState } from "react"
-import Loading from "@/app/loading"
 import { motion, useMotionValueEvent, useScroll } from "framer-motion"
+import { useState } from "react"
 
 const links = [
   { href: "/", label: "الصفحة الرئيسية" },
@@ -23,7 +21,6 @@ const links = [
 
 const Navbar = () => {
   const pathname = usePathname()
-  const [mounted, setMounted] = useState(false)
   const { theme, setTheme } = useTheme()
 
   const [hidden, setHidden] = useState(false)
@@ -40,12 +37,6 @@ const Navbar = () => {
     setHidden(latest > previous)
   })
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-  }, [])
-  if (!mounted) return <Loading />
-  const imageSrc = theme === "dark" ? LogoLight : LogoDark
   return (
     <motion.header
       initial={false}
@@ -53,14 +44,13 @@ const Navbar = () => {
       transition={{ duration: 0.3, ease: "easeInOut" }}
       className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center justify-between border-b border-border/50 bg-background/90 p-4 py-2 backdrop-blur-xl"
     >
-      {" "}
       <Link
         href="/"
         className="flex items-center gap-2 text-2xl font-bold tracking-tight"
       >
         <div className="h-10 w-10 shrink-0 overflow-hidden">
           <Image
-            src={imageSrc}
+            src={LogoDark}
             alt="App Icon"
             width={40}
             height={40}
@@ -99,7 +89,12 @@ const Navbar = () => {
             <Moon className="size-4" />
           )}
         </Button>
-        <Button asChild variant={"marketing"} size={"sm"} className="px-6">
+        <Button
+          asChild
+          variant={"marketing"}
+          size={"sm"}
+          className="px-6 max-sm:px-4 max-sm:text-sm"
+        >
           <Link href="/download">حمل القعدة</Link>
         </Button>
       </div>

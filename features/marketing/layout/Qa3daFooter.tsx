@@ -14,8 +14,6 @@ export function Qa3daFooter({ alt = "", className = "" }: Qa3daFooterProps) {
       <Image
         src={footerIllu}
         alt={alt}
-        width={2048}
-        height={877}
         priority
         aria-hidden={alt.length === 0}
         className="m-0 block h-auto w-full max-w-none border-0 object-contain p-0"
