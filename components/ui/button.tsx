@@ -15,6 +15,8 @@ const buttonVariants = cva(
 
         marketing:
           "rounded-lg bg-ink/95 px-6 py-3 text-sm font-semibold text-background transition-all duration-300 hover:bg-ink",
+        marketingOutline:
+          "rounded-full border border-border text-sm font-semibold transition-all duration-300 hover:border-accent-theme hover:bg-accent-theme/10",
 
         // زر مفرغ (ورق + حبر)
         outline:

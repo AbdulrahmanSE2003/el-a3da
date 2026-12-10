@@ -1,70 +1,92 @@
 "use client"
 
-import { AlertCircle, ArrowLeft, RefreshCw } from "lucide-react"
 import Link from "next/link"
+import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
+import { HomeIcon, RefreshCwIcon } from "lucide-react"
+import Image from "next/image"
+import { Qa3daHeader } from "@/features/marketing/layout/Qa3daHeader"
+import DotsPattern from "@/components/layout/DotsPattern"
+import errorIllu from "@/public/images/illustrations/error.png"
 import { Button } from "@/components/ui/button"
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { cn } from "cn"
 
-interface ErrorProps {
-  error: Error & { digest?: string }
-  reset: () => void
+interface ErrorStateProps {
+  title?: string
+  message?: string
+  homeHref?: string
+  onHomeClick?: () => void
+  onRetry?: () => void
+  retryLabel?: string
 }
 
-export default function Error({ reset }: ErrorProps) {
+export default function ErrorState({
+  title = "حصلت مشكلة!",
+  message = "حاول تاني بعد شوية، أو ارجع للرئيسية.",
+  homeHref = "/",
+  onHomeClick,
+  retryLabel = "حاول تاني",
+}: ErrorStateProps) {
+  const router = useRouter()
+  const [retrying, setRetrying] = useState(false)
+
+  const handleRetry = () => {
+    setRetrying(true)
+    router.refresh()
+    setRetrying(false)
+  }
   return (
-    <main className="flex h-svh items-center justify-center px-6 py-20">
-      <div className="relative w-full max-w-lg text-center">
-        {/* Decorative illustration */}
-        <div className="relative mx-auto mb-9 flex size-28 items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-rose-gold/30 blur-2xl" />
+    <section
+      role="alert"
+      aria-live="assertive"
+      className="relative flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-paper-warm"
+    >
+      <DotsPattern length={25} grid="grid-cols-5" />
+      <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
-          <div className="relative flex size-24 items-center justify-center rounded-[2rem] border border-rose-gold/40 bg-card shadow-sm">
-            <AlertCircle
-              className="size-11 text-accent-theme"
-              strokeWidth={1.5}
-            />
+      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
+        <Image
+          src={errorIllu}
+          alt="حدث خطأ"
+          className="mb-6 w-full max-w-[320px] object-contain select-none sm:mb-8 sm:max-w-102.5"
+        />
 
-            <span className="absolute -top-1 -left-1 size-4 rounded-full border-2 border-background bg-rose-gold" />
-            <span className="absolute -right-1 -bottom-1 size-3 rounded-full bg-accent-theme" />
-          </div>
-        </div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          {title}
+        </h1>
+        <p className="mt-2.5 max-w-md text-sm leading-relaxed font-medium text-ink-soft sm:text-base">
+          {message}
+        </p>
 
-        {/* Content */}
-        <div className="space-y-4">
-          <span className="inline-flex rounded-full border border-rose-gold/40 bg-rose-gold/10 px-4 py-1.5 text-xs font-bold text-foreground">
-            حصلت حاجة مش متوقعة
-          </span>
-
-          <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            القعدة وقفت شوية!
-          </h1>
-
-          <p className="mx-auto max-w-sm text-sm leading-8 text-muted-foreground sm:text-base">
-            تقريبا في مشكلة حصلت وقت تحميل الصفحة. متقلقش، جرّب تاني.
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3 sm:mt-8">
           <Button
-            onClick={reset}
-            className="text-accent-theme-foreground gap-2 rounded-full bg-accent-theme px-6 hover:bg-accent-theme/90"
+            variant={"marketingOutline"}
+            type="button"
+            onClick={handleRetry}
+            size={"sm"}
           >
-            <RefreshCw className="size-4" />
-            حاول تاني
+            <RefreshCwIcon
+              className={cn("h-4 w-4", retrying ? "animate-spin" : "")}
+            />
+            <span>{retryLabel}</span>
           </Button>
 
           <Button
             asChild
-            variant="outline"
-            className="gap-2 rounded-full border-border px-6"
+            variant={"marketing"}
+            size={"sm"}
+            className={`rounded-full`}
           >
-            <Link href="/">
-              الصفحة الرئيسية
-              <ArrowLeft className="size-4" />
+            <Link href={homeHref} onClick={onHomeClick}>
+              <HomeIcon className="h-4 w-4" />
+              <span>العودة للرئيسية</span>
             </Link>
           </Button>
         </div>
-      </div>
-    </main>
+      </main>
+
+      <Qa3daFooter />
+    </section>
   )
 }

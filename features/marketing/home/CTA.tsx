@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { Button } from "../ui/button"
+import { Button } from "../../../components/ui/button"
 
 const container = {
   hidden: { opacity: 0, y: 24 },
@@ -29,7 +29,24 @@ const item = {
 
 const CTA = () => {
   return (
-    <section className="mx-auto max-w-7xl px-6 py-12">
+    <section className="relative mx-auto max-w-7xl px-6 py-12">
+      {/* Organic section transition */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-8 z-30 overflow-hidden text-background sm:-top-14"
+      >
+        <svg
+          viewBox="0 0 1440 120"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+          className="block h-10 w-full rotate-180 sm:h-16 lg:h-20"
+        >
+          <path
+            fill="currentColor"
+            d="M0 0 H1440 V48 C1320 55 1240 78 1100 76 C930 74 850 36 680 42 C500 48 410 92 240 88 C140 86 65 65 0 72 Z"
+          />
+        </svg>
+      </div>
       <motion.div
         variants={container}
         initial="hidden"

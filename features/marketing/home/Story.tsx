@@ -22,7 +22,7 @@ const Story = () => {
         {/* Organic section transition */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 -top-10 z-30 overflow-hidden text-rose-gold sm:-top-14"
+          className="pointer-events-none absolute inset-x-0 -top-8 z-30 overflow-hidden text-rose-gold sm:-top-14"
         >
           <svg
             viewBox="0 0 1440 120"
@@ -56,12 +56,12 @@ const Story = () => {
             مش مجرد ألعاب...
           </h2>
 
-          <p className="mt-8 max-w-lg text-base leading-9 text-muted sm:text-lg">
+          <p className="mt-8 max-w-lg text-base leading-9 text-foreground sm:text-lg dark:text-background">
             كلنا بنحب اللمة، والضحك، والتحديات اللي بتفضل نفتكرها. لكن ساعات
             بنحتاج حاجة تكسر الروتين وتبدأ الكلام.
           </p>
 
-          <p className="mt-4 max-w-lg text-base leading-9 text-muted sm:text-lg">
+          <p className="mt-4 max-w-lg text-base leading-9 text-foreground sm:text-lg dark:text-background">
             من هنا بدأت القعدة. مكان يجمع الشلة في تجربة واحدة؛ ألعاب، تحديات،
             ومواضيع تفتح ألف حكاية. لأن أحلى اللحظات مش محتاجة تخطيط... محتاجة
             قعدة حلوة وبس.

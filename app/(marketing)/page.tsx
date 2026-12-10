@@ -3,10 +3,10 @@
 import Hero from "@/features/marketing/home/Hero"
 import { useRouter } from "next/navigation"
 import { useEffect } from "react"
-import Benefits from "@/components/layout/Benefits"
-import Features from "@/components/layout/Features"
-import CTA from "@/components/layout/CTA"
-import Story from "@/components/layout/Story"
+import Benefits from "@/features/marketing/home/Benefits"
+import Features from "@/features/marketing/home/Features"
+import CTA from "@/features/marketing/home/CTA"
+import Story from "@/features/marketing/home/Story"
 
 const LandingPage = () => {
   const router = useRouter()

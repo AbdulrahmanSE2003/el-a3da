@@ -37,7 +37,7 @@ const Features = () => {
       {/* Organic section transition */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 -top-7 z-10 overflow-hidden text-background sm:-top-14"
+        className="pointer-events-none absolute inset-x-0 -top-8 z-10 overflow-hidden text-background sm:-top-14"
       >
         <svg
           viewBox="0 0 1440 120"
