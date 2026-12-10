@@ -36,7 +36,7 @@ export default function SheikhPage() {
           <div className={`flex h-[85svh] items-center justify-center py-3`}>
             <Spinner
               players={players}
-              onChooseSheikh={chooseSheikh}
+              onChoosePlayer={chooseSheikh}
               items={players.map((p) => p.name)}
             />
           </div>

@@ -1,4 +1,4 @@
-import { create } from "zustand"
+﻿import { create } from "zustand"
 import { persist } from "zustand/middleware"
 
 export interface Player {
@@ -6,13 +6,19 @@ export interface Player {
   name: string
 }
 
-interface PartyStore {
-  players: Player[]
+export interface PartyPlayer {
+  id: string;
+  name: string;
+  createdAt: number;
+}
 
-  addPlayer: (name: string) => void
-  removePlayer: (id: string) => void
-  updatePlayer: (id: string, name: string) => void
-  clearPlayers: () => void
+interface PartyStore {
+  players: PartyPlayer[];
+
+  addPlayer: (name: string) => void;
+  removePlayer: (id: string) => void;
+  updatePlayer: (id: string, name: string) => void;
+  clearPlayers: () => void;
 }
 
 export const usePartyStore = create<PartyStore>()(
@@ -27,6 +33,7 @@ export const usePartyStore = create<PartyStore>()(
             {
               id: crypto.randomUUID(),
               name: name.trim(),
+              createdAt: Date.now(),
             },
           ],
         })),

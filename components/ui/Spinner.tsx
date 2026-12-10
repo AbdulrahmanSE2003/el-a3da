@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { Button } from "./button"
-import { Player } from "@/store/party-store"
+import { PartyPlayer } from "@/store/party-store"
 import { createSoundPlayer } from "@/games/lib/audio/sound-player"
 
 const SPIN_SOUND_SRC = "/sounds/spin.wav"
@@ -10,10 +10,10 @@ const spinPlayer = createSoundPlayer()
 
 type SpinnerProps = {
   width?: number
-  players: Player[]
+  players: PartyPlayer[]
   height?: number
   items: string[]
-  onChooseSheikh: (p?: Player) => void
+  onChoosePlayer: (p?: PartyPlayer) => void
 }
 
 const COLORS = [
@@ -31,7 +31,7 @@ const Spinner = ({
   height = 300,
   items,
   players,
-  onChooseSheikh,
+  onChoosePlayer,
 }: SpinnerProps) => {
   const [rotation, setRotation] = useState(0)
   const [isSpinning, setIsSpinning] = useState(false)
@@ -110,7 +110,7 @@ const Spinner = ({
 
     if (!winner) return
     const player = players.find((p) => p.name === winner)
-    onChooseSheikh(player)
+    onChoosePlayer(player)
   }
 
   return (
