@@ -9,6 +9,7 @@ import { useEffect, useState } from "react"
 
 import LogoLight from "@/public/images/app-icon-light.jpeg"
 import LogoDark from "@/public/images/app-icon.jpeg"
+import { Button } from "@/components/ui/button"
 
 interface Qa3daHeaderProps {
   homeHref?: string
@@ -32,34 +33,34 @@ export function Qa3daHeader({ homeHref = "/", onHomeClick }: Qa3daHeaderProps) {
   if (!mounted) return <Loading />
   const logoSrc = theme === "dark" ? LogoLight : LogoDark
   return (
-    <header className="relative z-20 flex w-full items-center justify-between px-4 pt-4 sm:px-8 sm:pt-6">
-      <Link href={homeHref} onClick={onHomeClick} className={homeButtonClass}>
-        <HomeIcon className="h-4 w-4 shrink-0" />
-        <span>العودة للرئيسية</span>
-      </Link>
+    <header className="relative z-20 flex w-full flex-row-reverse items-center justify-between px-4 pt-4 sm:px-8 sm:pt-6">
+      <Button
+        variant={"marketing"}
+        size={"sm"}
+        className={`rounded-full`}
+        asChild
+      >
+        <Link href={homeHref} onClick={onHomeClick}>
+          <HomeIcon className="h-4 w-4 shrink-0" />
+          <span>العودة للرئيسية</span>
+        </Link>
+      </Button>
 
       <Link
         href={homeHref}
         className={`group inline-flex items-center gap-2 text-left ${focusRing}`}
         aria-label="العودة إلى الرئيسية - القعدة Qa3da"
       >
+        <Image
+          src={logoSrc}
+          alt="Qa3da"
+          className="h-9 w-9 rounded-md object-contain sm:h-10 sm:w-10"
+        />
         <div className="flex flex-col leading-none">
           <span className="text-base font-extrabold tracking-tight text-ink sm:text-lg">
             القعدة
           </span>
-          <span
-            dir="ltr"
-            className="text-xs font-bold text-ink-soft sm:text-sm"
-          >
-            Qa3da
-          </span>
         </div>
-
-        <Image
-          src={logoSrc}
-          alt="Qa3da"
-          className="h-9 w-9 object-contain sm:h-10 sm:w-10"
-        />
       </Link>
     </header>
   )
