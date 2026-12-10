@@ -1,69 +1,60 @@
+"use client"
+
 import Link from "next/link"
-import { ArrowLeft, Home, SearchX } from "lucide-react"
-import { Button } from "@/components/ui/button"
+import Image from "next/image"
+import { Qa3daHeader } from "@/features/marketing/layout/Qa3daHeader"
+import { HomeIcon } from "lucide-react"
+import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
+import DotsPattern from "@/components/layout/DotsPattern"
+import notFoundIllu from "@/public/images/illustrations/not-found.png"
 
-export default function NotFound() {
+interface NotFoundStateProps {
+  homeHref?: string
+  onHomeClick?: () => void
+}
+
+const sectionClass =
+  "relative flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-paper-warm"
+
+const primaryButtonClass = `inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-ink-soft active:scale-[0.98] sm:px-7 sm:py-3.5 sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`
+
+export default function NotFoundState({
+  homeHref = "/",
+  onHomeClick,
+}: NotFoundStateProps) {
   return (
-    <main
-      dir="rtl"
-      className="flex min-h-svh items-center justify-center px-6 py-20"
-    >
-      <div className="w-full max-w-lg text-center">
-        {/* Illustration */}
-        <div className="relative mx-auto mb-8 flex size-36 items-center justify-center">
-          <div className="absolute inset-0 rounded-full bg-accent-theme/10 blur-3xl" />
+    <section className={sectionClass}>
+      <DotsPattern length={25} grid="grid-cols-5" />
+      <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
-          <div className="relative flex size-28 items-center justify-center rounded-[2rem] border border-rose-gold/40 bg-card shadow-sm">
-            <SearchX className="size-12 text-accent-theme" strokeWidth={1.4} />
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 pt-2 pb-28 text-center sm:px-6 sm:pb-32">
+        <Image
+          src={notFoundIllu}
+          alt="مشهد الصفحة غير الموجودة"
+          className="mb-5 w-full max-w-85 object-contain select-none sm:mb-7 sm:max-w-120 md:max-w-120"
+        />
 
-            <span className="absolute -top-3 -right-3 rounded-xl border border-border bg-background px-3 py-1 text-xs font-black text-muted-foreground">
-              404
-            </span>
+        <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
+          الصفحة مش موجودة!
+        </h1>
 
-            <span className="absolute -bottom-2 -left-2 size-4 rounded-full border-2 border-background bg-rose-gold" />
-          </div>
-        </div>
+        <p className="mt-2.5 max-w-md text-sm leading-relaxed font-medium text-ink-soft sm:text-base">
+          يمكن تكون الصفحة اتحذفت،
+          <br />
+          أو الرابط غير صحيح.
+        </p>
 
-        {/* Content */}
-        <div className="space-y-4">
-          <p className="text-xs font-bold tracking-[0.25em] text-accent-theme">
-            PAGE NOT FOUND
-          </p>
+        <Link
+          href={homeHref}
+          onClick={onHomeClick}
+          className={`mt-6 sm:mt-7 ${primaryButtonClass}`}
+        >
+          <HomeIcon className="h-4 w-4" />
+          <span>العودة للرئيسية</span>
+        </Link>
+      </main>
 
-          <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">
-            شكلك دخلت قعدة غلط!
-          </h1>
-
-          <p className="mx-auto max-w-sm text-sm leading-8 text-muted-foreground sm:text-base">
-            الصفحة اللي بتدور عليها مش موجودة، يمكن اتنقلت أو الرابط مش صحيح.
-            تعالى نرجعك للقعدة.
-          </p>
-        </div>
-
-        {/* Actions */}
-        <div className="mt-9 flex flex-wrap justify-center gap-3">
-          <Button
-            asChild
-            className="text-accent-theme-foreground gap-2 rounded-full bg-accent-theme px-6 hover:bg-accent-theme/90"
-          >
-            <Link href="/">
-              <Home className="size-4" />
-              الصفحة الرئيسية
-            </Link>
-          </Button>
-
-          <Button
-            asChild
-            variant="outline"
-            className="gap-2 rounded-full border-border px-6"
-          >
-            <Link href="/about">
-              اعرف القعدة
-              <ArrowLeft className="size-4" />
-            </Link>
-          </Button>
-        </div>
-      </div>
-    </main>
+      <Qa3daFooter />
+    </section>
   )
 }
