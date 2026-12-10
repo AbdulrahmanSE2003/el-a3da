@@ -45,7 +45,7 @@ export default function ErrorState({
       <DotsPattern length={25} grid="grid-cols-5" />
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 pb-24 text-center sm:px-6 sm:pb-28">
+      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
         <Image
           src={errorIllu}
           alt="حدث خطأ"

@@ -4,7 +4,6 @@ import { cn } from "@/lib/utils"
 import { ThemeProvider } from "@/components/theme-provider"
 import { DarkModeWrapper } from "@/components/ui/dark-mode-gesture"
 import { Metadata, Viewport } from "next"
-import Loading from "./loading"
 
 const cairo = Cairo({
   subsets: ["arabic"],
@@ -52,8 +51,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-background font-sans text-foreground">
         <ThemeProvider>
           <DarkModeWrapper />
-          {/* {children} */}
-          <Loading />
+          {children}
         </ThemeProvider>
       </body>
     </html>

@@ -56,7 +56,7 @@ export default function LoadingState({
       className="relative flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-paper-warm"
     >
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
-      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 pb-24 text-center sm:px-6 sm:pb-28">
+      <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
         <Image
           src={loadingIllu}
           alt="جاري التحميل"
@@ -85,29 +85,5 @@ export default function LoadingState({
       </main>
       <Qa3daFooter />
     </section>
-  )
-}
-
-function LoadingSpinner() {
-  return (
-    <div className="my-5 flex items-center justify-center sm:my-6">
-      <div
-        role="status"
-        aria-label="جاري التحميل"
-        className="relative h-11 w-11 animate-spin sm:h-12 sm:w-12"
-        style={{ animationDuration: "1.4s" }}
-      >
-        {SPINNER_DOTS.map((index) => (
-          <span
-            key={index}
-            style={{
-              transform: `rotate(${index * 30}deg) translateY(-18px)`,
-              opacity: 0.25 + (index / SPINNER_DOTS.length) * 0.75,
-            }}
-            className={`absolute top-1/2 left-1/2 -mt-1 -ml-1 rounded-full bg-accent-theme ${index >= 9 ? "h-2.5 w-2.5" : "h-2 w-2"}`}
-          />
-        ))}
-      </div>
-    </div>
   )
 }
