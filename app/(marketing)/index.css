@@ -1,4 +1,15 @@
 /*
   Marketing inherits its tokens from app/globals.css.
-  This file is intentionally empty so marketing does not pin its own palette.
+  Only marketing-scoped behaviour lives here.
 */
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Keep anchored section titles clear of the fixed navbar. */
+[data-app="marketing"] [id] {
+  scroll-margin-top: 6rem;
+}

@@ -21,7 +21,7 @@ export const GAMES_LIST: GameItem[] = [
     status: "متاحة",
     icon: Dices,
     isRecommended: true,
-    href: "/games/casino",
+    href: "/platform/games/casino",
     theme: "nordic",
   },
   {
@@ -31,9 +31,18 @@ export const GAMES_LIST: GameItem[] = [
       "جاوب بسرعة وسلّم الموبايل للي بعدك قبل ما القنبلة تفرقع في وشك! 💣🔥",
     status: "متاحة",
     icon: Bomb,
-    href: "/games/bomb",
+    href: "/platform/games/bomb",
     theme: "sunset",
     isNew: true,
+  },
+  {
+    id: "ekni3ni",
+    title: "إقنعني",
+    description: "دورك تقنعهم بأي حاجة، مهما كانت هبلة 🎤",
+    status: "متاحة",
+    icon: Mic2Icon,
+    href: "/platform/games/ekni3ni",
+    theme: "midnight",
   },
   {
     id: "amir-el-zalam",
@@ -41,7 +50,7 @@ export const GAMES_LIST: GameItem[] = [
     description: "مين الذكي اللي هيقفش المافيا قبل ما يدوّخوا القعدة؟ 🕵️‍♂️",
     status: "متاحة",
     icon: Ghost,
-    href: "/games/amir-el-zalam",
+    href: "/platform/games/amir-el-zalam",
     theme: "dark",
   },
   {
@@ -51,15 +60,5 @@ export const GAMES_LIST: GameItem[] = [
     status: "لسه عالرمالة⏳",
     icon: Glasses,
     theme: "emerald",
-  },
-  {
-    id: "ekni3ni",
-    title: "إقنعني",
-    description: "دورك تقنعهم بأي حاجة، مهما كانت هبلة 🎤",
-    status: "متاحة",
-    icon: Mic2Icon,
-    href: "/games/ekni3ni",
-    theme: "midnight",
-    
   },
 ]

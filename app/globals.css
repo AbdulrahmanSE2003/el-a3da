@@ -192,7 +192,7 @@
     @apply border-border outline-ring/50;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground selection:bg-accent-theme;
     transition: background-color 0.3s ease, color 0.3s ease;
   }
   html {
@@ -203,7 +203,7 @@
     cursor: pointer;
   }
   html {
-    @apply font-sans;
+    @apply font-sans scroll-smooth;
   }
 }
 
@@ -255,6 +255,10 @@
 
 @utility animate-wave {
   animation: wave var(--wave-duration, 480ms) ease-in-out infinite;
+}
+
+@utility warning{
+  @apply bg-amber-500/10 text-amber-600 border-amber-500/50
 }
 
 .hide-scrollbar {

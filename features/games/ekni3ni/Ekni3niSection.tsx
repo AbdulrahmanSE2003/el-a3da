@@ -9,6 +9,7 @@ import { VotingPhase } from "./VotingPhase"
 import { ResultPhase } from "./ResultPhase"
 import { PunishmentPhase } from "./PunishmentPhase"
 import GameLoading from "@/app/loading"
+import Error from "@/app/error"
 
 const Ekni3niSection = () => {
   const {
@@ -29,7 +30,7 @@ const Ekni3niSection = () => {
     success,
   } = useSell()
 
-  if (players.length === 0) return null
+  if (players.length === 0) return <Error />
 
   if (!contentReady || !sellingPoint || !punish) {
     return <GameLoading />

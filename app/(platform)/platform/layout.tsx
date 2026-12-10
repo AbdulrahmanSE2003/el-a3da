@@ -3,6 +3,7 @@ import { ReactNode } from "react"
 
 import "./index.css"
 import "./themes.css"
+import { SoundProvider } from "@/lib/sounds"
 
 export default function PlatformLayout({ children }: { children: ReactNode }) {
   return (
@@ -10,7 +11,9 @@ export default function PlatformLayout({ children }: { children: ReactNode }) {
       className="platform-theme min-h-screen bg-background text-foreground"
       data-app="platform"
     >
-      <Qa3daThemeProvider>{children}</Qa3daThemeProvider>
+      <Qa3daThemeProvider>
+        <SoundProvider>{children}</SoundProvider>
+      </Qa3daThemeProvider>
     </section>
   )
 }

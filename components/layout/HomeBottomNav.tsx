@@ -13,22 +13,22 @@ const navItems = [
     icon: Home,
   },
   {
-    href: "/games",
+    href: "/platform/games",
     label: "الألعاب",
     icon: Gamepad2,
   },
   {
-    href: "/players",
+    href: "/platform/players",
     label: "اللعيبة",
     icon: Users,
   },
   {
-    href: "/feedback",
+    href: "/platform/feedback",
     label: "الملاحظات",
     icon: MessageSquare,
   },
   {
-    href: "/settings",
+    href: "/platform/settings",
     label: "الإعدادات",
     icon: Settings,
   },

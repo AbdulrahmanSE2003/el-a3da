@@ -10,6 +10,7 @@ import type { AmirGameState } from "@/games/amir-el-zalam/types"
 import { usePartyStore } from "@/store/party-store"
 import { Button } from "@/components/ui/button"
 import { GameGuideModal } from "./GameGuide"
+import Link from "next/link"
 
 interface RoleSetupProps {
   onStart: (game: AmirGameState) => void
@@ -110,14 +111,30 @@ const RoleSetup = ({ onStart }: RoleSetupProps) => {
       </div>
 
       {players.length < 3 && (
-        <p className="border-danger/20 bg-danger/5 text-danger border p-3 text-center text-sm">
+        <p className="rounded-md border warning p-3 text-center text-sm">
           محتاجين 3 لاعبين على الأقل.
         </p>
       )}
 
-      <Button onClick={handleStart} disabled={!canStart}>
-        ابدأ اللعبة
-      </Button>
+      <div className={`flex flex-col gap-3`}>
+        {players.length < 3 && (
+          <Button
+            asChild
+            variant={"outline"}
+            onClick={handleStart}
+            disabled={!canStart}
+          >
+            <Link
+              href={"/platform/players?redirect=/platform/games/amir-el-zalam"}
+            >
+              عدل اللعيبة
+            </Link>
+          </Button>
+        )}
+        <Button onClick={handleStart} disabled={!canStart}>
+          ابدأ اللعبة
+        </Button>
+      </div>
     </section>
   )
 }

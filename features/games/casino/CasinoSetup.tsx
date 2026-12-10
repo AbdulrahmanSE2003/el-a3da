@@ -71,7 +71,7 @@ const CasinoSetup = ({
           variant={"ghost"}
           asChild
         >
-          <Link href={"/players?redirect=/games/casino"}>
+          <Link href={"/platform/players?redirect=/platform/games/casino"}>
             <PencilLine />
             عدل الشلّة
           </Link>

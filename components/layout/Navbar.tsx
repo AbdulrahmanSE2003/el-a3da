@@ -10,6 +10,7 @@ import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
 import { motion, useMotionValueEvent, useScroll } from "framer-motion"
 import { useState } from "react"
+import { useMounted } from "@/hooks/use-mounted"
 
 const links = [
   { href: "/", label: "الصفحة الرئيسية" },
@@ -21,7 +22,8 @@ const links = [
 
 const Navbar = () => {
   const pathname = usePathname()
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
+  const mounted = useMounted()
 
   const [hidden, setHidden] = useState(false)
   const { scrollY } = useScroll()
@@ -59,7 +61,7 @@ const Navbar = () => {
         </div>
         <span>القعدة</span>
       </Link>
-      <nav className="hidden items-center gap-8 text-sm md:flex">
+      <nav className="hidden items-center gap-6 text-sm md:flex">
         {links.map((link, i) => {
           const isActive = pathname === link.href
           return (
@@ -67,7 +69,7 @@ const Navbar = () => {
               key={i}
               href={link.href}
               className={cn(
-                "transition-opacity hover:opacity-60",
+                "whitespace-nowrap transition-opacity hover:opacity-60",
                 isActive ? "font-bold opacity-100" : "font-semibold opacity-85"
               )}
             >
@@ -80,13 +82,17 @@ const Navbar = () => {
         <Button
           variant="ghost"
           size="icon"
-          onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-          aria-label={theme === "dark" ? "الوضع الفاتح" : "الوضع الليلي"}
+          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+          aria-label="تغيير المظهر"
         >
-          {theme === "dark" ? (
-            <Sun className="size-4" />
+          {mounted ? (
+            resolvedTheme === "dark" ? (
+              <Sun className="size-4" />
+            ) : (
+              <Moon className="size-4" />
+            )
           ) : (
-            <Moon className="size-4" />
+            <span className="size-4" />
           )}
         </Button>
         <Button

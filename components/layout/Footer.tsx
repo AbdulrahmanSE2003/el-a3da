@@ -15,9 +15,9 @@ import LogoLight from "@/public/images/app-icon-light.jpeg"
 
 const navigation = [
   { label: "عن القعدة", href: "/about" },
-  { label: "التحميل", href: "/download" },
   { label: "التحديثات", href: "/changelog" },
-  { label: "الملاحظات", href: "/feedback" },
+  { label: "الشروط والإستخدام", href: "/terms" },
+  { label: "الخصوصية", href: "/privacy" },
 ]
 
 const socials = [
@@ -157,13 +157,29 @@ const Footer = () => {
             © {new Date().getFullYear()} القعدة. جميع الحقوق محفوظة.
           </p>
 
-          <Link
-            href="/"
-            className="group flex items-center gap-2 transition-colors hover:text-accent-theme"
-          >
-            كل قعدة وليها حكاية.{" "}
-            <ArrowUpLeft className="size-3 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">
+            <Link
+              href="/privacy"
+              className="transition-colors hover:text-accent-theme"
+            >
+              سياسة الخصوصية
+            </Link>
+
+            <Link
+              href="/terms"
+              className="transition-colors hover:text-accent-theme"
+            >
+              شروط الاستخدام
+            </Link>
+
+            <Link
+              href="/"
+              className="group flex items-center gap-2 transition-colors hover:text-accent-theme"
+            >
+              كل قعدة وليها حكاية.{" "}
+              <ArrowUpLeft className="size-3 transition-transform group-hover:-translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </motion.div>
       </motion.div>
     </footer>

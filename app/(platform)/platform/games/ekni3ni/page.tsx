@@ -1,28 +1,17 @@
-"use client"
-
-import { useEffect } from "react"
-import { useRouter } from "next/navigation"
-
+﻿"use client"
 import GridPattern from "@/components/atmosphere/GridPattern"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import Header from "@/components/layout/Header"
-import AmirElZalam from "@/features/games/amir-el-zalam/AmirElZalam"
+import Ekni3niSection from "@/features/games/ekni3ni/Ekni3niSection"
 import { usePartyStore } from "@/store/party-store"
+import { useRequirePlayers } from "@/hooks/use-require-players"
 
-export default function AmirElZalamPage() {
-  const router = useRouter()
-
+export default function Ekni3niPage() {
   const players = usePartyStore((state) => state.players)
 
-  useEffect(() => {
-    if (players.length === 0) {
-      router.replace("/players?redirect=/games/amir-el-zalam")
-    }
-  }, [players.length, router])
+  const hasPlayers = useRequirePlayers(players.length, "ekni3ni")
 
-  if (players.length === 0) {
-    return null
-  }
+  if (!hasPlayers) return null
 
   return (
     <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-6 text-ink">
@@ -30,9 +19,9 @@ export default function AmirElZalamPage() {
       <BackgroundAtmosphere />
 
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-col gap-3">
-        <Header stamp="AMIR EL ZALAM" href="/games" linkText="الألعاب" />
+        <Header stamp="EKNE3NI" href="/platform/games" linkText="الألعاب" />
 
-        <AmirElZalam />
+        <Ekni3niSection />
       </div>
     </main>
   )

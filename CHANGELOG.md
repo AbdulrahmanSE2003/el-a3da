@@ -96,28 +96,28 @@ All notable changes to Qa3da are documented here. The project follows
 - Improved loading performance and Neon-backed content synchronization for
   offline play.
 
-## [1.4.1] - 2025-10
+## [1.4.1] - 2026-10
 
 - Content ID cleanup and development database synchronization.
 - Read-only admin dashboard for system and content health.
 
-## [1.4.0] - 2025-09-25
+## [1.4.0] - 2026-09-25
 
 - Casino quiz game with teams, scoring, and a configurable winning score.
 
-## [1.3.0] - 2025-09-20
+## [1.3.0] - 2026-09-20
 
 - Party games and player management: Amir El Zalam, Sheikh El Hara, and Bekasa
   (in progress).
 
-## [1.2.0] - 2025-09-17
+## [1.2.0] - 2026-09-17
 
 - Usage guides and onboarding content.
 
-## [1.1.0] - 2025-09-13
+## [1.1.0] - 2026-09-13
 
 - Random rotation for topics and challenges on every gathering.
 
-## [1.0.0] - 2025-09-10
+## [1.0.0] - 2026-09-10
 
 - First Qa3da release: topics and challenges with no sign-up.

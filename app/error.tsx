@@ -12,7 +12,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { cn } from "cn"
 
-interface ErrorStateProps {
+interface ErrorProps {
   title?: string
   message?: string
   homeHref?: string
@@ -21,13 +21,13 @@ interface ErrorStateProps {
   retryLabel?: string
 }
 
-export default function ErrorState({
+export default function Error({
   title = "حصلت مشكلة!",
   message = "حاول تاني بعد شوية، أو ارجع للرئيسية.",
   homeHref = "/",
   onHomeClick,
   retryLabel = "حاول تاني",
-}: ErrorStateProps) {
+}: ErrorProps) {
   const router = useRouter()
   const [retrying, setRetrying] = useState(false)
 

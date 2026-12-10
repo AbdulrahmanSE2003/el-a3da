@@ -15,7 +15,7 @@ export const activities: ActivityCardItem[] = [
     stamp: "TOPICS",
     title: "مواضيع وحوارات",
     description: "سؤال يرمي الخيط... وسيب الباقي على الشلة❕",
-    href: "/topics",
+    href: "/platform/topics",
     icon: MessageCircle,
   },
   {
@@ -23,7 +23,7 @@ export const activities: ActivityCardItem[] = [
     stamp: "CHALLENGE",
     title: "تحديات",
     description: "الدور على مين النهاردة؟ ⚡",
-    href: "/challenges",
+    href: "/platform/challenges",
     icon: Zap,
   },
   {
@@ -31,7 +31,7 @@ export const activities: ActivityCardItem[] = [
     stamp: "QUESTIONS",
     title: "شيخ الحارة",
     description: "أسرار واعترافات.. جاهز للسين وجيم؟ 🕵️‍♂️",
-    href: "/sheikh",
+    href: "/platform/sheikh",
     icon: CircleQuestionMark,
   },
   {
@@ -39,7 +39,7 @@ export const activities: ActivityCardItem[] = [
     stamp: "ZAD",
     title: "زاد القعدة",
     description: "مش لازم كل الوقت لعب ، خلينا نستفاد بشوية من وقتنا ✨",
-    href: "/zad",
+    href: "/platform/zad",
     icon: PlantPot,
     className: "col-span-2 border-2 border-copper/40 shadow-copper/40",
   },
@@ -48,7 +48,7 @@ export const activities: ActivityCardItem[] = [
     stamp: "GAMES",
     title: "ألعاب",
     description: "من هنا اللعب والضحك الجد بيبدأ! 🎮",
-    href: "/games",
+    href: "/platform/games",
     icon: Gamepad2,
     className: "col-span-2",
   },
@@ -81,7 +81,7 @@ export const updates: ChangelogUpdate[] = [
   },
   {
     version: "2.0.0",
-    date: "2026",
+    date: "16 2026 أكتوبر",
     label: "feat",
     title: "القعدة بشكل جديد 🎨",
     description:
@@ -89,7 +89,7 @@ export const updates: ChangelogUpdate[] = [
   },
   {
     version: "1.4.1",
-    date: "أكتوبر 2025",
+    date: "أكتوبر 8 2026",
     label: "chore",
     title: "تحسينات في الاستقرار",
     description:
@@ -97,7 +97,7 @@ export const updates: ChangelogUpdate[] = [
   },
   {
     version: "1.4.0",
-    date: "25 سبتمبر 2025",
+    date: "25 سبتمبر 2026",
     label: "game",
     title: "كازينو الألعاب",
     description:
@@ -105,7 +105,7 @@ export const updates: ChangelogUpdate[] = [
   },
   {
     version: "1.3.0",
-    date: "20 سبتمبر 2025",
+    date: "20 سبتمبر 2026",
     label: "feat",
     title: "الألعاب ونظام اللاعبين",
     description:
@@ -113,21 +113,21 @@ export const updates: ChangelogUpdate[] = [
   },
   {
     version: "1.2.0",
-    date: "17 سبتمبر 2025",
+    date: "17 سبتمبر 2026",
     label: "feat",
     title: "أدلة الاستخدام",
     description: "أدلة تفصيلية لكل وضع لعب عشان محدش يتوه.",
   },
   {
     version: "1.1.0",
-    date: "13 سبتمبر 2025",
+    date: "13 سبتمبر 2026",
     label: "feat",
     title: "نظام المحتوى العشوائي",
     description: "تدوير عشوائي للمواضيع والتحديات في كل قعدة.",
   },
   {
     version: "1.0.0",
-    date: "10 سبتمبر 2025",
+    date: "10 سبتمبر 2026",
     label: "feat",
     title: "البداية",
     description: "أول إصدار — مواضيع وتحديات للقعدة تضيع الملل.",
