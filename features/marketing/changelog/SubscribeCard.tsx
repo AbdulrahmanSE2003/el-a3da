@@ -4,6 +4,10 @@ import { AnimatePresence, motion } from "framer-motion"
 import { Check, Mail, Send } from "lucide-react"
 import { useState } from "react"
 
+import emptyIllustration from "@/public/images/illustrations/empty.png"
+
+import { MotionArt } from "../shared/MotionArt"
+
 const STORAGE_KEY = "qa3da-changelog-subscriber"
 
 export default function SubscribeCard() {
@@ -26,26 +30,29 @@ export default function SubscribeCard() {
 
   return (
     <section className="px-6 pb-20 lg:px-10">
-      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] border border-copper/25 bg-gradient-to-br from-card via-card to-rose-gold/70 dark:to-accent-theme/10 p-7 sm:p-10">
+      <div className="relative mx-auto max-w-3xl overflow-hidden rounded-[2rem] border border-copper/25 bg-gradient-to-br from-card via-card to-rose-gold/70 p-7 sm:p-10 dark:to-accent-theme/10">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-10 -left-10 size-40 rounded-full bg-accent-theme/25 blur-2xl"
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute right-6 bottom-4 opacity-40"
-        >
-          <Send className="size-16 -rotate-12 text-copper/50" strokeWidth={1.2} />
-        </div>
+        <MotionArt
+          src={emptyIllustration}
+          alt=""
+          reveal={false}
+          variant="sway"
+          duration={7}
+          sizes="128px"
+          className="pointer-events-none absolute right-4 -bottom-2 hidden size-28 opacity-70 sm:block"
+        />
 
         <div className="relative grid items-center gap-6 sm:grid-cols-[1fr_auto]">
           <div>
             <h2 className="text-2xl font-black tracking-tight text-ink sm:text-3xl">
-              اسبق على اطلاع 👀
+              خليك متابع 👀
             </h2>
             <p className="mt-2 max-w-sm text-sm leading-7 text-ink-soft">
-              سيب إيميلك ونفضّلك أول ما ينزل تحديث جديد في القعدة. وعد، مفيش
-              رسايل مزعجة.
+              الإشعارات لسه مش مفعّلة. تقدر تحفظ إيميلك على جهازك، ولما نجهّز
+              التنبيهات هنستخدمه — من غير رسايل مزعجة.
             </p>
           </div>
 
@@ -103,9 +110,9 @@ export default function SubscribeCard() {
                   type="submit"
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.97 }}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-black text-background transition-colors hover:bg-ink/90 dark:bg-accent-theme dark:text-accent-theme-foreground dark:hover:bg-accent-theme/90"
+                  className="dark:text-accent-theme-foreground inline-flex h-12 items-center justify-center gap-2 rounded-full bg-ink px-6 text-sm font-black text-background transition-colors hover:bg-ink/90 dark:bg-accent-theme dark:hover:bg-accent-theme/90"
                 >
-                  اشترك
+                  احفظ الإيميل
                   <Send className="size-3.5 -scale-x-100" />
                 </motion.button>
               </motion.form>

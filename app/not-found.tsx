@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import { Qa3daHeader } from "@/features/marketing/layout/Qa3daHeader"
 import { HomeIcon } from "lucide-react"
 import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
@@ -17,8 +18,6 @@ interface NotFoundStateProps {
 const sectionClass =
   "relative flex min-h-screen w-full flex-col justify-between overflow-x-clip bg-paper-warm"
 
-const primaryButtonClass = `inline-flex items-center justify-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-bold text-primary-foreground shadow-md transition-colors hover:bg-ink-soft active:scale-[0.98] sm:px-7 sm:py-3.5 sm:text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background`
-
 export default function NotFoundState({
   homeHref = "/",
   onHomeClick,
@@ -29,12 +28,18 @@ export default function NotFoundState({
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
       <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
-        <Image
-          priority
-          src={notFoundIllu}
-          alt="مشهد الصفحة غير الموجودة"
-          className="mb-5 w-full max-w-85 object-contain select-none sm:mb-7 sm:max-w-120 md:max-w-120"
-        />
+        <motion.div
+          animate={{ y: [0, -9, 0], rotate: [-1, 1, -1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="mb-5 w-full max-w-85 sm:mb-7 sm:max-w-120 md:max-w-120"
+        >
+          <Image
+            priority
+            src={notFoundIllu}
+            alt="مشهد الصفحة غير الموجودة"
+            className="w-full object-contain select-none"
+          />
+        </motion.div>
 
         <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
           الصفحة مش موجودة!

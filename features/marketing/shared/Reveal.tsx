@@ -82,7 +82,9 @@ export function StaggerGroup({
       className={className}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: stagger, delayChildren: delay } },
+        visible: {
+          transition: { staggerChildren: stagger, delayChildren: delay },
+        },
       }}
       initial="hidden"
       whileInView="visible"

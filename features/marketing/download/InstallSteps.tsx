@@ -31,7 +31,9 @@ export default function InstallSteps({
             <PlatformIcon className="size-5" strokeWidth={2} />
           </span>
           <div>
-            <p className="text-sm font-black text-ink sm:text-base">{platform}</p>
+            <p className="text-sm font-black text-ink sm:text-base">
+              {platform}
+            </p>
             <p className="font-mono text-[10px] font-bold tracking-widest text-ink-soft uppercase">
               {browser}
             </p>
@@ -39,7 +41,7 @@ export default function InstallSteps({
         </div>
 
         <span className="rounded-full border border-copper/30 bg-copper/10 px-2.5 py-1 font-mono text-[10px] font-black text-copper">
-          {steps.length} steps
+          {steps.length} خطوات
         </span>
       </div>
 
@@ -54,7 +56,7 @@ export default function InstallSteps({
                 transition={{ duration: 0.2 }}
                 className="flex items-center gap-3.5 rounded-2xl border border-border/60 bg-background/60 px-3.5 py-3"
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[11px] font-black text-background dark:bg-accent-theme dark:text-accent-theme-foreground">
+                <span className="dark:text-accent-theme-foreground flex size-7 shrink-0 items-center justify-center rounded-full bg-ink font-mono text-[11px] font-black text-background dark:bg-accent-theme">
                   {index + 1}
                 </span>
 

@@ -6,18 +6,40 @@ import { motion } from "framer-motion"
 import {
   SiInstagram,
   SiFacebook,
-  SiYoutube,
   SiTiktok,
 } from "@icons-pack/react-simple-icons"
 import { ArrowUpLeft } from "lucide-react"
 import LogoDark from "@/public/images/app-icon.jpeg"
 import LogoLight from "@/public/images/app-icon-light.jpeg"
+import footerIllustration from "@/public/images/illustrations/footer.png"
 
-const navigation = [
-  { label: "عن القعدة", href: "/about" },
-  { label: "التحديثات", href: "/changelog" },
-  { label: "الشروط والإستخدام", href: "/terms" },
-  { label: "الخصوصية", href: "/privacy" },
+import { MotionArt } from "@/features/marketing/shared/MotionArt"
+
+const groups = [
+  {
+    title: "القعدة",
+    links: [
+      { label: "عن القعدة", href: "/about" },
+      { label: "الألعاب", href: "/platform/games" },
+      { label: "التحديثات", href: "/changelog" },
+    ],
+  },
+  {
+    title: "ابدأ",
+    links: [
+      { label: "ابدأ القعدة", href: "/platform" },
+      { label: "حمّل التطبيق", href: "/download" },
+      { label: "الأسئلة الشائعة", href: "/download#faq" },
+    ],
+  },
+  {
+    title: "المساعدة والقانون",
+    links: [
+      { label: "ابعت ملاحظاتك", href: "/platform/feedback" },
+      { label: "الخصوصية", href: "/privacy" },
+      { label: "الشروط", href: "/terms" },
+    ],
+  },
 ]
 
 const socials = [
@@ -31,13 +53,8 @@ const socials = [
     href: "https://www.facebook.com/Ela3da9/",
     icon: SiFacebook,
   },
-  // {
-  //   label: "YouTube",
-  //   href: "https://youtube.com/@your-account",
-  //   icon: SiYoutube,
-  // },
   {
-    label: "YouTube",
+    label: "TikTok",
     href: "https://www.tiktok.com/@ela3da0",
     icon: SiTiktok,
   },
@@ -76,7 +93,7 @@ const Footer = () => {
         className="mx-auto max-w-7xl"
       >
         {/* Main Footer */}
-        <div className="grid gap-10 border-b border-border pb-10 md:grid-cols-[1.5fr_1fr_1fr]">
+        <div className="grid gap-10 border-b border-border pb-10 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           {/* Brand */}
           <motion.div variants={itemVariants} className="space-y-4">
             <Link href="/" className="inline-flex items-center gap-3">
@@ -100,38 +117,16 @@ const Footer = () => {
               <span className="text-2xl font-black tracking-tight">القعدة</span>
             </Link>
 
+            <p className="text-sm font-black text-copper">
+              كل قعدة وليها حكاية.
+            </p>
+
             <p className="max-w-sm text-sm leading-7 text-muted-foreground">
-              القعدة أحلى لما نكون كلنا مع بعض. ألعاب وتحديات وضحك يجمعكم في
-              مكان واحد.
-            </p>
-          </motion.div>
-
-          {/* Navigation */}
-          <motion.div variants={itemVariants} className="space-y-5">
-            <h3 className="text-sm font-bold text-foreground">اعرف أكتر</h3>
-
-            <nav className="flex flex-col items-start gap-3">
-              {navigation.map((item) => (
-                <Link
-                  key={item.href}
-                  href={item.href}
-                  className="text-sm text-muted-foreground transition-colors hover:text-accent-theme"
-                >
-                  {item.label}
-                </Link>
-              ))}
-            </nav>
-          </motion.div>
-
-          {/* Socials */}
-          <motion.div variants={itemVariants} className="space-y-5">
-            <h3 className="text-sm font-bold text-foreground">خليك متابعنا.</h3>
-
-            <p className="text-sm leading-7 text-muted-foreground">
-              تابعنا عشان تعرف كل جديد في القعدة.
+              منصة ترفيه اجتماعي بتجمع الشلة. الموبايل في نص القعدة… <br />
+              مش في إيد كل واحد لوحده.
             </p>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 pt-1">
               {socials.map(({ label, href, icon: Icon }) => (
                 <a
                   key={label}
@@ -146,6 +141,30 @@ const Footer = () => {
               ))}
             </div>
           </motion.div>
+
+          {groups.map((group) => (
+            <motion.div
+              key={group.title}
+              variants={itemVariants}
+              className="space-y-5"
+            >
+              <h3 className="text-sm font-bold text-foreground">
+                {group.title}
+              </h3>
+
+              <nav className="flex flex-col items-start gap-3">
+                {group.links.map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className="text-sm text-muted-foreground transition-colors hover:text-accent-theme"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </nav>
+            </motion.div>
+          ))}
         </div>
 
         {/* Bottom Bar */}
@@ -153,8 +172,8 @@ const Footer = () => {
           variants={itemVariants}
           className="flex flex-col items-center justify-between gap-4 pt-6 text-xs text-muted-foreground sm:flex-row"
         >
-          <p dir="rtl">
-            © {new Date().getFullYear()} القعدة. جميع الحقوق محفوظة.
+          <p dir="ltr">
+            © {new Date().getFullYear()} Qa3da. All rights reserved.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2">

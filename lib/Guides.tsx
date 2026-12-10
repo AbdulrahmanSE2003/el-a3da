@@ -24,7 +24,7 @@ export function PlatformGuide() {
         </h3>
         <p className="text-sm leading-relaxed font-semibold text-ink-soft">
           القعدة تطبيق للشلة. بيفتحوه مع بعض في الخروجة أو على القهوة ويبدأ
-          الكلام والضحك والمنافسة. مفيش حسابات، مفيش تسجيل، افتح وابدأ.
+          الكلام والضحك والمنافسة. افتح وابدأ على طول — الحسابات لسه قريبًا.
         </p>
       </section>
 
@@ -83,7 +83,7 @@ export function PlatformGuide() {
           {[
             {
               icon: Users,
-              text: "ضيف أسماء اللاعبين قبل ما تبدأ — مفيش حسابات.",
+              text: "ضيف أسماء اللاعبين قبل ما تبدأ — من غير تسجيل.",
             },
             {
               icon: Trophy,

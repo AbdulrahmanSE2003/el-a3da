@@ -13,7 +13,7 @@ const page = () => {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
         <div className="flex items-center justify-between">
           <Hero />
           <div className={`flex items-center gap-3`}>

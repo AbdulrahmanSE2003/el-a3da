@@ -44,20 +44,29 @@ export function DarkCta({
   className,
 }: DarkCtaProps) {
   return (
-    <section className={cn("relative mx-auto max-w-7xl px-6 py-16 lg:px-10", className)}>
+    <section
+      className={cn(
+        "relative mx-auto max-w-7xl px-6 py-16 lg:px-10",
+        className
+      )}
+    >
       <motion.div
         variants={{
           hidden: { opacity: 0, y: 26 },
           visible: {
             opacity: 1,
             y: 0,
-            transition: { duration: 0.7, ease: "easeOut", staggerChildren: 0.12 },
+            transition: {
+              duration: 0.7,
+              ease: "easeOut",
+              staggerChildren: 0.12,
+            },
           },
         }}
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.25 }}
-        className="shadow-brutal relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-copper/40 bg-ink px-6 py-14 text-center text-background sm:px-12 dark:border-rose-gold/30 dark:bg-card dark:text-foreground lg:flex-row lg:justify-between lg:px-16 lg:text-right"
+        className="shadow-brutal relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-copper/40 bg-ink px-6 py-14 text-center text-background sm:px-12 lg:flex-row lg:justify-between lg:px-16 lg:text-right dark:border-rose-gold/30 dark:bg-card dark:text-foreground"
       >
         <div
           aria-hidden="true"

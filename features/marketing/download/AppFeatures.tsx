@@ -1,17 +1,23 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Gamepad2, Gift, Palette, Trophy, Users } from "lucide-react"
+import {
+  Gamepad2,
+  MessageSquare,
+  Palette,
+  RefreshCw,
+  WifiOff,
+} from "lucide-react"
 
 import { Eyebrow } from "../shared/Eyebrow"
 import { Reveal, StaggerGroup, StaggerItem } from "../shared/Reveal"
 
 const features = [
   { icon: Gamepad2, label: "كل الألعاب", note: "في مكان واحد" },
-  { icon: Users, label: "أصدقاء ومجموعات", note: "العبوا سوا" },
-  { icon: Trophy, label: "نقاط وإنجازات", note: "كل نقطة بحسابها" },
-  { icon: Palette, label: "ثيمات ومزاج", note: "على مزاجك" },
-  { icon: Gift, label: "متجر مخصص", note: "قريباً" },
+  { icon: WifiOff, label: "أوفلاين", note: "للألعاب المدعومة" },
+  { icon: Palette, label: "ثيمات ومزاج", note: "٥ أشكال" },
+  { icon: RefreshCw, label: "محتوى بيتحدّث", note: "لما النت يرجع" },
+  { icon: MessageSquare, label: "ملاحظاتك", note: "بتوصلنا" },
 ]
 
 export default function AppFeatures() {
@@ -25,7 +31,8 @@ export default function AppFeatures() {
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-8 text-ink-soft sm:text-base">
             من أول ما تفتح التطبيق لحد آخر ضحكة… كل حاجة معمولة عشان القعدة تبقى
-            أحلى.
+            أحلى. الألعاب المدعومة بتشتغل من غير إنترنت، والمحتوى بيتحدّث أول ما
+            النت يرجع.
           </p>
         </Reveal>
 
@@ -34,7 +41,7 @@ export default function AppFeatures() {
           stagger={0.08}
         >
           {features.map(({ icon: Icon, label, note }) => (
-            <StaggerItem key={label} className="h-full">
+            <StaggerItem key={label} className="h-full max-sm:last:col-span-2">
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ duration: 0.25 }}

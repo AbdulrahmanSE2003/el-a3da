@@ -34,7 +34,7 @@ const Header = ({
   }
 
   return (
-    <header className="relative z-10 w-full max-w-md">
+    <header className="relative z-10 w-full max-w-xl">
       <div className="flex items-center justify-between border-b border-ink/10 pb-3">
         <Link
           href={href || "/platform"}

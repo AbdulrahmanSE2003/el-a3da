@@ -1,22 +1,39 @@
 "use client"
 
-import { Apple, Download, MoreVertical, Plus, Share, Smartphone, Sparkles } from "lucide-react"
+import {
+  ArrowDownToLine,
+  Download,
+  ShieldCheck,
+  Smartphone,
+} from "lucide-react"
+import Link from "next/link"
+
+import joystickIllustration from "@/public/images/illustrations/joystick.png"
+import {
+  ANDROID_APK_URL,
+  CTA_LABELS,
+  HAS_ANDROID_APK,
+} from "@/lib/marketing/config"
 
 import { CurveTop } from "../shared/Decor"
 import { Eyebrow } from "../shared/Eyebrow"
+import { MotionArt } from "../shared/MotionArt"
 import { Reveal } from "../shared/Reveal"
-import InstallSteps from "./InstallSteps"
+import InstallSteps, { type InstallStep } from "./InstallSteps"
 
-const iosSteps = [
-  { icon: Share, text: "افتح القعدة في Safari واضغط على زر المشاركة" },
-  { icon: Plus, text: 'اختار "إضافة إلى الشاشة الرئيسية" (Add to Home Screen)' },
-  { icon: Smartphone, text: "اضغط إضافة — وهتلاقي القعدة على شاشتك الرئيسية" },
-]
-
-const androidSteps = [
-  { icon: MoreVertical, text: "افتح القعدة في Chrome واضغط على القائمة (⋮)" },
-  { icon: Download, text: 'اختار "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"' },
-  { icon: Smartphone, text: "اضغط تثبيت — وخلاص، القعدة بقت تطبيق" },
+const androidSteps: InstallStep[] = [
+  {
+    icon: Download,
+    text: "نزّل ملف APK من لينك التحميل الرسمي.",
+  },
+  {
+    icon: ShieldCheck,
+    text: "لو الموبايل سأل، اسمح بتثبيت التطبيقات من المصادر الخارجية.",
+  },
+  {
+    icon: Smartphone,
+    text: "افتح الملف، اضغط تثبيت، وابدأ القعدة.",
+  },
 ]
 
 export default function InstallSection() {
@@ -25,50 +42,80 @@ export default function InstallSection() {
       id="install"
       className="relative scroll-mt-24 bg-rose-gold/70 px-6 py-20 lg:px-10 dark:bg-card"
     >
+      <span id="android" className="sr-only" />
       <CurveTop tone="text-rose-gold/70 dark:text-card" />
 
       <div className="mx-auto max-w-5xl">
         <Reveal className="text-center">
-          <Eyebrow>التثبيت</Eyebrow>
+          <Eyebrow>تطبيق الأندرويد</Eyebrow>
           <h2 className="mt-5 text-3xl leading-tight font-black tracking-tight text-ink sm:text-4xl">
-            ثبّتها في ثانية… من غير متجر.
+            تثبيت مباشر… من غير متجر.
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-sm leading-8 text-ink-soft sm:text-base">
-            القعدة بتشتغل كتطبيق ويب (PWA). ثبّتها على شاشتك الرئيسية وافتحها زي
-            أي تطبيق تاني.
+            تطبيق القعدة بيتوزّع كملف APK مباشر. نزّله من اللينك الرسمي بس،
+            والألعاب المدعومة هتشتغل حتى من غير إنترنت.
           </p>
         </Reveal>
 
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
+        <div className="mt-10 grid items-center gap-6 md:grid-cols-[1.1fr_0.9fr]">
           <Reveal delay={0.05}>
             <InstallSteps
-              platform="iPhone"
-              browser="Safari"
-              icon={Apple}
-              steps={iosSteps}
-            />
-          </Reveal>
-
-          <Reveal delay={0.12}>
-            <InstallSteps
               platform="Android"
-              browser="Chrome"
+              browser="APK مباشر"
               icon={Smartphone}
               steps={androidSteps}
             />
           </Reveal>
+
+          <Reveal delay={0.12} className="relative hidden md:block">
+            <div className="relative mx-auto aspect-square w-full max-w-xs">
+              <MotionArt
+                src={joystickIllustration}
+                alt="دراع ألعاب القعدة"
+                reveal={false}
+                variant="bob"
+                duration={6}
+                sizes="320px"
+                className="size-full"
+              />
+            </div>
+          </Reveal>
         </div>
 
         <Reveal delay={0.18}>
-          <div className="mt-5 flex flex-col items-start gap-3 rounded-[1.75rem] border border-copper/25 bg-card/80 p-5 sm:flex-row sm:items-center">
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-2xl bg-accent-theme/20 text-copper">
-              <Sparkles className="size-5" strokeWidth={2} />
-            </span>
+          <div className="mt-6 flex flex-col items-start gap-4 rounded-[1.75rem] border border-copper/25 bg-card/80 p-5 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-sm leading-7 font-bold text-ink-soft">
-              بتفتح من الكمبيوتر؟ مفيش مشكلة — القعدة شغالة على المتصفح على طول،
-              وكل اللي محتاجه زرار واحد: ابدأ القعدة.
+              {HAS_ANDROID_APK
+                ? "اللينك الرسمي للتحميل جاهز. نزّل النسخة، وثبّتها على موبايلك."
+                : "لينك تحميل الأندرويد الرسمي هيتحط هنا أول ما النسخة تبقى جاهزة. لحد ساعتها، جرّب القعدة على الويب."}
             </p>
+
+            {HAS_ANDROID_APK ? (
+              <Link
+                href={ANDROID_APK_URL ?? "#android"}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-copper/40 bg-copper/10 px-5 py-2.5 text-sm font-black text-copper transition-colors hover:bg-copper/20"
+              >
+                {CTA_LABELS.androidDownload}
+                <ArrowDownToLine className="size-4" />
+              </Link>
+            ) : (
+              <Link
+                href="/platform"
+                className="inline-flex shrink-0 items-center gap-2 rounded-full border border-copper/40 bg-copper/10 px-5 py-2.5 text-sm font-black text-copper transition-colors hover:bg-copper/20"
+              >
+                {CTA_LABELS.webTrial}
+              </Link>
+            )}
           </div>
+        </Reveal>
+
+        <Reveal delay={0.22}>
+          <p className="mt-4 text-center text-xs leading-6 text-ink-soft">
+            الحسابات والمزامنة والمتجر — لما تتاح — هتحتاج إنترنت. الويب كذلك
+            بيحتاج إنترنت، ومش بيشتغل أوفلاين.
+          </p>
         </Reveal>
       </div>
     </section>

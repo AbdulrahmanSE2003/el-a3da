@@ -2,7 +2,7 @@ import type { Metadata } from "next"
 
 import ChangelogHero from "@/features/marketing/changelog/ChangelogHero"
 import ChangelogContent from "@/features/marketing/changelog/ChangelogContent"
-import SubscribeCard from "@/features/marketing/changelog/SubscribeCard"
+import ChangelogCta from "@/features/marketing/changelog/ChangelogCta"
 
 export const metadata: Metadata = {
   title: "التحديثات — كل جديد في القعدة",
@@ -16,7 +16,7 @@ export default function ChangelogPage() {
     <div className="relative overflow-hidden">
       <ChangelogHero />
       <ChangelogContent />
-      <SubscribeCard />
+      <ChangelogCta />
     </div>
   )
 }

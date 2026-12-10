@@ -10,7 +10,7 @@ import AboutCta from "@/features/marketing/about/AboutCta"
 export const metadata: Metadata = {
   title: "عن القعدة — أكثر من منصة ألعاب",
   description:
-    "القعدة هي مساحة تجمعنا: نلعب، نضحك، ونصنع ذكريات جديدة مع أصحابنا. اعرف قصتنا ومهمتنا ورؤيتنا.",
+    "القعدة مساحة ترفيه اجتماعي تجمع الشلة على تجربة واحدة. اعرف قصتنا، مهمتنا، ورؤيتنا للموبايل اللي بيجمع الناس بدل ما يفرّقهم.",
   alternates: { canonical: "/about" },
 }
 

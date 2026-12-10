@@ -24,7 +24,7 @@ export default function ChangelogContent() {
         <div className="relative">
           <span
             aria-hidden="true"
-            className="absolute inset-y-2 right-[6px] w-0.5 rounded-full bg-gradient-to-b from-copper/50 via-copper/25 to-transparent"
+            className="absolute inset-y-2 right-1.5 w-0.5 rounded-full bg-gradient-to-b from-copper/50 via-copper/25 to-transparent"
           />
 
           <ol className="space-y-5">
@@ -61,10 +61,6 @@ export default function ChangelogContent() {
             </motion.button>
           </div>
         )}
-
-        <p className="mt-8 pr-9 text-center font-mono text-[11px] tracking-widest text-ink-soft/80 sm:pr-12">
-          {updates.length} تحديثات موثّقة · كل قعدة وليها حكاية
-        </p>
       </div>
     </section>
   )

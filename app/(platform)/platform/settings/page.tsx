@@ -15,7 +15,7 @@ export default function SettingsPage() {
     <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-6 pb-24 text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
         <Header stamp="SETTINGS" />
         <header className="mb-8 flex flex-col gap-2">
           <p className="text-xs font-black tracking-[0.25em] text-copper uppercase">
@@ -23,7 +23,7 @@ export default function SettingsPage() {
           </p>
           <h1 className="text-3xl font-black tracking-tight">الإعدادات</h1>
           <p className="text-sm leading-relaxed font-medium text-ink-soft">
-            ظبّط حسابك وتفضلاتك في القعدة بالشكل اللي يريحك.
+            ظبّط تفضيلاتك في القعدة بالشكل اللي يريحك.
           </p>
         </header>
 

@@ -7,9 +7,9 @@ import DownloadFaq from "@/features/marketing/download/DownloadFaq"
 import DownloadCta from "@/features/marketing/download/DownloadCta"
 
 export const metadata: Metadata = {
-  title: "تحميل القعدة — القعدة معاك في أي مكان",
+  title: "تحميل القعدة — تطبيق الأندرويد",
   description:
-    "حمّل القعدة واستمتع بتجربة ألعاب وتحديات سريعة. متاحة على المتصفح، وبتتثبت على iPhone و Android في ثانية.",
+    "نزّل تطبيق القعدة للأندرويد مباشرة، والعب الألعاب المدعومة من غير إنترنت. أو جرّب القعدة على الويب من غير تحميل.",
   alternates: { canonical: "/download" },
 }
 

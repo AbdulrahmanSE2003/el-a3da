@@ -1,29 +1,39 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Compass, Rocket, Users } from "lucide-react"
+
+import freindsIllustration from "@/public/images/illustrations/freinds.png"
+import joystickIllustration from "@/public/images/illustrations/joystick.png"
+import rocketIllustration from "@/public/images/illustrations/rocket.png"
 
 import { Eyebrow } from "../shared/Eyebrow"
+import { MotionArt } from "../shared/MotionArt"
 import { Reveal, StaggerGroup, StaggerItem } from "../shared/Reveal"
 
 const principles = [
   {
     number: "01",
-    icon: Compass,
+    image: joystickIllustration,
+    alt: "دراع ألعاب — الفكرة بسيطة وسريعة",
     label: "الفكرة",
     text: "تطبيق يخلي القعدة تبدأ في ثواني — ألعاب، تحديات، ومواضيع جاهزة للشلة.",
+    variant: "float" as const,
   },
   {
     number: "02",
-    icon: Rocket,
+    image: rocketIllustration,
+    alt: "صاروخ القعدة — المبدأ ينطلق بسرعة",
     label: "المبدأ",
-    text: "بسيط، سريع، مش محتاج تسجيل. تفتحه وتبدأ على طول، من غير تعقيد.",
+    text: "بسيط وسريع. تفتحه وتبدأ على طول، من غير تعقيد ومن غير خطوات زيادة.",
+    variant: "sway" as const,
   },
   {
     number: "03",
-    icon: Users,
+    image: freindsIllustration,
+    alt: "أصحاب بيعملوا high five — القعدة للشلة",
     label: "لمين؟",
     text: "لأي شلة عندها قعدة وناقصها بس الـ spark اللي يولّع الحكاية.",
+    variant: "bob" as const,
   },
 ]
 
@@ -42,8 +52,11 @@ export default function AboutPrinciples() {
           </Reveal>
         </div>
 
-        <StaggerGroup className="mt-10 grid gap-5 md:grid-cols-3" stagger={0.12}>
-          {principles.map(({ number, icon: Icon, label, text }) => (
+        <StaggerGroup
+          className="mt-10 grid gap-5 md:grid-cols-3"
+          stagger={0.12}
+        >
+          {principles.map(({ number, image, alt, label, text, variant }) => (
             <StaggerItem key={label} className="h-full">
               <motion.article
                 whileHover={{ y: -6 }}
@@ -54,11 +67,17 @@ export default function AboutPrinciples() {
                   {number}
                 </span>
 
-                <span className="flex size-12 items-center justify-center rounded-2xl bg-accent-theme/20 text-copper transition-transform duration-300 group-hover:-rotate-6">
-                  <Icon className="size-6" strokeWidth={1.8} />
-                </span>
+                <MotionArt
+                  src={image}
+                  alt={alt}
+                  reveal={false}
+                  variant={variant}
+                  duration={6}
+                  sizes="104px"
+                  className="size-22 transition-transform duration-500 group-hover:scale-105"
+                />
 
-                <h3 className="mt-5 font-mono text-xs font-black tracking-[0.2em] text-copper">
+                <h3 className="mt-4 text-xs font-black tracking-[0.2em] text-copper">
                   {label}
                 </h3>
 

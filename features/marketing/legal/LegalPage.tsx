@@ -4,7 +4,7 @@ import { motion } from "framer-motion"
 import { CalendarClock, Scale } from "lucide-react"
 
 import { Eyebrow } from "../shared/Eyebrow"
-import { GoldBlob, RoseBlob } from "../shared/Decor"
+import { GoldBlob } from "../shared/Decor"
 import { Reveal, StaggerGroup, StaggerItem } from "../shared/Reveal"
 
 export type LegalSection = {
@@ -33,7 +33,6 @@ export function LegalPage({
     <div className="relative">
       <section className="relative overflow-hidden px-6 pt-28 pb-10 lg:px-10 lg:pt-32">
         <GoldBlob className="-top-10 -left-20 size-72" />
-        <RoseBlob className="top-20 -right-24 size-72" />
 
         <div className="relative mx-auto max-w-4xl text-center">
           <Eyebrow>{eyebrow}</Eyebrow>

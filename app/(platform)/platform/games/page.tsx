@@ -10,7 +10,7 @@ export default function GamesPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
         <Header stamp="GAMES" />
 
         <div className="mt-8 mb-6">

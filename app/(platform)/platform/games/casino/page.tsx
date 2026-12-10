@@ -19,7 +19,7 @@ const CasinoPage = () => {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-col gap-3">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3">
         <Header stamp="CASINO" href="/platform/games" linkText="الألعاب" />
         <Casino />
       </div>

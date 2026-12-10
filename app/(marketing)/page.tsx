@@ -22,7 +22,7 @@ const LandingPage = () => {
   }, [router])
 
   return (
-    <main className="min-h-screen bg-paper pt-16 text-ink">
+    <div className="relative overflow-hidden">
       {/* HERO */}
       <Hero />
 
@@ -36,7 +36,7 @@ const LandingPage = () => {
 
       {/* FINAL CTA */}
       <CTA />
-    </main>
+    </div>
   )
 }
 

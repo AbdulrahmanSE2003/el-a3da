@@ -2,6 +2,7 @@
 
 import { Qa3daHeader } from "@/features/marketing/layout/Qa3daHeader"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import loadingIllu from "@/public/images/illustrations/loading.png"
 import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
 import { useState } from "react"
@@ -34,10 +35,8 @@ export const loadingTips = [
   "ثانية واحدة.. الحماس بيتجهز!",
   "لو صاحبك كسب، متنساش تراجع قواعد اللعبة 👀",
   "التحميل قرب يخلص.. جهّز أعصابك!",
-  "متنساش تعمل حساب عشان تستمتع بكل مميزات القعدة.",
+  "الحسابات قريبًا.. دلوقتي تقدر تلعب من غير تسجيل.",
 ]
-
-const SPINNER_DOTS = Array.from({ length: 12 }, (_, index) => index)
 
 export default function LoadingState({
   homeHref = "/",
@@ -57,11 +56,17 @@ export default function LoadingState({
     >
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
       <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
-        <Image
-          src={loadingIllu}
-          alt="جاري التحميل"
-          className="mb-5 w-full max-w-[320px] object-contain select-none sm:mb-6 sm:max-w-102.5"
-        />
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [-1, 1, -1] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
+          className="mb-5 w-full max-w-[320px] sm:mb-6 sm:max-w-102.5"
+        >
+          <Image
+            src={loadingIllu}
+            alt="جاري التحميل"
+            className="w-full object-contain select-none"
+          />
+        </motion.div>
 
         <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
           جاري التحميل...

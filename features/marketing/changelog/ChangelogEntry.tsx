@@ -5,9 +5,6 @@ import { motion } from "framer-motion"
 import { labelColor } from "@/lib/constants"
 import { getArabicLabel } from "@/lib/utils"
 
-import { ArtSlot } from "../shared/ArtSlot"
-import { changelogArt } from "./art"
-
 export type ChangelogUpdate = {
   version: string
   date: string
@@ -25,20 +22,22 @@ export default function ChangelogEntry({
   update,
   index = 0,
 }: ChangelogEntryProps) {
-  const art = changelogArt[update.version]
-
   return (
     <motion.li
       initial={{ opacity: 0, y: 22 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.5, delay: Math.min(index, 6) * 0.05, ease: "easeOut" }}
+      transition={{
+        duration: 0.5,
+        delay: Math.min(index, 6) * 0.05,
+        ease: "easeOut",
+      }}
       className="relative pr-9 sm:pr-12"
     >
       {/* Timeline node */}
       <span
         aria-hidden="true"
-        className="absolute top-9 right-0 size-3.5 rounded-full border-2 border-copper bg-background shadow-[0_0_0_4px_rgba(217,149,24,0.16)]"
+        className="absolute top-9 right-0 size-3.5 rounded-full border-2 border-copper bg-background"
       />
 
       <article className="group relative overflow-hidden rounded-[1.75rem] border border-border/70 bg-card p-4 transition-all duration-300 hover:-translate-y-1 hover:border-copper/40 hover:shadow-[0_26px_55px_-38px_rgba(32,27,21,0.7)] sm:p-5">
@@ -68,20 +67,6 @@ export default function ChangelogEntry({
               {update.description}
             </p>
           </div>
-
-          {art && (
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.4rem] bg-gradient-to-br from-rose-gold/60 via-paper-warm to-accent-theme/20 dark:from-card dark:via-paper-warm dark:to-accent-theme/10 sm:aspect-square">
-              <ArtSlot
-                slot={art.slot}
-                alt={art.alt}
-                src={art.src}
-                unoptimized={art.unoptimized}
-                className="size-full rounded-[1.4rem]"
-                imageClassName="p-2 transition-transform duration-500 group-hover:scale-105"
-                sizes="(max-width: 640px) 100vw, 150px"
-              />
-            </div>
-          )}
         </div>
       </article>
     </motion.li>

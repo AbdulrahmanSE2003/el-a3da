@@ -19,9 +19,26 @@ const ibmPlexMono = IBM_Plex_Mono({
   display: "swap",
 })
 
+const siteTitle = "القعدة — منصة ترفيه اجتماعي للقعدات"
+const siteDescription =
+  "القعدة منصة ترفيه اجتماعي بتجمع الشلة على تجربة واحدة: ألعاب، تحديات، ومواضيع. كل قعدة وليها حكاية."
+
 export const metadata: Metadata = {
-  title: "القعدة — كل قعدة وليها حكاية",
-  description: "تطبيق ويب مصري اجتماعي للشلة على القهوة أو في أي قعدة.",
+  applicationName: "القعدة",
+  title: siteTitle,
+  description: siteDescription,
+  openGraph: {
+    title: siteTitle,
+    description: siteDescription,
+    type: "website",
+    siteName: "القعدة",
+    locale: "ar_EG",
+  },
+  twitter: {
+    card: "summary",
+    title: siteTitle,
+    description: siteDescription,
+  },
 }
 
 export const viewport: Viewport = {

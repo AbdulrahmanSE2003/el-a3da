@@ -4,6 +4,7 @@ import Link from "next/link"
 import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
 import { HomeIcon, RefreshCwIcon } from "lucide-react"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import { Qa3daHeader } from "@/features/marketing/layout/Qa3daHeader"
 import DotsPattern from "@/components/layout/DotsPattern"
 import errorIllu from "@/public/images/illustrations/error.png"
@@ -46,11 +47,17 @@ export default function Error({
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
       <main className="relative z-10 mx-auto flex w-full max-w-xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
-        <Image
-          src={errorIllu}
-          alt="حدث خطأ"
-          className="mb-6 w-full max-w-[320px] object-contain select-none sm:mb-8 sm:max-w-102.5"
-        />
+        <motion.div
+          animate={{ y: [0, -8, 0], rotate: [1, -1, 1] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+          className="mb-6 w-full max-w-[320px] sm:mb-8 sm:max-w-102.5"
+        >
+          <Image
+            src={errorIllu}
+            alt="حدث خطأ"
+            className="w-full object-contain select-none"
+          />
+        </motion.div>
 
         <h1 className="text-2xl font-extrabold tracking-tight text-ink sm:text-4xl">
           {title}

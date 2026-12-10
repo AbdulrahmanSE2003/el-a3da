@@ -9,15 +9,15 @@ import {
   Trophy,
   Zap,
 } from "lucide-react"
-import Image from "next/image"
 import Link from "next/link"
 
 import aboutIllustration from "@/public/images/illustrations/about.png"
 import { Button } from "@/components/ui/button"
 
-import { DotGrid, GoldBlob, RoseBlob } from "../shared/Decor"
+import { DotGrid, GoldBlob } from "../shared/Decor"
 import { Eyebrow } from "../shared/Eyebrow"
 import { Mark } from "../shared/Mark"
+import { MotionArt } from "../shared/MotionArt"
 import { StaggerGroup, StaggerItem } from "../shared/Reveal"
 
 const chips = [
@@ -30,7 +30,6 @@ export default function AboutIntro() {
   return (
     <section className="relative overflow-hidden px-6 pt-28 pb-10 lg:px-10 lg:pt-32">
       <GoldBlob className="-top-10 -left-24 size-80 sm:size-96" />
-      <RoseBlob className="top-24 -right-24 size-72" />
       <DotGrid className="top-32 left-4 sm:left-10" columns={4} rows={4} />
 
       <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-8">
@@ -40,17 +39,17 @@ export default function AboutIntro() {
           </StaggerItem>
 
           <StaggerItem>
-            <h1 className="mt-6 text-4xl leading-snug font-black tracking-tight text-ink sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-3xl leading-snug font-black tracking-tight text-ink sm:text-5xl lg:text-6xl">
               أكثر من
-              <br className="hidden sm:block" />{" "}
-              <Mark className="text-ink-glow">منصة ألعاب</Mark>!
+              <br className="hidden sm:block" /> <Mark>منصة ألعاب</Mark>!
             </h1>
           </StaggerItem>
 
           <StaggerItem>
             <p className="mx-auto mt-6 max-w-xl text-base leading-9 text-ink-soft sm:text-lg lg:mx-0">
-              القعدة هي مساحة تجمعنا.. نلعب فيها.. نضحك.
-              <br className="hidden sm:block" /> ونصنع ذكريات جديدة مع أصحابنا.
+              القعدة مساحة تجمع الشلة على تجربة واحدة.
+              <br className="hidden sm:block" /> بدل ما كل واحد يمسك موبايله
+              لوحده، خلّوا الموبايلات تجمعكم.
             </p>
           </StaggerItem>
 
@@ -100,20 +99,16 @@ export default function AboutIntro() {
           className="relative mx-auto w-full max-w-xl"
         >
           <div className="relative aspect-[5/4]">
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-              className="relative size-full"
-            >
-              <Image
-                src={aboutIllustration}
-                alt="شخصية القعدة وسط شريط ذهبي وألعاب"
-                fill
-                priority
-                sizes="(max-width: 1024px) 90vw, 45vw"
-                className="object-contain"
-              />
-            </motion.div>
+            <MotionArt
+              src={aboutIllustration}
+              alt="شخصية القعدة وسط شريط ذهبي وألعاب"
+              priority
+              reveal={false}
+              variant="pan"
+              duration={6}
+              sizes="(max-width: 1024px) 90vw, 45vw"
+              className="size-full"
+            />
 
             <motion.div
               animate={{ y: [0, -8, 0], rotate: [0, 4, 0] }}

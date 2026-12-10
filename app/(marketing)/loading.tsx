@@ -1,6 +1,10 @@
 export default function MarketingLoading() {
   return (
-    <div className="px-6 pt-28 pb-20 lg:px-10" aria-busy="true" aria-live="polite">
+    <div
+      className="px-6 pt-28 pb-20 lg:px-10"
+      aria-busy="true"
+      aria-live="polite"
+    >
       <span className="sr-only">جاري التحميل…</span>
 
       <div className="mx-auto max-w-6xl animate-pulse">

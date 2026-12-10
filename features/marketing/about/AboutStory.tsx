@@ -2,18 +2,21 @@
 
 import { motion } from "framer-motion"
 import { Quote } from "lucide-react"
-import Image from "next/image"
 
 import storyIllustration from "@/public/images/story.png"
 
 import { CurveTop, DotGrid } from "../shared/Decor"
 import { Eyebrow } from "../shared/Eyebrow"
+import { MotionArt } from "../shared/MotionArt"
 import { Reveal } from "../shared/Reveal"
 
 const milestones = [
-  { year: "10 سبتمبر 2026", text: "كلها بدأت بفكرة بسيطة في قعدة شاي." },
-  { year: "16 2026 أكتوبر", text: "أول ألعاب، أول تحديات، وأول ضحك من القلب." },
-  { year: "02 ديسمبر 2026", text: "القعدة بقت عادة… واللمة بقت أحلى." },
+  { year: "10 سبتمبر 2026", text: "أول إصدار — مواضيع وتحديات للقعدة." },
+  {
+    year: "سبتمبر — أكتوبر 2026",
+    text: "ألعاب القعدة، القنبلة، والثيمات الجديدة.",
+  },
+  { year: "نوفمبر 2026", text: "أبو عمر وصل، والقعدة بقت أجمل." },
 ]
 
 export default function AboutStory() {
@@ -71,12 +74,15 @@ export default function AboutStory() {
             />
             <div className="relative overflow-hidden rounded-[2rem] border border-copper/25 bg-gradient-to-br from-card via-card to-accent-theme/20 p-4 shadow-[0_30px_60px_-40px_rgba(32,27,21,0.7)]">
               <div className="relative aspect-square overflow-hidden rounded-[1.4rem] bg-paper-warm/70">
-                <Image
+                <MotionArt
                   src={storyIllustration}
                   alt="رحلة القعدة — ألعاب وتحديات وحكايات"
-                  fill
+                  reveal={false}
+                  variant="float"
+                  duration={6.5}
                   sizes="(max-width: 1024px) 90vw, 45vw"
-                  className="object-contain p-2"
+                  className="size-full"
+                  imageClassName="p-2"
                 />
               </div>
             </div>

@@ -1,11 +1,14 @@
 import type { StaticImageData } from "next/image"
 
-import amir from "@/public/images/amir.png"
 import bomb from "@/public/images/bomb.png"
 import casino from "@/public/images/casino.png"
 import ekni3ni from "@/public/images/ekni3ni.png"
 import heroIllustration from "@/public/images/hero-illustration.png"
 import storyIllustration from "@/public/images/story.png"
+import joystick2 from "@/public/images/illustrations/joystick2.png"
+import playing from "@/public/images/illustrations/playing.png"
+import rocket from "@/public/images/illustrations/rocket.png"
+import winter from "@/public/images/illustrations/winter.png"
 
 export type ChangelogArt = {
   /** Omit the source to render the loud "missing art" placeholder. */
@@ -17,7 +20,7 @@ export type ChangelogArt = {
 
 /**
  * Per-version artwork for the changelog timeline.
- * Slots without `src` are intentionally visible TODOs.
+ * Every shipped version points at a real asset so no placeholder leaks out.
  */
 export const changelogArt: Record<string, ChangelogArt> = {
   "2.3.0": {
@@ -27,7 +30,8 @@ export const changelogArt: Record<string, ChangelogArt> = {
     unoptimized: true,
   },
   "2.2.0": {
-    alt: "نظام أصوات جديد",
+    src: joystick2,
+    alt: "دراع ألعاب — نظام الأصوات الجديد",
     slot: "changelog-sounds-2-2-0",
   },
   "2.1.0": {
@@ -36,11 +40,13 @@ export const changelogArt: Record<string, ChangelogArt> = {
     slot: "changelog-bomb",
   },
   "2.0.0": {
+    src: winter,
     alt: "ثيمات القعدة الجديدة",
     slot: "changelog-themes-2-0-0",
   },
   "1.4.1": {
-    alt: "تحسينات الاستقرار",
+    src: rocket,
+    alt: "تحسينات في الاستقرار",
     slot: "changelog-stability-1-4-1",
   },
   "1.4.0": {
@@ -54,7 +60,7 @@ export const changelogArt: Record<string, ChangelogArt> = {
     slot: "changelog-ekni3ni",
   },
   "1.2.0": {
-    src: amir,
+    src: playing,
     alt: "أدلة الاستخدام",
     slot: "changelog-guides-1-2-0",
   },

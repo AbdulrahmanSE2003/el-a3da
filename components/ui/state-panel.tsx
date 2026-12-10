@@ -79,7 +79,7 @@ export function StatePanel({
 
       <div
         className={cn(
-          "relative z-10 mx-auto flex w-full max-w-md flex-col items-center gap-4 border-2 border-ink bg-paper-warm p-5 text-center shadow-[5px_5px_0_var(--color-ink)] sm:gap-5 sm:p-8 sm:shadow-[6px_6px_0_var(--color-ink)]",
+          "relative z-10 mx-auto flex w-full max-w-xl flex-col items-center gap-4 border-2 border-ink bg-paper-warm p-5 text-center shadow-[5px_5px_0_var(--color-ink)] sm:gap-5 sm:p-8 sm:shadow-[6px_6px_0_var(--color-ink)]",
           !isFull && "min-h-[min(70dvh,28rem)] justify-center"
         )}
       >
