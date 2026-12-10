@@ -15,6 +15,7 @@ import { punishments } from "@/contents/punishments"
 import { sheikhQuestions } from "@/contents/sheikh-questions"
 import { topics } from "@/contents/topics"
 import { zadTopics } from "@/contents/zad"
+import { sellPoints } from "@/contents/sell"
 
 import { readCachedSet } from "./cache"
 import type { ContentQuestion, ContentSetId } from "./types"
@@ -30,6 +31,7 @@ const BUNDLED: Partial<Record<ContentSetId, readonly ContentQuestion[]>> = {
   sheikh: sheikhQuestions,
   topics,
   zad: zadTopics,
+  sell: sellPoints,
   punishments,
 }
 

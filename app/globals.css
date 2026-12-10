@@ -248,6 +248,15 @@
   @apply flex w-28 items-center justify-center gap-2 text-xs text-danger-brand/40;
 }
 
+@keyframes wave {
+  0%, 100% { transform: scaleY(var(--wave-trough, 0.2)); }
+  50% { transform: scaleY(var(--wave-peak, 1)); }
+}
+
+@utility animate-wave {
+  animation: wave var(--wave-duration, 480ms) ease-in-out infinite;
+}
+
 .hide-scrollbar {
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE */
