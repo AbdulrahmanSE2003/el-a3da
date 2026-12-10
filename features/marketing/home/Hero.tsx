@@ -73,12 +73,14 @@ const Hero = () => {
             </Link>
           </Button>
 
-          <Link
-            href="/about"
-            className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-bold transition-all duration-300 hover:border-accent-theme hover:bg-accent-theme/10"
-          >
-            اعرف القعدة
-          </Link>
+          <Button variant={"marketingOutline"} asChild>
+            <Link
+              href="/about"
+              className="inline-flex items-center gap-2 rounded-full border border-border px-7 py-4 text-sm font-bold transition-all duration-300 hover:border-accent-theme hover:bg-accent-theme/10"
+            >
+              اعرف القعدة
+            </Link>
+          </Button>
         </motion.div>
       </motion.div>
 

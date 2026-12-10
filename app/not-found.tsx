@@ -7,6 +7,7 @@ import { HomeIcon } from "lucide-react"
 import { Qa3daFooter } from "@/features/marketing/layout/Qa3daFooter"
 import DotsPattern from "@/components/layout/DotsPattern"
 import notFoundIllu from "@/public/images/illustrations/not-found.png"
+import { Button } from "@/components/ui/button"
 
 interface NotFoundStateProps {
   homeHref?: string
@@ -45,14 +46,17 @@ export default function NotFoundState({
           أو الرابط غير صحيح.
         </p>
 
-        <Link
-          href={homeHref}
-          onClick={onHomeClick}
-          className={`mt-6 sm:mt-7 ${primaryButtonClass}`}
+        <Button
+          asChild
+          variant={"marketing"}
+          size={"sm"}
+          className={`rounded-full`}
         >
-          <HomeIcon className="h-4 w-4" />
-          <span>العودة للرئيسية</span>
-        </Link>
+          <Link href={homeHref} onClick={onHomeClick}>
+            <HomeIcon className="h-4 w-4" />
+            <span>العودة للرئيسية</span>
+          </Link>
+        </Button>
       </main>
 
       <Qa3daFooter />
