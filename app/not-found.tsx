@@ -27,8 +27,9 @@ export default function NotFoundState({
       <DotsPattern length={25} grid="grid-cols-5" />
       <Qa3daHeader homeHref={homeHref} onHomeClick={onHomeClick} />
 
-      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 pt-2 pb-28 text-center sm:px-6 sm:pb-32">
+      <main className="relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center px-4 pt-2 text-center sm:px-6">
         <Image
+          priority
           src={notFoundIllu}
           alt="مشهد الصفحة غير الموجودة"
           className="mb-5 w-full max-w-85 object-contain select-none sm:mb-7 sm:max-w-120 md:max-w-120"

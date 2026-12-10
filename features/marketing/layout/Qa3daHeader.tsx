@@ -37,7 +37,7 @@ export function Qa3daHeader({ homeHref = "/", onHomeClick }: Qa3daHeaderProps) {
       <Button
         variant={"marketing"}
         size={"sm"}
-        className={`rounded-full`}
+        className={`rounded-full text-xs`}
         asChild
       >
         <Link href={homeHref} onClick={onHomeClick}>
