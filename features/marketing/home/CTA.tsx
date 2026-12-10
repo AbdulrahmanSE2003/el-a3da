@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { ArrowLeft } from "lucide-react"
 import Link from "next/link"
-import { Button } from "../ui/button"
+import { Button } from "../../../components/ui/button"
 
 const container = {
   hidden: { opacity: 0, y: 24 },

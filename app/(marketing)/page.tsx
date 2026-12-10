@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { useEffect } from "react"
 import Benefits from "@/features/marketing/home/Benefits"
 import Features from "@/features/marketing/home/Features"
-import CTA from "@/components/layout/CTA"
+import CTA from "@/features/marketing/home/CTA"
 import Story from "@/features/marketing/home/Story"
 
 const LandingPage = () => {
@@ -20,6 +20,8 @@ const LandingPage = () => {
       router.replace("/platform")
     }
   }, [router])
+
+  throw new Error("asdad")
 
   return (
     <main className="min-h-screen bg-paper pt-16 text-ink">
