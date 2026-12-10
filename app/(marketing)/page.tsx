@@ -21,8 +21,6 @@ const LandingPage = () => {
     }
   }, [router])
 
-  throw new Error("asdad")
-
   return (
     <main className="min-h-screen bg-paper pt-16 text-ink">
       {/* HERO */}

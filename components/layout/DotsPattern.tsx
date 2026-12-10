@@ -11,7 +11,7 @@ export default function DotsPattern({
     <div
       aria-hidden="true"
       className={cn(
-        "pointer-events-none absolute top-20 left-4 grid gap-2 opacity-50 sm:left-10",
+        "pointer-events-none absolute top-20 right-4 grid gap-2 opacity-50 sm:right-10",
         grid
       )}
     >
