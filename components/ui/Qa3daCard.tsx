@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { useMounted } from "@/hooks/use-mounted"
-import { createSoundPlayer } from "@/games/lib/audio/sound-player"
+import { useSound } from "@/lib/sounds"
 
 export interface Qa3daCardProps {
   id: string
@@ -11,9 +11,6 @@ export interface Qa3daCardProps {
   badgeLabel?: string
   category?: string
 }
-
-const FLIP_SOUND_SRC = "/sounds/flipcard.wav"
-const flipPlayer = createSoundPlayer()
 
 export default function Qa3daCard({
   id,
@@ -23,6 +20,10 @@ export default function Qa3daCard({
 }: Qa3daCardProps) {
   const mounted = useMounted()
   const previousIdRef = useRef<string | null>(null)
+  const {
+    play,
+    settings: { enabled },
+  } = useSound()
 
   // تشغيل صوت قلب البطاقة عندما يتغيّر المعرف (بطاقة جديدة)،
   // وليس عند التركيب الأولي للمكون.
@@ -34,9 +35,9 @@ export default function Qa3daCard({
 
     if (previousIdRef.current !== id) {
       previousIdRef.current = id
-      flipPlayer.play(FLIP_SOUND_SRC, 0.6)
+      if (enabled) play("flip")
     }
-  }, [id])
+  }, [id, play, enabled])
 
   return (
     <div

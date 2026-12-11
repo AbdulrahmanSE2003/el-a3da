@@ -3,10 +3,7 @@
 import { useEffect, useState } from "react"
 import { Button } from "./button"
 import { PartyPlayer } from "@/store/party-store"
-import { createSoundPlayer } from "@/games/lib/audio/sound-player"
-
-const SPIN_SOUND_SRC = "/sounds/spin.wav"
-const spinPlayer = createSoundPlayer()
+import { useSound } from "@/lib/sounds"
 
 type SpinnerProps = {
   width?: number
@@ -38,12 +35,18 @@ const Spinner = ({
   const [winner, setWinner] = useState<string | null>(null)
   const [selectedItem, setSelectedItem] = useState<string | null>(null)
 
+  const {
+    settings: { enabled },
+    play,
+    stop,
+  } = useSound()
+
   // إيقاف صوت الدوران عند إزالة المكون أثناء الدوران.
   useEffect(() => {
     return () => {
-      spinPlayer.stop(SPIN_SOUND_SRC)
+      stop("spin")
     }
-  }, [])
+  }, [stop])
 
   if (items.length === 0) return null
 
@@ -84,7 +87,8 @@ const Spinner = ({
     setIsSpinning(true)
 
     // تشغيل صوت دوران العجلة عند بدء اللفة حقيقية (ليس عند التركيب الأولي).
-    spinPlayer.play(SPIN_SOUND_SRC, 0.7)
+    // spinPlayer.play(SPIN_SOUND_SRC, 0.7)
+    if (enabled) play("spin")
 
     setRotation((current) => {
       const extraRotation = (targetRotation - (current % 360) + 360) % 360
@@ -106,7 +110,8 @@ const Spinner = ({
     setSelectedItem(winner)
     setIsSpinning(false)
 
-    spinPlayer.stop(SPIN_SOUND_SRC)
+    // spinPlayer.stop(SPIN_SOUND_SRC)
+    stop("spin")
 
     if (!winner) return
     const player = players.find((p) => p.name === winner)

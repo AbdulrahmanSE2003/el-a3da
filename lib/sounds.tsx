@@ -10,7 +10,6 @@ import {
   useState,
   type PropsWithChildren,
 } from "react"
-import { isSoundEffectsMuted } from "@/games/lib/audio/sound-mute"
 
 export const SOUND_SOURCES = {
   flip: "/sounds/flipcard.wav",
@@ -57,6 +56,7 @@ export const SOUND_VOLUME_LEVELS = [
 ] as const
 
 const SOUND_SETTINGS_STORAGE_KEY = "qa3da-sound-settings"
+const SOUND_MUTED_STORAGE_KEY = "qa3da-sound-muted"
 
 function clampVolume(value: number) {
   if (!Number.isFinite(value)) return DEFAULT_SOUND_SETTINGS.volume
@@ -98,15 +98,52 @@ export function writeStoredSoundSettings(settings: SoundSettings) {
   }
 }
 
+export function readStoredSoundMuted(): boolean {
+  if (typeof window === "undefined") return false
+
+  try {
+    return window.localStorage.getItem(SOUND_MUTED_STORAGE_KEY) === "true"
+  } catch {
+    return false
+  }
+}
+
+export function writeStoredSoundMuted(muted: boolean) {
+  if (typeof window === "undefined") return
+
+  try {
+    window.localStorage.setItem(SOUND_MUTED_STORAGE_KEY, String(muted))
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
 class Qa3daSoundManager {
   #players = new Map<SoundName, HTMLAudioElement>()
   #settings: SoundSettings = { ...DEFAULT_SOUND_SETTINGS }
+  #muted = false
 
-  configure(settings: SoundSettings) {
+  configure(settings: SoundSettings, muted = this.#muted) {
     this.#settings = normalizeSoundSettings(settings)
+    this.#muted = Boolean(muted)
     for (const player of this.#players.values()) {
       player.volume = this.#settings.volume
+      player.muted = this.#muted
     }
+  }
+
+  setMuted(muted: boolean) {
+    this.#muted = Boolean(muted)
+    for (const player of this.#players.values()) {
+      player.muted = this.#muted
+    }
+    if (this.#muted) {
+      this.stopAll()
+    }
+  }
+
+  isMuted() {
+    return this.#muted
   }
 
   preload(names: SoundName[] = SOUND_NAMES) {
@@ -114,13 +151,14 @@ class Qa3daSoundManager {
   }
 
   play(name: SoundName) {
-    if (isSoundEffectsMuted()) return
+    if (this.#muted) return
 
     const { enabled, volume, uiClickEnabled } = this.#settings
     if (!enabled || volume <= 0) return
     if (name === "uiClick" && !uiClickEnabled) return
 
     const player = this.#getPlayer(name)
+    player.muted = this.#muted
     player.volume = volume
     player.currentTime = 0
     // Browsers reject play() before the first user interaction.
@@ -149,6 +187,7 @@ class Qa3daSoundManager {
       player = new Audio(SOUND_SOURCES[name])
       player.preload = "auto"
       player.volume = this.#settings.volume
+      player.muted = this.#muted
       this.#players.set(name, player)
     }
     return player
@@ -159,7 +198,10 @@ export const qa3daSounds = new Qa3daSoundManager()
 
 type SoundContextValue = {
   settings: SoundSettings
+  muted: boolean
   mounted: boolean
+  setMuted: (muted: boolean) => void
+  toggleMute: () => void
   setEnabled: (enabled: boolean) => void
   setVolume: (volume: number) => void
   updateSettings: (patch: Partial<SoundSettings>) => void
@@ -173,24 +215,63 @@ export function SoundProvider({ children }: PropsWithChildren) {
   const [settings, setSettings] = useState<SoundSettings>(
     DEFAULT_SOUND_SETTINGS
   )
+  const [muted, setMutedState] = useState<boolean>(false)
   const [mounted, setMounted] = useState(false)
   const settingsRef = useRef(settings)
+  const mutedRef = useRef(muted)
 
   useEffect(() => {
-    const stored = readStoredSoundSettings()
-    settingsRef.current = stored
-    qa3daSounds.configure(stored)
+    const storedSettings = readStoredSoundSettings()
+    const storedMuted = readStoredSoundMuted()
+
+    settingsRef.current = storedSettings
+    mutedRef.current = storedMuted
+
+    qa3daSounds.configure(storedSettings, storedMuted)
     qa3daSounds.preload()
-    setSettings(stored)
+
+    setSettings(storedSettings)
+    setMutedState(storedMuted)
     setMounted(true)
 
-    return () => qa3daSounds.dispose()
+    const handleStorage = (event: StorageEvent) => {
+      if (event.key === SOUND_MUTED_STORAGE_KEY) {
+        const nextMuted = event.newValue === "true"
+        mutedRef.current = nextMuted
+        qa3daSounds.setMuted(nextMuted)
+        setMutedState(nextMuted)
+      } else if (event.key === SOUND_SETTINGS_STORAGE_KEY) {
+        const nextSettings = readStoredSoundSettings()
+        settingsRef.current = nextSettings
+        qa3daSounds.configure(nextSettings, mutedRef.current)
+        if (!nextSettings.enabled) qa3daSounds.stopAll()
+        setSettings(nextSettings)
+      }
+    }
+
+    window.addEventListener("storage", handleStorage)
+    return () => {
+      window.removeEventListener("storage", handleStorage)
+      qa3daSounds.dispose()
+    }
   }, [])
+
+  const setMuted = useCallback((nextMuted: boolean) => {
+    const normalized = Boolean(nextMuted)
+    mutedRef.current = normalized
+    qa3daSounds.setMuted(normalized)
+    writeStoredSoundMuted(normalized)
+    setMutedState(normalized)
+  }, [])
+
+  const toggleMute = useCallback(() => {
+    setMuted(!mutedRef.current)
+  }, [setMuted])
 
   const updateSettings = useCallback((patch: Partial<SoundSettings>) => {
     const next = normalizeSoundSettings({ ...settingsRef.current, ...patch })
     settingsRef.current = next
-    qa3daSounds.configure(next)
+    qa3daSounds.configure(next, mutedRef.current)
     if (!next.enabled) qa3daSounds.stopAll()
     writeStoredSoundSettings(next)
     setSettings(next)
@@ -210,14 +291,28 @@ export function SoundProvider({ children }: PropsWithChildren) {
   const value = useMemo<SoundContextValue>(
     () => ({
       settings,
+      muted,
       mounted,
+      setMuted,
+      toggleMute,
       setEnabled,
       setVolume,
       updateSettings,
       play,
       stop,
     }),
-    [settings, mounted, setEnabled, setVolume, updateSettings, play, stop]
+    [
+      settings,
+      muted,
+      mounted,
+      setMuted,
+      toggleMute,
+      setEnabled,
+      setVolume,
+      updateSettings,
+      play,
+      stop,
+    ]
   )
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>

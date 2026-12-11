@@ -39,7 +39,7 @@ function GeneralSettings() {
   const activeMode = mounted ? theme : undefined
 
   return (
-    <section className="flex flex-col gap-3" dir="rtl">
+    <section className="flex flex-col gap-3">
       <div className="flex flex-col gap-1 text-start">
         <h2 className="text-lg font-black text-foreground">عام</h2>
         <p className="text-sm font-semibold text-ink-soft">

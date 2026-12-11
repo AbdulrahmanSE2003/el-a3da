@@ -36,7 +36,7 @@ export function useSheikh() {
 
   useEffect(() => {
     if (players.length === 0) {
-      router.replace("/platform/players?redirect=platform/sheikh")
+      router.replace("/platform/players?redirect=/sheikh")
     }
   }, [players.length, router])
 
