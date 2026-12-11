@@ -1,4 +1,5 @@
 ﻿import { create } from "zustand"
+import { nanoid } from "nanoid"
 import { persist } from "zustand/middleware"
 
 export interface Player {
@@ -7,18 +8,18 @@ export interface Player {
 }
 
 export interface PartyPlayer {
-  id: string;
-  name: string;
-  createdAt: number;
+  id: string
+  name: string
+  createdAt: number
 }
 
 interface PartyStore {
-  players: PartyPlayer[];
+  players: PartyPlayer[]
 
-  addPlayer: (name: string) => void;
-  removePlayer: (id: string) => void;
-  updatePlayer: (id: string, name: string) => void;
-  clearPlayers: () => void;
+  addPlayer: (name: string) => void
+  removePlayer: (id: string) => void
+  updatePlayer: (id: string, name: string) => void
+  clearPlayers: () => void
 }
 
 export const usePartyStore = create<PartyStore>()(
@@ -31,7 +32,7 @@ export const usePartyStore = create<PartyStore>()(
           players: [
             ...state.players,
             {
-              id: crypto.randomUUID(),
+              id: nanoid(),
               name: name.trim(),
               createdAt: Date.now(),
             },
