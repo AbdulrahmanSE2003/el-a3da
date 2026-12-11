@@ -81,7 +81,7 @@ const Navbar = () => {
         </Button>
 
         {/* Desktop: tabs + actions stay inline */}
-        <nav className="hidden items-center gap-6 text-sm md:flex">
+        <nav className="me-12 hidden items-center gap-6 text-sm md:flex">
           {links.map((link, i) => {
             const isActive = pathname === link.href
             return (
