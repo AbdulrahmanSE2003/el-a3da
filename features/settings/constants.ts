@@ -57,4 +57,22 @@ export const THEME_STYLES: Record<
     radius: "10px",
     shadow: "0 3px 12px rgb(0 0 0 / 20%)",
   },
+  mango: {
+    surface: "#FFFBEB",
+    foreground: "#1F1406",
+    muted: "#78521A",
+    accent: "#F59E0B",
+    border: "#FBBF24",
+    radius: "8px",
+    shadow: "0 3px 12px rgb(31 20 6 / 12%)",
+  },
+  espresso: {
+    surface: "#FAFAFA",
+    foreground: "#090909",
+    muted: "#525252",
+    accent: "#262626",
+    border: "#D4D4D4",
+    radius: "8px",
+    shadow: "0 3px 12px rgb(9 9 9 / 12%)",
+  },
 }

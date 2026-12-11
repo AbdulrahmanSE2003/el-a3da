@@ -1,25 +1,35 @@
 "use client"
 
-import { Check } from "lucide-react"
+import { Check, Palette } from "lucide-react"
 
 import { useQa3daTheme } from "@/components/qa3da-theme-provider"
 import { QA3DA_ACCENT_THEME_META, QA3DA_ACCENT_THEMES } from "@/lib/qa3da-theme"
 import { cn } from "@/lib/utils"
 import { THEME_STYLES } from "../constants"
+import { labels } from "@/packages/design-tokens/src"
 
 function AppearanceSection() {
   const { theme, setTheme, mounted } = useQa3daTheme()
 
   return (
     <section className="space-y-4" aria-labelledby="appearance-heading">
-      <div className="space-y-1">
-        <h2 id="appearance-heading" className="text-sm font-black text-ink">
-          شكل القعدة
-        </h2>
+      <div className={`flex items-center justify-between`}>
+        <div className="space-y-1">
+          <h2 id="appearance-heading" className="text-sm font-black text-ink">
+            شكل القعدة
+          </h2>
 
-        <p className="text-xs leading-6 text-ink-soft">
-          اختار المظهر والألوان اللي ترتاح لها وانت بتلعب.
-        </p>
+          <p className="text-xs leading-6 text-ink-soft">
+            اختار المظهر والألوان اللي ترتاح لها وانت بتلعب.
+          </p>
+        </div>
+
+        <div className={`badge-pill flex items-center p-1 px-2`}>
+          <Palette className={`size-4 stroke-primary`} />
+          <span className={`text-xs font-bold text-primary`}>
+            {labels[theme]}
+          </span>
+        </div>
       </div>
 
       {!mounted ? (

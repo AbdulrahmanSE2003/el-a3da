@@ -1,5 +1,11 @@
 export type Qa3daAccentTheme =
-  "cafe" | "original-green" | "night-blue" | "ember-red" | "velvet-purple"
+  | "cafe"
+  | "original-green"
+  | "night-blue"
+  | "ember-red"
+  | "velvet-purple"
+  | "mango"
+  | "espresso"
 
 export const QA3DA_ACCENT_THEMES: Qa3daAccentTheme[] = [
   "cafe",
@@ -7,6 +13,8 @@ export const QA3DA_ACCENT_THEMES: Qa3daAccentTheme[] = [
   "night-blue",
   "ember-red",
   "velvet-purple",
+  "mango",
+  "espresso",
 ]
 
 export const QA3DA_ACCENT_THEME_STORAGE_KEY = "qa3da-accent-theme"
@@ -59,6 +67,22 @@ export const QA3DA_ACCENT_THEME_META: Record<
   "velvet-purple": {
     label: "سموزي برقوق",
     description: "بنفسجي مخملي عميق مع أسطح برقوقية هادئة",
+    surface: "var(--paper-warm)",
+    border: "color-mix(in srgb, var(--accent-theme) 40%, var(--ink))",
+    accent: "var(--accent-theme)",
+    accentBg: "color-mix(in srgb, var(--accent-theme) 12%, transparent)",
+  },
+  mango: {
+    label: "سموزي مانجو",
+    description: "انتعاش مانجو ذهبي منعش ويدي حيوية للقعدة",
+    surface: "var(--paper-warm)",
+    border: "color-mix(in srgb, var(--accent-theme) 40%, var(--ink))",
+    accent: "var(--accent-theme)",
+    accentBg: "color-mix(in srgb, var(--accent-theme) 12%, transparent)",
+  },
+  espresso: {
+    label: "إسبريسو خام",
+    description: "شوت اسبريسو يدي طاقة وسهرة للقعدة",
     surface: "var(--paper-warm)",
     border: "color-mix(in srgb, var(--accent-theme) 40%, var(--ink))",
     accent: "var(--accent-theme)",
