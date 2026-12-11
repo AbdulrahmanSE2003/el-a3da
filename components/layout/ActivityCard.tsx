@@ -32,7 +32,7 @@ export function ActivityCard({
   return (
     <Link
       href={item.href}
-      className={`group card-brutal ${
+      className={`group shadow-brutal ${
         isDark
           ? "border-paper-warm/30 bg-ink text-paper shadow-[3px_3px_0_var(--color-paper-warm)] hover:shadow-[5px_5px_0_var(--color-paper-warm)]"
           : ""
