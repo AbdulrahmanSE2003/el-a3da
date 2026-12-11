@@ -17,7 +17,7 @@ const stats = [
 
 export default function AboutStats() {
   return (
-    <section className="px-6 pb-4 lg:px-10">
+    <section className="min-h-112 px-6 pb-4 lg:px-10">
       <div className="relative mx-auto max-w-6xl">
         <MotionArt
           src={challangeIllustration}

@@ -7,6 +7,7 @@ import type { ReactNode } from "react"
 
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
+import { CurveTop } from "./Decor"
 
 type CtaLink = { href: string; label: string }
 
@@ -44,12 +45,9 @@ export function DarkCta({
   className,
 }: DarkCtaProps) {
   return (
-    <section
-      className={cn(
-        "relative mx-auto max-w-7xl px-6 py-16 lg:px-10",
-        className
-      )}
-    >
+    <section className={cn("relative mx-auto px-6 py-16 lg:px-10", className)}>
+      <CurveTop tone="text-background" />
+
       <motion.div
         variants={{
           hidden: { opacity: 0, y: 26 },

@@ -1,6 +1,6 @@
 "use client"
 
-import socialIllustration from "@/public/images/illustrations/social.png"
+import socialIllustration from "@/public/images/illustrations/playing.png"
 import { CTA_LABELS, MARKETING_LINKS } from "@/lib/marketing/config"
 
 import { DarkCta } from "../shared/DarkCta"
@@ -21,7 +21,7 @@ export default function CTA() {
           variant="sway"
           duration={6.5}
           sizes="288px"
-          className="size-60 xl:size-72"
+          className="size-80 xl:size-96"
         />
       }
     />

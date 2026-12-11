@@ -51,7 +51,7 @@ const Navbar = () => {
       initial={false}
       animate={{ y: hidden ? "-100%" : "0%" }}
       transition={{ duration: 0.3, ease: "easeInOut" }}
-      className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center justify-between border-b border-border/50 bg-background/90 p-4 py-2 backdrop-blur-xl"
+      className="fixed inset-x-0 top-0 z-50 mx-auto flex w-full items-center justify-between p-4 py-2"
     >
       <Link
         href="/"

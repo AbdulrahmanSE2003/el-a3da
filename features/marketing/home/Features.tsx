@@ -12,6 +12,7 @@ import { MARKETING_LINKS } from "@/lib/marketing/config"
 
 import { MotionArt } from "../shared/MotionArt"
 import { Reveal, StaggerGroup, StaggerItem } from "../shared/Reveal"
+import { CurveTop, DotGrid } from "../shared/Decor"
 
 const feats = [
   { image: casino, heading: "كافيه الألعاب", subHeading: "تحدي أصحابك!" },
@@ -22,7 +23,10 @@ const feats = [
 
 export default function Features() {
   return (
-    <section className="relative bg-background px-6 py-16 lg:px-10">
+    <section className="relative px-6 py-20 sm:py-24 lg:px-10">
+      <CurveTop tone="text-background" />
+      <DotGrid className="top-24 left-6 hidden sm:grid" columns={4} rows={3} />
+
       <div className="mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <h2 className="mt-5 text-3xl leading-tight font-black tracking-tight text-ink sm:text-4xl">

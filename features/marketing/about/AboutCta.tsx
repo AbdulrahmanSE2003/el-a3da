@@ -20,7 +20,7 @@ export default function AboutCta() {
           variant="sway"
           duration={6.5}
           sizes="288px"
-          className="size-60 xl:size-72"
+          className="size-80 xl:size-96"
         />
       }
     />
