@@ -84,7 +84,7 @@ const itemVariants = {
 
 const Footer = () => {
   return (
-    <footer dir="rtl" className="mt-auto px-6 pt-12 pb-6 sm:px-12">
+    <footer className="mt-auto px-6 pt-12 pb-6 sm:px-12">
       <motion.div
         variants={containerVariants}
         initial="hidden"

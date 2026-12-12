@@ -6,10 +6,12 @@ import { useEffect, useRef, useState } from "react"
 import { createContentDeck } from "@/lib/create-content-deck"
 import { topics } from "@/contents/topics"
 import { useContentSet } from "@/lib/content/use-content-set"
+import { useSound } from "@/lib/sounds"
 
 const ZadArea = () => {
   // محتوى الجلسة بتاع "زاد القعدة" بس — بيفضل ثابت طول الجلسة.
   const { snapshot, ready } = useContentSet("zad")
+  const { play } = useSound()
 
   const [deck] = useState(() => createContentDeck([...snapshot.questions]))
   const activatedRef = useRef(snapshot.version)
@@ -26,6 +28,7 @@ const ZadArea = () => {
   }, [ready, snapshot, deck])
 
   const handleNext = () => {
+    play("uiClick")
     setCurrentTopic(deck.next())
   }
   return (

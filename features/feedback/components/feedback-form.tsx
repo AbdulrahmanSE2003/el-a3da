@@ -22,6 +22,7 @@ import {
   type SelectedImage,
 } from "./feedback-image-upload"
 import { FeedbackSuccess } from "./feedback-success"
+import { useSound } from "@/lib/sounds"
 
 type Stage = "idle" | "sending" | "uploading" | "success"
 
@@ -40,6 +41,8 @@ function getClientDeviceInfo(): string {
 }
 
 export function FeedbackForm() {
+  const { play } = useSound()
+
   const [type, setType] = useState<FeedbackType>("general")
   const [message, setMessage] = useState("")
   const [rating, setRating] = useState<number | null>(null)
@@ -75,6 +78,7 @@ export function FeedbackForm() {
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    play("uiClick")
 
     if (busy) return
 

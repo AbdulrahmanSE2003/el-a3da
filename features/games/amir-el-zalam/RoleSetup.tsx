@@ -58,7 +58,7 @@ const RoleSetup = ({ onStart }: RoleSetupProps) => {
   }
 
   return (
-    <section className="flex w-full flex-col gap-5" dir="rtl">
+    <section className="flex w-full flex-col gap-5">
       {/* Header */}
       <div className="border-b border-ink/10 pb-5">
         <div className="flex items-center justify-between">

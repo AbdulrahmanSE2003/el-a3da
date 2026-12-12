@@ -20,7 +20,7 @@ function Calendar({
   return (
     <DayPicker
       locale={ar}
-      dir="rtl"
+
       showOutsideDays={showOutsideDays}
       className={cn("p-2", className)}
       classNames={{

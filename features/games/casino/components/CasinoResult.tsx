@@ -32,7 +32,7 @@ const CasinoResult = ({
   }
 
   return (
-    <section className="flex h-full w-full flex-col gap-6" dir="rtl">
+    <section className="flex h-full w-full flex-col gap-6">
       {/* Header */}
       <div className="flex flex-col items-center gap-3 border-b border-ink/10 pb-5 text-center">
         <h1 className="text-4xl font-black tracking-tight text-ink">

@@ -28,7 +28,7 @@ export function FeedbackTypeSelector({
 }: FeedbackTypeSelectorProps) {
   const { play } = useSound()
 
-  const handleClick = (item: (typeof FEEDBACK_TYPES)[0]) => {
+  const handleClick = (item: FeedbackType) => {
     onChange(item)
     play("uiClick")
   }

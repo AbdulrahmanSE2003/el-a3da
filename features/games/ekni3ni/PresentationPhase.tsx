@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button"
 import { getAudienceRequirementLabel } from "./audience"
 import { PartyPlayer } from "@/store/party-store"
 import { ContentQuestion } from "@/lib/types"
+import { useSound } from "@/lib/sounds"
 
 interface PresentationPhaseProps {
   player: PartyPlayer
@@ -27,6 +28,11 @@ export function PresentationPhase({
   onStart,
 }: PresentationPhaseProps) {
   const { category, text, badgeLabel } = sellingPoint
+  const { play } = useSound()
+  const handleStart = () => {
+    play("uiClick")
+    onStart()
+  }
 
   return (
     <div className="flex flex-1 flex-col px-6">
@@ -109,7 +115,7 @@ export function PresentationPhase({
         <Button
           variant="secondary"
           size="lg"
-          onClick={onStart}
+          onClick={handleStart}
           className="w-full gap-2"
         >
           <Play size={19} />

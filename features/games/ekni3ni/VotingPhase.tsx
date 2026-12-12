@@ -2,6 +2,7 @@ import { useState } from "react"
 import { ThumbsUp, ThumbsDown, Users } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { useSound } from "@/lib/sounds"
 import type { PartyPlayer } from "@/store/party-store"
 
 interface VotingPhaseProps {
@@ -18,6 +19,7 @@ export function VotingPhase({
   onComplete,
 }: VotingPhaseProps) {
   const voters = players.filter((p) => p.id !== seller.id)
+  const { play } = useSound()
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [votes, setVotes] = useState({ convinced: 0, unconvinced: 0 })
@@ -25,6 +27,7 @@ export function VotingPhase({
   const currentVoter = voters[currentIndex]
 
   const castVote = (convinced: boolean) => {
+    play("uiClick")
     const nextVotes = {
       convinced: votes.convinced + (convinced ? 1 : 0),
       unconvinced: votes.unconvinced + (convinced ? 0 : 1),

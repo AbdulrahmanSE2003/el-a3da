@@ -1,7 +1,7 @@
 import { GameTheme } from "../lib/gameTheme"
 
 export type GameIconName = "dices" | "bomb" | "mic" | "ghost" | "glasses"
-
+export type GameMode = "solo" | "duo" | "multi"
 export interface GameItem {
   id: string
   title: string
@@ -63,3 +63,39 @@ export const GAMES_LIST: GameItem[] = [
     theme: "emerald",
   },
 ]
+
+export type GameItemWithMode = GameItem & {
+  mode?: GameMode
+}
+
+export const GAME_MODES = {
+  solo: {
+    title: "ألعاب فردية",
+    subtitle: "اختبر نفسك، ونافس قدراتك.",
+    description: "تحديات فردية تختبر ذكاءك وسرعة بديهتك.",
+    icon: "user",
+    href: "/games/solo",
+  },
+  duo: {
+    title: "ألعاب ثنائية",
+    subtitle: "المنافسة أحلى لما تكون بين اتنين.",
+    description: "تحديات ومواجهات مباشرة بين لاعبين.",
+    icon: "users",
+    href: "/games/duo",
+  },
+  multi: {
+    title: "ألعاب جماعية",
+    subtitle: "كل ما الشلة تكبر، المتعة تزيد.",
+    description: "ألعاب تجمع الكل وتحوّل القعدة لمنافسة.",
+    icon: "users-round",
+    href: "/games/multi",
+  },
+} as const
+
+export type GameModeKey = keyof typeof GAME_MODES
+
+export const GAMES = GAMES_LIST as GameItemWithMode[]
+
+export function getGamesByMode(mode: GameModeKey) {
+  return GAMES.filter((game) => (game.mode ?? "multi") === mode)
+}

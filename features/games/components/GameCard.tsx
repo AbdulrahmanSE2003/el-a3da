@@ -12,9 +12,11 @@ import {
   Sparkles,
   type LucideIcon,
 } from "lucide-react"
-import { GameItem, type GameIconName } from "../data/games"
-import { gameThemes } from "../lib/gameTheme"
+
 import { useOptionalSound } from "@/lib/sounds"
+import { cn } from "@/lib/utils"
+import type { GameIconName, GameItem } from "../data/games"
+import { gameThemes } from "../lib/gameTheme"
 
 const GAME_ICON_MAP: Record<GameIconName, LucideIcon> = {
   dices: Dices,
@@ -32,106 +34,131 @@ export function GameCard({ game }: GameCardProps) {
   const t = gameThemes[game.theme]
   const Icon = GAME_ICON_MAP[game.iconName]
   const isAvailable = game.status === "متاحة"
-
   const sound = useOptionalSound()
 
   const handleClick = () => {
     sound?.play("uiClick")
   }
 
-  const CardContent = (
-    <div
-      className={`group relative flex flex-col justify-between overflow-hidden rounded-md border-2 p-5 transition-all duration-200 ${t.card} ${
+  const cardBody = (
+    <article
+      className={cn(
+        "group relative flex flex-col justify-between overflow-hidden rounded-xl border-2 p-5 transition-all duration-200",
+        t.card,
         isAvailable
-          ? `cursor-pointer hover:-translate-x-1 hover:-translate-y-1 ${t.hoverShadow}`
-          : "cursor-not-allowed opacity-80"
-      } ${
-        game.isRecommended
-          ? "ring-2 ring-copper/80 ring-offset-2 ring-offset-paper"
-          : ""
-      }`}
+          ? cn(
+              "cursor-pointer hover:-translate-x-1 hover:-translate-y-1",
+              t.hoverShadow
+            )
+          : "cursor-not-allowed opacity-80",
+        game.isRecommended &&
+          "ring-2 ring-copper/80 ring-offset-2 ring-offset-paper"
+      )}
     >
-      {/* Recommended Badge */}
+      {/* Recommended Badge (Top-Right) */}
       {game.isRecommended && (
         <div className="absolute top-0 right-0 z-20 flex items-center gap-1 rounded-bl-lg bg-copper px-3 py-1 text-[10px] font-black text-paper shadow-sm">
-          <Sparkles className="size-3 fill-current" />
+          <Sparkles className="size-3 fill-current" aria-hidden="true" />
           <span>ترشيح القعدة</span>
         </div>
       )}
 
+      {/* New Badge (Top-Left to avoid overlap) */}
       {game.isNew && (
         <div className="absolute top-0 right-0 z-20 flex items-center gap-1 rounded-bl-lg bg-paper px-3 py-1 text-xs font-black text-ink shadow-sm">
-          <Sparkles className="size-3 fill-current" />
+          <Sparkles className="size-3 fill-current" aria-hidden="true" />
           <span>لعبة جديدة</span>
         </div>
       )}
 
-      {/* Large Background Icon */}
-      <div className="pointer-events-none absolute -top-5 -left-5 opacity-25 transition-transform duration-300 group-hover:scale-110">
-        <Icon className={`size-40 ${t.iconBg}`} strokeWidth={1} />
+      {/* Decorative Background Icon */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-5 -left-5 opacity-20 transition-transform duration-300 group-hover:scale-110"
+      >
+        <Icon className={cn("size-40", t.iconBg)} strokeWidth={1} />
       </div>
 
-      {/* Header Section */}
+      {/* Header */}
       <div className="relative z-10 flex items-start justify-between">
-        <div className="h-6 pt-1">
+        <div className="min-h-6 pt-1">
           {!isAvailable && (
             <span
-              className={`rounded-full px-2.5 py-0.5 text-[10px] font-bold ${t.badge}`}
+              className={cn(
+                "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold",
+                t.badge
+              )}
             >
               {game.status}
             </span>
           )}
         </div>
 
-        {/* Icon Container */}
         <div
-          className={`flex size-11 items-center justify-center rounded-md border-2 p-2 shadow-[2px_2px_0_rgba(0,0,0,0.4)] transition-transform group-hover:rotate-6 ${t.iconBox}`}
+          className={cn(
+            "flex size-11 items-center justify-center rounded-lg border-2 p-2 shadow-[2px_2px_0_rgba(0,0,0,0.4)] transition-transform group-hover:rotate-6",
+            t.iconBox
+          )}
         >
-          <Icon className="size-6" strokeWidth={2} />
+          <Icon className="size-6" strokeWidth={2} aria-hidden="true" />
         </div>
       </div>
 
-      {/* Body Section */}
+      {/* Body */}
       <div className="relative z-10 mt-8">
-        <h3
-          className={`text-2xl font-black tracking-tight transition-colors ${t.title}`}
+        <h2
+          className={cn(
+            "text-2xl font-black tracking-tight transition-colors",
+            t.title
+          )}
         >
           {game.title}
-        </h3>
+        </h2>
 
         <p
-          className={`mt-2 text-xs leading-relaxed font-semibold ${t.description}`}
+          className={cn(
+            "mt-2 text-xs leading-relaxed font-semibold",
+            t.description
+          )}
         >
           {game.description}
         </p>
 
-        {/* Action Button */}
         <div className="mt-6 flex items-center justify-end">
-          <div
-            className={`flex size-9 items-center justify-center rounded-md border transition-all ${
+          <span
+            aria-hidden="true"
+            className={cn(
+              "flex size-9 items-center justify-center rounded-lg border transition-all",
               isAvailable
-                ? `${t.actionBtn} group-hover:-translate-x-0.5 group-hover:-translate-y-0.5`
-                : "border-zinc-800 bg-zinc-900 text-zinc-600"
-            }`}
+                ? cn(
+                    t.actionBtn,
+                    "group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                  )
+                : "border-zinc-800 bg-zinc-900 text-zinc-500"
+            )}
           >
             {isAvailable ? (
               <ArrowUpLeft className="size-4 stroke-[2.5]" />
             ) : (
               <Lock className="size-3.5" />
             )}
-          </div>
+          </span>
         </div>
       </div>
-    </div>
+    </article>
   )
 
   if (isAvailable && game.href) {
     return (
-      <Link href={game.href} onClick={handleClick}>
-        {CardContent}
+      <Link
+        href={game.href}
+        onClick={handleClick}
+        className="block outline-none"
+      >
+        {cardBody}
       </Link>
     )
   }
 
-  return CardContent
+  return cardBody
 }

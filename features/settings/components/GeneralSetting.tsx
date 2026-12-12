@@ -1,8 +1,10 @@
 "use client"
 
-import { useSound } from "@/lib/sounds"
+import { useSyncExternalStore } from "react"
 import { useTheme } from "next-themes"
-import { useEffect, useState } from "react"
+
+import { useOptionalSound } from "@/lib/sounds"
+import { cn } from "@/lib/utils"
 
 type ColorModeOption = {
   value: "system" | "light" | "dark"
@@ -28,37 +30,41 @@ const MODE_OPTIONS: ColorModeOption[] = [
   },
 ]
 
+const emptySubscribe = () => () => {}
+
 function GeneralSettings() {
-  const { theme, setTheme } = useTheme()
-  const [mounted, setMounted] = useState(false)
+  const { theme, resolvedTheme, setTheme } = useTheme()
+  const sound = useOptionalSound()
 
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setMounted(true)
-  }, [])
+  const mounted = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false
+  )
 
-  const { play } = useSound()
-
-  const handleClick = (value: "system" | "light" | "dark") => {
+  const handleClick = (value: ColorModeOption["value"]) => {
+    sound?.play("uiClick")
     setTheme(value)
-    play("uiClick")
   }
 
-  const activeMode = mounted ? theme : undefined
+  const activeMode = mounted ? (theme ?? "system") : undefined
+  const resolvedLabel = mounted && resolvedTheme === "dark" ? "داكن" : "فاتح"
 
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex flex-col gap-1 text-start">
-        <h2 className="text-lg font-black text-foreground">عام</h2>
-        <p className="text-sm font-semibold text-ink-soft">
-          إعدادات التطبيق الحالية.
-        </p>
+      <div className="flex items-center justify-between gap-2 text-start">
+        <div className="flex flex-col gap-1">
+          <h2 className="text-lg font-black text-foreground">عام</h2>
+          <p className="text-sm font-semibold text-ink-soft">
+            إعدادات التطبيق الحالية.
+          </p>
+        </div>
       </div>
 
       <div
         role="radiogroup"
         aria-label="وضع المظهر"
-        className="flex flex-col gap-3 rounded-md border-2 border-ink bg-card p-3.5 shadow-[4px_4px_0_var(--color-ink)]"
+        className="shadow-brutal flex flex-col gap-2.5 rounded-xl border-2 border-ink bg-paper-warm p-3.5"
       >
         {MODE_OPTIONS.map((option) => {
           const isSelected = activeMode === option.value
@@ -68,35 +74,40 @@ function GeneralSettings() {
               key={option.value}
               type="button"
               role="radio"
-              aria-checked={isSelected}
+              aria-checked={Boolean(isSelected)}
               onClick={() => handleClick(option.value)}
-              className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-2 px-4 py-3 text-start transition-colors ${
+              className={cn(
+                "flex w-full cursor-pointer items-center justify-between gap-4 rounded-xl border-2 px-4 py-3 text-start transition-all outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2",
                 isSelected
-                  ? "border-primary bg-primary/10"
-                  : "border-border/50 bg-paper-warm/40 hover:border-ink-soft"
-              }`}
+                  ? "border-ink bg-primary/10 shadow-[2px_2px_0_var(--color-ink)]"
+                  : "border-ink/15 bg-paper hover:border-ink/40"
+              )}
             >
               <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                 <span
-                  className={`text-sm font-extrabold ${
+                  className={cn(
+                    "text-sm font-extrabold",
                     isSelected ? "text-primary" : "text-foreground"
-                  }`}
+                  )}
                 >
                   {option.title}
                 </span>
                 <span className="text-xs font-medium text-ink-soft">
-                  {option.description}
+                  {option.value === "system" && mounted
+                    ? `يتبع إعدادات الجهاز تلقائيًا (الوضع الحالي: ${resolvedLabel}).`
+                    : option.description}
                 </span>
               </div>
 
               <span
                 aria-hidden="true"
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors ${
-                  isSelected ? "border-primary" : "border-ink-soft"
-                }`}
+                className={cn(
+                  "flex size-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors",
+                  isSelected ? "border-primary" : "border-ink/40"
+                )}
               >
                 {isSelected && (
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary" />
+                  <span className="size-2.5 rounded-full bg-primary" />
                 )}
               </span>
             </button>
@@ -105,7 +116,7 @@ function GeneralSettings() {
       </div>
 
       <p className="text-xs leading-6 font-semibold text-ink-soft">
-        الوضع الليلي ملوش دعوة بالثيم اللوني — ظبط ألوانك على كيفك! ✨
+        الوضع الليلي ملوش دعوة بالثيم اللوني — ظبط ألوانك على كيفك!
       </p>
     </section>
   )

@@ -6,10 +6,12 @@ import { RefreshCw } from "lucide-react"
 import Qa3daCard from "@/components/ui/Qa3daCard"
 import { createContentDeck } from "@/lib/create-content-deck"
 import { useContentSet } from "@/lib/content/use-content-set"
+import { useSound } from "@/lib/sounds"
 
 const ChallengesSection = () => {
   // محتوى الجلسة ثابت: بنحلّ النسخة مرة واحدة والـ deck بيفضل عليها.
   const { snapshot, ready } = useContentSet("challenges")
+  const { play } = useSound()
 
   const [deck] = useState(() => createContentDeck([...snapshot.questions]))
   const activatedRef = useRef(snapshot.version)
@@ -26,6 +28,7 @@ const ChallengesSection = () => {
   }, [ready, snapshot, deck])
 
   const handleNext = () => {
+    play("uiClick")
     setCurrentChallenge(deck.next())
   }
 

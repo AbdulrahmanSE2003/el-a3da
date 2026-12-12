@@ -51,7 +51,7 @@ const NightResult = ({ game, onChange }: NightResultProps) => {
     : "يلا نبدأ المناقشة"
 
   return (
-    <section className="flex w-full flex-col gap-5" dir="rtl">
+    <section className="flex w-full flex-col gap-5">
       {/* Morning Header */}
       <div className="border-b border-ink/10 pb-4">
         <div className="flex items-center justify-between">

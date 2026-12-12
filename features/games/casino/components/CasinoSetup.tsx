@@ -88,10 +88,7 @@ const CasinoSetup = ({
   }, [hasEnoughPlayers, ready, winningScore])
 
   return (
-    <section
-      className="flex h-full w-full flex-col justify-between gap-5"
-      dir="rtl"
-    >
+    <section className="flex h-full w-full flex-col justify-between gap-5">
       <div className="flex flex-col gap-5">
         {/* Header */}
         <div className="border-b border-ink/10 pb-4">

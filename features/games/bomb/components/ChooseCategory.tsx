@@ -1,12 +1,16 @@
 "use client"
 
+import { Check } from "lucide-react"
+
 import GenericGuide from "@/components/ui/GenericGuide"
 import { Separator } from "@/components/ui/separator"
-import type { BombCategoryKey } from "@/games/bomb/types"
-import { BombGameGuide } from "./BombGameGuide"
-import { CategoryGridSkeleton } from "./CategoryGridSkeleton"
-import CategoryGrid from "./CategoryGrid"
 import { Skeleton } from "@/components/ui/skeleton"
+import type { BombCategoryKey } from "@/games/bomb/types"
+import { useOptionalSound } from "@/lib/sounds"
+import { cn } from "@/lib/utils"
+import { BombGameGuide } from "./BombGameGuide"
+import CategoryGrid from "./CategoryGrid"
+import { CategoryGridSkeleton } from "./CategoryGridSkeleton"
 
 interface ChooseCategoryProps {
   onSelectCategory: (category: BombCategoryKey) => void
@@ -19,11 +23,13 @@ const ChooseCategory = ({
   selectedCategory,
   ready,
 }: ChooseCategoryProps) => {
+  const sound = useOptionalSound()
   const isRandomSelected = selectedCategory === "RANDOM"
 
-  const randomCategory = {
-    name: "عشوائي",
-    emoji: "🎲",
+  const handleSelectRandom = () => {
+    if (!ready) return
+    sound?.play("uiClick")
+    onSelectCategory("RANDOM")
   }
 
   return (
@@ -31,9 +37,9 @@ const ChooseCategory = ({
       {/* Header */}
       <div>
         <div className="flex items-center justify-between">
-          <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
+          <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
             BOMB GAME
-          </p>
+          </span>
 
           <GenericGuide
             title="القنبلة"
@@ -43,7 +49,9 @@ const ChooseCategory = ({
           </GenericGuide>
         </div>
 
-        <h1 className="mt-2 text-4xl font-black text-ink">القنبلة</h1>
+        <h1 className="mt-2 text-4xl font-black tracking-tight text-ink">
+          القنبلة
+        </h1>
 
         <p className="mt-2 text-sm leading-7 text-ink-soft">
           اختار التصنيف، جاوب بسرعة وسلّم الموبايل قبل ما الوقت يخلص!
@@ -54,47 +62,52 @@ const ChooseCategory = ({
 
       {/* Categories Selection */}
       <div className="flex flex-col gap-4">
-        <h3 className="text-base font-bold text-ink">عايزين تتسألوا في إيه؟</h3>
+        <h2 className="text-base font-black text-ink">
+          عايزين تتسألوا في إيه؟
+        </h2>
 
         {/* Random Category */}
         {!ready ? (
-          <div className="flex items-center justify-between gap-3 rounded-xl border-2 border-primary/20 bg-primary/5 p-4">
-            <div className="flex items-center gap-3">
-              <Skeleton className="size-10 rounded-lg" />
-
-              <div className="flex flex-col gap-2">
-                <Skeleton className="h-5 w-20" />
-                <Skeleton className="h-3 w-48 max-w-full" />
-              </div>
+          <div className="flex items-center gap-3 rounded-xl border-2 border-ink/15 bg-paper-warm p-4">
+            <Skeleton className="size-11 rounded-lg" />
+            <div className="flex flex-1 flex-col gap-2">
+              <Skeleton className="h-4 w-24" />
+              <Skeleton className="h-3 w-48 max-w-full" />
             </div>
           </div>
         ) : (
           <button
             type="button"
-            onClick={() => onSelectCategory("RANDOM")}
+            onClick={handleSelectRandom}
             aria-pressed={isRandomSelected}
-            disabled={!ready}
-            className={`group relative flex w-full items-center justify-between gap-3 rounded-xl border-2 p-4 text-right transition-all duration-150 active:scale-[0.99] disabled:cursor-wait disabled:opacity-60 ${
+            className={cn(
+              "group flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border-2 p-4 text-right transition-all duration-150 active:scale-[0.99]",
               isRandomSelected
-                ? "border-primary bg-primary/10 shadow-md shadow-primary"
-                : "border-primary/60 bg-primary/10 shadow-md hover:border-primary hover:shadow-primary"
-            }`}
+                ? "shadow-brutal border-ink bg-primary/15"
+                : "border-ink/20 bg-paper-warm hover:shadow-brutal hover:border-ink"
+            )}
           >
-            <div className="flex items-center gap-3">
-              <span className="text-3xl transition-transform group-hover:scale-110">
-                {randomCategory.emoji}
+            <div className="flex items-center gap-3.5">
+              <span
+                className="flex size-11 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-paper text-2xl transition-transform group-hover:scale-105"
+                aria-hidden="true"
+              >
+                🎲
               </span>
 
               <div className="flex flex-col">
-                <span className="text-base font-black text-primary">
-                  {randomCategory.name}
-                </span>
-
+                <span className="text-base font-black text-ink">عشوائي</span>
                 <span className="text-xs font-semibold text-ink-soft">
                   أسئلة ميكس وعشوائية من كل التصنيفات
                 </span>
               </div>
             </div>
+
+            {isRandomSelected && (
+              <span className="flex size-7 shrink-0 items-center justify-center rounded-full border-2 border-ink bg-ink text-paper">
+                <Check className="size-4 stroke-[2.5]" />
+              </span>
+            )}
           </button>
         )}
 

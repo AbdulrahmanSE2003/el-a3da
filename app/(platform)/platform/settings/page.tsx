@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-6 pb-24 text-ink">
+    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-4 pb-24 text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">

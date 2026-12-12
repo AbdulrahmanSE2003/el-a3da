@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 
 export default function FeedbackPage() {
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-6 pb-24 text-ink">
+    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-4 pb-24 text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
 
@@ -26,7 +26,7 @@ export default function FeedbackPage() {
             رأيك يفرق
           </p>
 
-          <h1 className="mt-1 text-3xl font-black tracking-tight text-ink">
+          <h1 className="mt-2 text-3xl font-black tracking-tight text-ink">
             قولنا إيه في دماغك 💡
           </h1>
 

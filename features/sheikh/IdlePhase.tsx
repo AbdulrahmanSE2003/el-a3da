@@ -1,11 +1,17 @@
 import { Button } from "@/components/ui/button"
 import { ArrowRight } from "lucide-react"
+import { useSound } from "@/lib/sounds"
 
 interface IdlePhaseProps {
   onChooseSheikh: () => void
 }
 
 export function IdlePhase({ onChooseSheikh }: IdlePhaseProps) {
+  const { play } = useSound()
+  const handleClick = () => {
+    play("uiClick")
+    onChooseSheikh()
+  }
   return (
     <section className="mt-5">
       <h1 className="text-4xl font-black tracking-tight text-copper">
@@ -30,7 +36,7 @@ export function IdlePhase({ onChooseSheikh }: IdlePhaseProps) {
 
       <Button
         variant={"secondary"}
-        onClick={onChooseSheikh}
+        onClick={handleClick}
         className="mt-6 flex w-full items-center justify-center"
       >
         <span>اختار ضيف شيخ الحارة</span>

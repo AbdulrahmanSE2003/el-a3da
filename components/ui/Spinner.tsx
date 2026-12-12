@@ -164,10 +164,7 @@ function ReelColumn({
             className="flex items-center justify-center px-1"
             style={{ height: ROW_HEIGHT }}
           >
-            <span
-              dir="rtl"
-              className="line-clamp-1 text-center text-sm font-black text-ink"
-            >
+            <span className="line-clamp-1 text-center text-sm font-black text-ink">
               {label}
             </span>
           </div>
@@ -374,7 +371,7 @@ const Spinner = ({ players, onChoosePlayer }: SpinnerProps) => {
                   transition={{ type: "spring", stiffness: 260, damping: 16 }}
                   className="mt-3 flex items-center justify-center rounded-lg border-2 border-copper bg-copper/15 px-3 py-2"
                 >
-                  <span dir="rtl" className="text-sm font-black text-copper">
+                  <span className="text-sm font-black text-copper">
                     الفائز: {winner.name}
                   </span>
                 </motion.div>

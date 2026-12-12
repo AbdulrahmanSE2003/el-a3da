@@ -1,6 +1,7 @@
 import { ArrowRight, RotateCcw } from "lucide-react"
 import { Player } from "@/store/party-store"
 import { Button } from "@/components/ui/button"
+import { useSound } from "@/lib/sounds"
 
 interface QuestionsPhaseProps {
   sheikh: Player
@@ -15,6 +16,15 @@ export function QuestionsPhase({
   onNextQuestion,
   onReset,
 }: QuestionsPhaseProps) {
+  const { play } = useSound()
+  const handleNextQuestion = () => {
+    play("uiClick")
+    onNextQuestion()
+  }
+  const handleReset = () => {
+    play("uiClick")
+    onReset()
+  }
   return (
     <section className="mt-5 flex flex-1 flex-col justify-between gap-4">
       {/* Top Content: Header & Card */}
@@ -45,7 +55,7 @@ export function QuestionsPhase({
       <div className="mt-auto flex flex-col gap-3 pt-6">
         <Button
           variant="default"
-          onClick={onNextQuestion}
+          onClick={handleNextQuestion}
           className="flex w-full items-center justify-center"
         >
           <ArrowRight className="size-5" />
@@ -54,7 +64,7 @@ export function QuestionsPhase({
 
         <Button
           variant="outline"
-          onClick={onReset}
+          onClick={handleReset}
           className="hover:text-danger mx-auto flex w-full items-center justify-center gap-2 text-sm font-bold text-ink-soft/50 transition-colors"
         >
           <RotateCcw className="size-5" />

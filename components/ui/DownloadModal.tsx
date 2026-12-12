@@ -1,8 +1,11 @@
+"use client"
+
 // components/ui/DownloadModal.tsx
 import {
   Download,
   ExternalLink,
   Globe,
+  LucideIcon,
   ShieldCheck,
   Smartphone,
 } from "lucide-react"
@@ -15,26 +18,48 @@ import {
 } from "@/lib/marketing/config"
 
 import { AppDialog } from "./AppDialog"
+import { useSound } from "@/lib/sounds"
 
-const androidSteps = [
-  { icon: Download, text: "نزّل ملف APK من لينك التحميل الرسمي." },
+const androidSteps: AndroidStep[] = [
+  { icon: "Download", text: "نزّل ملف APK من لينك التحميل الرسمي." },
   {
-    icon: ShieldCheck,
+    icon: "ShieldCheck",
     text: "اسمح بتثبيت التطبيقات من المصادر الخارجية لو الموبايل سأل.",
   },
-  { icon: Smartphone, text: "افتح الملف واضغط تثبيت — وخلاص." },
+  { icon: "Smartphone", text: "افتح الملف واضغط تثبيت — وخلاص." },
 ]
 
-const trigger = (
-  <button className="group flex size-10 items-center justify-center rounded-xl border-2 border-ink bg-paper shadow-[2px_2px_0_var(--color-ink)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none">
-    <Download
-      className="size-5 text-ink transition-transform group-hover:scale-110 group-hover:text-copper"
-      strokeWidth={2}
-    />
-  </button>
-)
+type AndroidStepIcon = "Download" | "ShieldCheck" | "Smartphone"
+
+interface AndroidStep {
+  icon: AndroidStepIcon
+  text: string
+}
+
+const ICONS_MAP: Record<AndroidStepIcon, LucideIcon> = {
+  Download,
+  ShieldCheck,
+  Smartphone,
+}
 
 export function DownloadModal() {
+  const { play } = useSound()
+
+  const handleTriggerClick = () => {
+    play("uiClick")
+  }
+
+  const trigger = (
+    <button
+      onClick={handleTriggerClick}
+      className="group flex size-10 items-center justify-center rounded-xl border-2 border-ink bg-paper shadow-[2px_2px_0_var(--color-ink)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none"
+    >
+      <Download
+        className="size-5 text-ink transition-transform group-hover:scale-110 group-hover:text-copper"
+        strokeWidth={2}
+      />
+    </button>
+  )
   return (
     <AppDialog
       trigger={trigger}
@@ -62,6 +87,7 @@ export function DownloadModal() {
             href={ANDROID_APK_URL ?? "#android"}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() => play("uiClick")}
             className="mt-1 inline-flex items-center justify-center gap-2 border-2 border-copper bg-copper px-4 py-2.5 text-xs font-black text-ink transition-colors hover:bg-accent-theme"
           >
             {CTA_LABELS.androidDownload}
@@ -81,7 +107,7 @@ export function DownloadModal() {
         </h3>
         <div className="flex flex-col gap-2">
           {androidSteps.map((step, i) => {
-            const Icon = step.icon
+            const Icon = ICONS_MAP[step.icon]
             return (
               <div
                 key={i}
@@ -115,6 +141,7 @@ export function DownloadModal() {
         <a
           href={MARKETING_LINKS.play}
           className="text-xs font-black text-copper underline underline-offset-4"
+          onClick={() => play("uiClick")}
         >
           {CTA_LABELS.play}
         </a>

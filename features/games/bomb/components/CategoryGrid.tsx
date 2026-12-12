@@ -1,5 +1,6 @@
 import { bombCategories, bombCategoryKeys } from "@/games/bomb/constants"
 import { BombCategoryKey } from "@/games/bomb/types"
+import { useSound } from "@/lib/sounds"
 
 type CategoryGridProps = {
   onSelectCategory: (category: BombCategoryKey) => void
@@ -7,7 +8,12 @@ type CategoryGridProps = {
   ready: boolean
 }
 
-const CategoryGrid = ({ selectedCategory, ready, onSelectCategory }: CategoryGridProps) => {
+const CategoryGrid = ({
+  selectedCategory,
+  ready,
+  onSelectCategory,
+}: CategoryGridProps) => {
+  const { play } = useSound()
   return (
     <div className="grid grid-cols-2 gap-3">
       {bombCategoryKeys.map((key) => {
@@ -18,7 +24,10 @@ const CategoryGrid = ({ selectedCategory, ready, onSelectCategory }: CategoryGri
           <button
             key={key}
             type="button"
-            onClick={() => onSelectCategory(key)}
+            onClick={() => {
+              play("uiClick")
+              onSelectCategory(key)
+            }}
             aria-pressed={isSelected}
             disabled={!ready}
             className={`group flex flex-col items-center justify-center gap-2 rounded-md border-2 p-4 text-center transition-all duration-150 last:col-span-2 active:scale-95 disabled:cursor-wait disabled:opacity-60 ${

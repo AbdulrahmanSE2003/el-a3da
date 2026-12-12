@@ -1,19 +1,30 @@
+"use client"
+
 // components/ui/ChangelogModal.tsx
 import { AppDialog } from "@/components/ui/AppDialog"
 import { labelColor, updates } from "@/lib/constants"
 import { getArabicLabel } from "@/lib/utils"
 import { Sparkles } from "lucide-react"
-
-const trigger = (
-  <button className="group flex size-10 items-center justify-center rounded-xl border-2 border-ink bg-paper shadow-[2px_2px_0_var(--color-ink)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none">
-    <Sparkles
-      className="size-5 text-ink transition-transform group-hover:scale-110 group-hover:text-copper"
-      strokeWidth={2}
-    />
-  </button>
-)
+import { useSound } from "@/lib/sounds"
 
 export function ChangelogModal() {
+  const { play } = useSound()
+
+  const handleTriggerClick = () => {
+    play("uiClick")
+  }
+
+  const trigger = (
+    <button
+      onClick={handleTriggerClick}
+      className="group flex size-10 items-center justify-center rounded-xl border-2 border-ink bg-paper shadow-[2px_2px_0_var(--color-ink)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none"
+    >
+      <Sparkles
+        className="size-5 text-ink transition-transform group-hover:scale-110 group-hover:text-copper"
+        strokeWidth={2}
+      />
+    </button>
+  )
   return (
     <AppDialog
       trigger={trigger}

@@ -4,6 +4,7 @@ import { useState, useTransition } from "react"
 import { AppDialog } from "@/components/ui/AppDialog"
 import { Button } from "@/components/ui/button"
 import { updateQuestionAction } from "../server/question-actions"
+import { useSound } from "@/lib/sounds"
 import {
   validateQuestionDraft,
   type QuestionDraft,
@@ -50,8 +51,10 @@ export function QuestionEditDialog({
     setFormError(null)
   }
 
+  const { play } = useSound()
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
+    play("uiClick")
     setFormError(null)
 
     const validation = validateQuestionDraft(draft, setMeta)

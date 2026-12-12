@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react"
 import { Player } from "@/store/party-store"
 import { Button } from "@/components/ui/button"
+import { useSound } from "@/lib/sounds"
 
 interface RevealedPhaseProps {
   sheikh: Player
@@ -11,6 +12,11 @@ export function RevealedPhase({
   sheikh,
   onStartQuestions,
 }: RevealedPhaseProps) {
+  const { play } = useSound()
+  const handleStart = () => {
+    play("uiClick")
+    onStartQuestions()
+  }
   return (
     <section className="mt-5">
       <p className="text-sm font-bold text-ink-soft/60">
@@ -35,7 +41,7 @@ export function RevealedPhase({
 
       <Button
         variant={"secondary"}
-        onClick={onStartQuestions}
+        onClick={handleStart}
         className="mt-6 flex w-full items-center justify-center"
       >
         <span>يلا نسأله</span>

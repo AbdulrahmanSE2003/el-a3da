@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { ContentQuestion } from "@/lib/types"
 import { PartyPlayer } from "@/store/party-store"
+import { useSound } from "@/lib/sounds"
 
 interface PunishmentPhaseProps {
   seller: PartyPlayer
@@ -15,6 +16,15 @@ export function PunishmentPhase({
   onChangePunishment,
   onFinish,
 }: PunishmentPhaseProps) {
+  const { play } = useSound()
+  const handleFinish = () => {
+    play("uiClick")
+    onFinish()
+  }
+  const handleChangePunishment = () => {
+    play("uiClick")
+    onChangePunishment()
+  }
   return (
     <div className="flex flex-1 flex-col justify-center gap-8 px-4">
       {/* Header */}
@@ -48,12 +58,12 @@ export function PunishmentPhase({
 
       {/* Actions */}
       <div className="flex flex-col gap-3">
-        <Button onClick={onFinish} size="lg" className="w-full">
+        <Button onClick={handleFinish} size="lg" className="w-full">
           <span className="font-bold">نفذت العقاب!</span>
         </Button>
 
         <Button
-          onClick={onChangePunishment}
+          onClick={handleChangePunishment}
           variant="outline"
           size="lg"
           className="w-full"

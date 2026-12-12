@@ -5,10 +5,12 @@ import Qa3daCard from "@/components/ui/Qa3daCard"
 import { useEffect, useRef, useState } from "react"
 import { createContentDeck } from "@/lib/create-content-deck"
 import { useContentSet } from "@/lib/content/use-content-set"
+import { useSound } from "@/lib/sounds"
 
 const TopicsArea = () => {
   // محتوى الجلسة بتاع "مواضيع وحوارات" — ثابت طول الجلسة.
   const { snapshot, ready } = useContentSet("topics")
+  const { play } = useSound()
 
   const [deck] = useState(() => createContentDeck([...snapshot.questions]))
   const activatedRef = useRef(snapshot.version)
@@ -25,6 +27,7 @@ const TopicsArea = () => {
   }, [ready, snapshot, deck])
 
   const handleNext = () => {
+    play("uiClick")
     setCurrentTopic(deck.next())
   }
   return (

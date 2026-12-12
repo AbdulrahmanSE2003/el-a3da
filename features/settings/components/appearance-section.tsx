@@ -3,24 +3,32 @@
 import { Check, Palette } from "lucide-react"
 
 import { useQa3daTheme } from "@/components/qa3da-theme-provider"
-import { QA3DA_ACCENT_THEME_META, QA3DA_ACCENT_THEMES } from "@/lib/qa3da-theme"
+import { useOptionalSound } from "@/lib/sounds"
+import {
+  QA3DA_ACCENT_THEME_META,
+  QA3DA_ACCENT_THEMES,
+  type Qa3daAccentTheme,
+} from "@/lib/qa3da-theme"
 import { cn } from "@/lib/utils"
-import { THEME_STYLES } from "../constants"
 import { labels } from "@/packages/design-tokens/src"
-import { useSound } from "@/lib/sounds"
+import { THEME_STYLES } from "../constants"
 
 function AppearanceSection() {
   const { theme, setTheme, mounted } = useQa3daTheme()
-  const { play } = useSound()
+  const sound = useOptionalSound()
 
-  const handleClick = (value: (typeof QA3DA_ACCENT_THEMES)[0]) => {
+  const handleClick = (value: Qa3daAccentTheme) => {
+    sound?.play("uiClick")
     setTheme(value)
-    play("uiClick")
   }
 
   return (
-    <section className="space-y-4" aria-labelledby="appearance-heading">
-      <div className={`flex items-center justify-between`}>
+    <section
+      className="space-y-4"
+
+      aria-labelledby="appearance-heading"
+    >
+      <div className="flex items-center justify-between gap-3">
         <div className="space-y-1">
           <h2 id="appearance-heading" className="text-sm font-black text-ink">
             شكل القعدة
@@ -31,9 +39,9 @@ function AppearanceSection() {
           </p>
         </div>
 
-        <div className={`badge-pill flex items-center p-1 px-2`}>
-          <Palette className={`size-4 stroke-primary`} />
-          <span className={`text-xs font-bold text-primary`}>
+        <div className="badge-pill flex shrink-0 items-center gap-1.5 px-2.5 py-1">
+          <Palette className="size-4 stroke-primary" />
+          <span className="text-xs font-bold text-primary">
             {labels[theme]}
           </span>
         </div>
@@ -44,7 +52,7 @@ function AppearanceSection() {
           {QA3DA_ACCENT_THEMES.map((value) => (
             <div
               key={value}
-              className="h-28 animate-pulse rounded-md border border-ink/10"
+              className="h-28 animate-pulse rounded-xl border-2 border-ink/15 bg-paper-warm"
             />
           ))}
         </div>
@@ -62,20 +70,17 @@ function AppearanceSection() {
                 onClick={() => handleClick(value)}
                 aria-pressed={selected}
                 className={cn(
-                  "w-full rounded-md border p-3 text-right transition-colors",
-                  value === "cafe" ? "border-2" : "border",
-                  selected ? "border-copper" : "border-ink/15",
-                  "focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:outline-none"
+                  "w-full cursor-pointer rounded-xl border-2 p-3 text-right transition-all outline-none focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2",
+                  selected
+                    ? "shadow-brutal border-ink bg-paper-warm"
+                    : "border-ink/20 bg-paper hover:border-ink/50"
                 )}
-                style={{
-                  borderRadius: style.radius,
-                  boxShadow: selected ? style.shadow : "none",
-                }}
               >
                 <div className="flex items-start gap-3">
+                  {/* Mini Theme Preview */}
                   <div
                     aria-hidden="true"
-                    className="flex h-20 w-24 shrink-0 flex-col justify-between border p-2"
+                    className="flex h-20 w-24 shrink-0 flex-col justify-between border-2 p-2"
                     style={{
                       backgroundColor: style.surface,
                       borderColor: style.border,
@@ -127,6 +132,7 @@ function AppearanceSection() {
                     />
                   </div>
 
+                  {/* Theme Details */}
                   <div className="min-w-0 flex-1 space-y-1">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-sm font-black text-ink">
@@ -134,8 +140,8 @@ function AppearanceSection() {
                       </span>
 
                       {selected && (
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-copper text-paper">
-                          <Check className="size-3.5" />
+                        <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-ink bg-copper text-paper">
+                          <Check className="size-3.5 stroke-[2.5]" />
                         </span>
                       )}
                     </div>
@@ -146,11 +152,11 @@ function AppearanceSection() {
 
                     <div className="flex items-center gap-1.5 pt-1">
                       {[style.surface, style.foreground, style.accent].map(
-                        (color) => (
+                        (color, idx) => (
                           <span
-                            key={color}
+                            key={`${value}-swatch-${idx}`}
                             aria-hidden="true"
-                            className="size-3.5 border border-ink/10"
+                            className="size-3.5 border border-ink/20"
                             style={{
                               backgroundColor: color,
                               borderRadius: style.radius,

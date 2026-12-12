@@ -66,10 +66,7 @@ const CasinoPlay = ({
   }
 
   return (
-    <section
-      className="flex h-full w-full flex-col justify-between gap-5"
-      dir="rtl"
-    >
+    <section className="flex h-full w-full flex-col justify-between gap-5">
       <div className="flex flex-col gap-4">
         {/* Question */}
         <QuestionHeader currentQuestion={currentQuestion} />

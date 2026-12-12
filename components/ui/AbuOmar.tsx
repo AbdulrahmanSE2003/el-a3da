@@ -129,7 +129,7 @@ export default function AbuOmar({ duration = 7000 }: AbuOmarProps) {
     <motion.div
       initial={{ x: "-150%" }}
       animate={{
-        x: isExiting || isWaiting ? "-150%" : "35%",
+        x: isExiting || isWaiting ? "-150%" : "25%",
       }}
       transition={{
         duration: 6,
@@ -137,7 +137,7 @@ export default function AbuOmar({ duration = 7000 }: AbuOmarProps) {
       }}
       onAnimationComplete={handleAnimationComplete}
       className={cn(
-        "pointer-events-none fixed bottom-12 left-4 z-50 flex h-32 w-36 flex-col items-center"
+        "pointer-events-none fixed bottom-12 left-4 z-50 flex h-28 w-32 flex-col items-center"
       )}
     >
       {/* Dialogue bubble */}
@@ -151,9 +151,9 @@ export default function AbuOmar({ duration = 7000 }: AbuOmarProps) {
             stiffness: 400,
             damping: 18,
           }}
-          className="absolute bottom-[calc(100%-8px)] left-1/2 z-10 w-max max-w-64 -translate-x-1/2"
+          className="absolute bottom-[calc(100%-8px)] left-1/2 z-10 w-max max-w-72 -translate-x-1/2"
         >
-          <div className="relative max-w-[20ch] rounded-2xl border-[2.5px] border-copper bg-background p-2.5 text-center text-sm leading-relaxed font-black text-copper shadow-[3px_4px_0px_#33271f]">
+          <div className="relative max-w-[20ch] rounded-2xl border-[2.5px] border-copper bg-background p-2.5 text-center text-xs leading-relaxed font-black text-copper shadow-[3px_4px_0px_#33271f]">
             {currentMessage}
 
             <span className="absolute -bottom-2.25 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 border-r-[2.5px] border-b-[2.5px] border-copper bg-background" />
