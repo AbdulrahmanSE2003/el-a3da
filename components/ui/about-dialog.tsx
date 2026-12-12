@@ -4,17 +4,25 @@ import { Info, Coffee, Code2, Globe, GitBranch, ArrowLeft } from "lucide-react"
 
 import { AppDialog } from "./AppDialog"
 import Link from "next/link"
+import { useSound } from "@/lib/sounds"
 
 type AboutDialogProps = {
   version: string
 }
 
 export function AboutDialog({ version }: AboutDialogProps) {
+  const { play } = useSound()
+
+  const handleClick = () => {
+    play("uiClick")
+  }
+
   return (
     <AppDialog
       className="p-0"
       trigger={
         <button
+          onClick={handleClick}
           type="button"
           className="group flex w-full items-start gap-3 rounded-md border-2 border-ink bg-card p-4 text-right shadow-[4px_4px_0_var(--color-ink)] transition-all hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--color-ink)] focus-visible:ring-2 focus-visible:ring-copper focus-visible:ring-offset-2 focus-visible:outline-none active:translate-x-0.5 active:translate-y-0.5 active:shadow-none"
         >

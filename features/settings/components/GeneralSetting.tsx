@@ -1,5 +1,6 @@
 "use client"
 
+import { useSound } from "@/lib/sounds"
 import { useTheme } from "next-themes"
 import { useEffect, useState } from "react"
 
@@ -36,6 +37,13 @@ function GeneralSettings() {
     setMounted(true)
   }, [])
 
+  const { play } = useSound()
+
+  const handleClick = (value: "system" | "light" | "dark") => {
+    setTheme(value)
+    play("uiClick")
+  }
+
   const activeMode = mounted ? theme : undefined
 
   return (
@@ -61,7 +69,7 @@ function GeneralSettings() {
               type="button"
               role="radio"
               aria-checked={isSelected}
-              onClick={() => setTheme(option.value)}
+              onClick={() => handleClick(option.value)}
               className={`flex w-full cursor-pointer items-center justify-between gap-4 rounded-md border-2 px-4 py-3 text-start transition-colors ${
                 isSelected
                   ? "border-primary bg-primary/10"

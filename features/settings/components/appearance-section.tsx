@@ -7,9 +7,16 @@ import { QA3DA_ACCENT_THEME_META, QA3DA_ACCENT_THEMES } from "@/lib/qa3da-theme"
 import { cn } from "@/lib/utils"
 import { THEME_STYLES } from "../constants"
 import { labels } from "@/packages/design-tokens/src"
+import { useSound } from "@/lib/sounds"
 
 function AppearanceSection() {
   const { theme, setTheme, mounted } = useQa3daTheme()
+  const { play } = useSound()
+
+  const handleClick = (value: (typeof QA3DA_ACCENT_THEMES)[0]) => {
+    setTheme(value)
+    play("uiClick")
+  }
 
   return (
     <section className="space-y-4" aria-labelledby="appearance-heading">
@@ -52,7 +59,7 @@ function AppearanceSection() {
               <button
                 key={value}
                 type="button"
-                onClick={() => setTheme(value)}
+                onClick={() => handleClick(value)}
                 aria-pressed={selected}
                 className={cn(
                   "w-full rounded-md border p-3 text-right transition-colors",
