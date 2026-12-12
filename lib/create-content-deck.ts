@@ -27,17 +27,6 @@ const seedFromItems = (items: ContentItem[]): number => {
   return hash
 }
 
-/** Simple xorshift32 PRNG — deterministic given the same seed. */
-const createSeededRandom = (seed: number) => {
-  let state = seed !== 0 ? seed : 1
-  return () => {
-    state ^= state << 13
-    state ^= state >>> 17
-    state ^= state << 5
-    return (state >>> 0) / 0xffffffff
-  }
-}
-
 export const createContentDeck = <T extends ContentItem>(
   items: T[]
 ): ContentDeck<T> => {
@@ -47,8 +36,7 @@ export const createContentDeck = <T extends ContentItem>(
 
   const shuffle = (items: T[]) => {
     const shuffled = [...items]
-    const random = createSeededRandom(seedFromItems(items))
-
+    const random = Math.random
     for (let i = shuffled.length - 1; i > 0; i--) {
       const j = Math.floor(random() * (i + 1))
 

@@ -189,7 +189,7 @@ const GameFinished = ({ game }: GameFinishedProps) => {
           asChild
           className="w-full gap-2 font-extrabold"
         >
-          <Link href={"/platform/games/amir-elazalam"}>
+          <Link href={"/platform/games/amir-elzalam"}>
             <RotateCcw className="size-4" />
             <span>جولة جديدة بنفس اللاعبين</span>
           </Link>

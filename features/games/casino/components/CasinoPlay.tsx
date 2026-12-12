@@ -11,8 +11,6 @@ import FlagModal from "./FlagModal"
 import PlayersPoints from "./PlayersPoints"
 import QuestionHeader from "./QuestionHeader"
 
-const FLAG_REGEX = /\[\[FLAG:([A-Z]{2})\]\]/
-
 const CasinoPlay = ({
   game,
   onChangeScore,
@@ -42,12 +40,15 @@ const CasinoPlay = ({
     flagModalState.questionKey === questionKey && flagModalState.open
 
   const isFlagQuestion = currentQuestion?.category === "أعلام"
-  const flagMatch = isFlagQuestion
-    ? currentQuestion?.text?.match(FLAG_REGEX)
-    : null
-  const flagCode = flagMatch?.[1]
-  const flag = flagCode ? getFlagPath(flagCode) : undefined
 
+  console.log(currentQuestion?.text)
+
+  let flag: string | undefined
+
+  if (isFlagQuestion) {
+    const flagCode = currentQuestion.text.split("[")[1]
+    flag = getFlagPath(flagCode ?? "")
+  }
   const openFlagModal = () => {
     if (!flag) return
     sound?.play("uiClick")

@@ -11,7 +11,6 @@ const DEFAULT_TIP =
 export default function HostTip({ category }: HostTipProps) {
   const tip =
     category && HOST_TIPS[category] ? HOST_TIPS[category] : DEFAULT_TIP
-  console.log(tip)
 
   return (
     <aside

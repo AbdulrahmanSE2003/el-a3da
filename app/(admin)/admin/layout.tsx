@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import { AdminShell } from "@/features/admin/components/admin-shell"
 import { requireAdminPage } from "@/features/admin/server/auth"
 import "./index.css"
+import { SoundProvider } from "@/lib/sounds"
 
 export const metadata: Metadata = {
   title: "لوحة المطوّر — القعدة",
@@ -19,7 +20,9 @@ export default async function AdminLayout({
 
   return (
     <div className={``} data-app="admin">
-      <AdminShell>{children}</AdminShell>
+      <SoundProvider>
+        <AdminShell>{children}</AdminShell>
+      </SoundProvider>
     </div>
   )
 }
