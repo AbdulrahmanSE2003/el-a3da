@@ -21,22 +21,30 @@ const Header = ({
   const {
     settings: { enabled },
     setEnabled,
+    play,
   } = useSound()
+
+  const handleClick = () => {
+    play("uiClick")
+  }
 
   const mounted = useMounted()
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
+    play("uiClick")
   }
 
   const toggleSound = () => {
     setEnabled(!enabled)
+    if (!enabled) play("uiClick")
   }
 
   return (
     <header className="relative z-10 w-full max-w-xl">
       <div className="flex items-center justify-between border-b border-ink/10 pb-3">
         <Link
+          onClick={handleClick}
           href={href || "/platform"}
           className="group flex items-center gap-1.5 text-xs font-bold text-ink-soft transition-colors hover:text-copper"
         >

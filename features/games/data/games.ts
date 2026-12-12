@@ -1,12 +1,13 @@
-import { Bomb, Dices, Ghost, Glasses, LucideIcon, Mic2Icon } from "lucide-react"
 import { GameTheme } from "../lib/gameTheme"
+
+export type GameIconName = "dices" | "bomb" | "mic" | "ghost" | "glasses"
 
 export interface GameItem {
   id: string
   title: string
   description: string
   status: "متاحة" | "لسه عالرمالة⏳"
-  icon: LucideIcon
+  iconName: GameIconName
   href?: string
   theme: GameTheme
   isRecommended?: boolean
@@ -19,7 +20,7 @@ export const GAMES_LIST: GameItem[] = [
     title: "كافيه الألعاب",
     description: "تحدي معلومات وعصر دماغ.. مين فيكم هيقفل اللعبة؟ 💡",
     status: "متاحة",
-    icon: Dices,
+    iconName: "dices",
     isRecommended: true,
     href: "/platform/games/casino",
     theme: "nordic",
@@ -30,7 +31,7 @@ export const GAMES_LIST: GameItem[] = [
     description:
       "جاوب بسرعة وسلّم الموبايل للي بعدك قبل ما القنبلة تفرقع في وشك! 💣🔥",
     status: "متاحة",
-    icon: Bomb,
+    iconName: "bomb",
     href: "/platform/games/bomb",
     theme: "sunset",
     isNew: true,
@@ -40,7 +41,7 @@ export const GAMES_LIST: GameItem[] = [
     title: "إقنعني",
     description: "دورك تقنعهم بأي حاجة، مهما كانت هبلة 🎤",
     status: "متاحة",
-    icon: Mic2Icon,
+    iconName: "mic",
     href: "/platform/games/ekni3ni",
     theme: "midnight",
   },
@@ -49,7 +50,7 @@ export const GAMES_LIST: GameItem[] = [
     title: "أمير الظلام",
     description: "مين الذكي اللي هيقفش المافيا قبل ما يدوّخوا القعدة؟ 🕵️‍♂️",
     status: "متاحة",
-    icon: Ghost,
+    iconName: "ghost",
     href: "/platform/games/amir-el-zalam",
     theme: "dark",
   },
@@ -58,7 +59,7 @@ export const GAMES_LIST: GameItem[] = [
     title: "بكاسة",
     description: "لعبة جديدة بتستوي ونازلة تظبط الكلام قريب! 🎯",
     status: "لسه عالرمالة⏳",
-    icon: Glasses,
+    iconName: "glasses",
     theme: "emerald",
   },
 ]

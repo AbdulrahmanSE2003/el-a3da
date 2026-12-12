@@ -35,11 +35,7 @@ const Spinner = ({
   const [winner, setWinner] = useState<string | null>(null)
   const [selectedItem, setSelectedItem] = useState<string | null>(null)
 
-  const {
-    settings: { enabled },
-    play,
-    stop,
-  } = useSound()
+  const { play, stop } = useSound()
 
   // إيقاف صوت الدوران عند إزالة المكون أثناء الدوران.
   useEffect(() => {
@@ -88,7 +84,7 @@ const Spinner = ({
 
     // تشغيل صوت دوران العجلة عند بدء اللفة حقيقية (ليس عند التركيب الأولي).
     // spinPlayer.play(SPIN_SOUND_SRC, 0.7)
-    if (enabled) play("spin")
+    play("spin")
 
     setRotation((current) => {
       const extraRotation = (targetRotation - (current % 360) + 360) % 360

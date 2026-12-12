@@ -2,6 +2,7 @@ import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { Slot } from "radix-ui/slot"
+import { useOptionalSound } from "@/lib/sounds"
 
 const buttonVariants = cva(
   // Base styles: Layout, typography, Focus/Disabled states (بدون ألوان أو ظلال هنا)
@@ -55,16 +56,25 @@ function Button({
   className,
   variant,
   size,
+  onClick,
   asChild = false,
   ...props
 }: React.ComponentProps<"button"> &
   VariantProps<typeof buttonVariants> & {
     asChild?: boolean
+    onClick?: () => void
   }) {
   const Comp = asChild ? Slot : "button"
+  const sound = useOptionalSound()
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    sound?.play("uiClick")
+    onClick?.(event)
+  }
 
   return (
     <Comp
+      onClick={handleClick}
       data-slot="button"
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}

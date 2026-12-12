@@ -1,0 +1,708 @@
+{
+  "generatedAt": "2026-12-07T14:53:23.028Z",
+  "flags": {
+    "6": {
+      "iso": "LB",
+      "country": "لبنان",
+      "filename": "LB.png",
+      "path": "assets/images/flags/LB.png"
+    },
+    "14": {
+      "iso": "NP",
+      "country": "نيبال",
+      "filename": "NP.png",
+      "path": "assets/images/flags/NP.png"
+    },
+    "24": {
+      "iso": "CY",
+      "country": "قبرص",
+      "filename": "CY.png",
+      "path": "assets/images/flags/CY.png"
+    },
+    "33": {
+      "iso": "MA",
+      "country": "المغرب",
+      "filename": "MA.png",
+      "path": "assets/images/flags/MA.png"
+    },
+    "43": {
+      "iso": "CA",
+      "country": "كندا",
+      "filename": "CA.png",
+      "path": "assets/images/flags/CA.png"
+    },
+    "53": {
+      "iso": "SA",
+      "country": "السعودية",
+      "filename": "SA.png",
+      "path": "assets/images/flags/SA.png"
+    },
+    "62": {
+      "iso": "US",
+      "country": "الولايات المتحدة الأمريكية",
+      "filename": "US.png",
+      "path": "assets/images/flags/US.png"
+    },
+    "72": {
+      "iso": "KZ",
+      "country": "كازاخستان",
+      "filename": "KZ.png",
+      "path": "assets/images/flags/KZ.png"
+    },
+    "82": {
+      "iso": "CO",
+      "country": "كولومبيا",
+      "filename": "CO.png",
+      "path": "assets/images/flags/CO.png"
+    },
+    "92": {
+      "iso": "KM",
+      "country": "جزر القمر",
+      "filename": "KM.png",
+      "path": "assets/images/flags/KM.png"
+    },
+    "102": {
+      "iso": "CH",
+      "country": "سويسرا",
+      "filename": "CH.png",
+      "path": "assets/images/flags/CH.png"
+    },
+    "112": {
+      "iso": "SE",
+      "country": "السويد",
+      "filename": "SE.png",
+      "path": "assets/images/flags/SE.png"
+    },
+    "122": {
+      "iso": "KE",
+      "country": "كينيا",
+      "filename": "KE.png",
+      "path": "assets/images/flags/KE.png"
+    },
+    "132": {
+      "iso": "DE",
+      "country": "ألمانيا",
+      "filename": "DE.png",
+      "path": "assets/images/flags/DE.png"
+    },
+    "142": {
+      "iso": "BT",
+      "country": "بوتان",
+      "filename": "BT.png",
+      "path": "assets/images/flags/BT.png"
+    },
+    "152": {
+      "iso": "MZ",
+      "country": "موزمبيق",
+      "filename": "MZ.png",
+      "path": "assets/images/flags/MZ.png"
+    },
+    "162": {
+      "iso": "KZ",
+      "country": "كازاخستان",
+      "filename": "KZ.png",
+      "path": "assets/images/flags/KZ.png"
+    },
+    "172": {
+      "iso": "SN",
+      "country": "السنغال",
+      "filename": "SN.png",
+      "path": "assets/images/flags/SN.png"
+    },
+    "182": {
+      "iso": "GR",
+      "country": "اليونان",
+      "filename": "GR.png",
+      "path": "assets/images/flags/GR.png"
+    },
+    "192": {
+      "iso": "AR",
+      "country": "الأرجنتين",
+      "filename": "AR.png",
+      "path": "assets/images/flags/AR.png"
+    },
+    "202": {
+      "iso": "JP",
+      "country": "اليابان",
+      "filename": "JP.png",
+      "path": "assets/images/flags/JP.png"
+    },
+    "212": {
+      "iso": "TN",
+      "country": "تونس",
+      "filename": "TN.png",
+      "path": "assets/images/flags/TN.png"
+    },
+    "222": {
+      "iso": "NO",
+      "country": "النرويج",
+      "filename": "NO.png",
+      "path": "assets/images/flags/NO.png"
+    },
+    "232": {
+      "iso": "DE",
+      "country": "ألمانيا",
+      "filename": "DE.png",
+      "path": "assets/images/flags/DE.png"
+    },
+    "242": {
+      "iso": "EG",
+      "country": "مصر",
+      "filename": "EG.png",
+      "path": "assets/images/flags/EG.png"
+    },
+    "252": {
+      "iso": "JP",
+      "country": "اليابان",
+      "filename": "JP.png",
+      "path": "assets/images/flags/JP.png"
+    },
+    "262": {
+      "iso": "EG",
+      "country": "مصر / اليمن / سوريا",
+      "filename": "EG.png",
+      "path": "assets/images/flags/EG.png"
+    },
+    "272": {
+      "iso": "UY",
+      "country": "الأوروغواي / الأرجنتين",
+      "filename": "UY.png",
+      "path": "assets/images/flags/UY.png"
+    },
+    "282": {
+      "iso": "KE",
+      "country": "كينيا",
+      "filename": "KE.png",
+      "path": "assets/images/flags/KE.png"
+    },
+    "292": {
+      "iso": "BR",
+      "country": "البرازيل",
+      "filename": "BR.png",
+      "path": "assets/images/flags/BR.png"
+    },
+    "306": {
+      "iso": "VN",
+      "country": "فيتنام",
+      "filename": "VN.png",
+      "path": "assets/images/flags/VN.png"
+    },
+    "314": {
+      "iso": "GR",
+      "country": "اليونان",
+      "filename": "GR.png",
+      "path": "assets/images/flags/GR.png"
+    },
+    "324": {
+      "iso": "TW",
+      "country": "تايوان",
+      "filename": "TW.png",
+      "path": "assets/images/flags/TW.png"
+    },
+    "333": {
+      "iso": "ET",
+      "country": "إثيوبيا",
+      "filename": "ET.png",
+      "path": "assets/images/flags/ET.png"
+    },
+    "343": {
+      "iso": "CA",
+      "country": "كندا",
+      "filename": "CA.png",
+      "path": "assets/images/flags/CA.png"
+    },
+    "353": {
+      "iso": "LY",
+      "country": "ليبيا",
+      "filename": "LY.png",
+      "path": "assets/images/flags/LY.png"
+    },
+    "363": {
+      "iso": "JP",
+      "country": "اليابان",
+      "filename": "JP.png",
+      "path": "assets/images/flags/JP.png"
+    },
+    "373": {
+      "iso": "LB",
+      "country": "لبنان",
+      "filename": "LB.png",
+      "path": "assets/images/flags/LB.png"
+    },
+    "383": {
+      "iso": "CU",
+      "country": "كوبا",
+      "filename": "CU.png",
+      "path": "assets/images/flags/CU.png"
+    },
+    "393": {
+      "iso": "DZ",
+      "country": "الجزائر",
+      "filename": "DZ.png",
+      "path": "assets/images/flags/DZ.png"
+    },
+    "403": {
+      "iso": "IT",
+      "country": "إيطاليا",
+      "filename": "IT.png",
+      "path": "assets/images/flags/IT.png"
+    },
+    "413": {
+      "iso": "LK",
+      "country": "سريلانكا",
+      "filename": "LK.png",
+      "path": "assets/images/flags/LK.png"
+    },
+    "423": {
+      "iso": "TJ",
+      "country": "طاجيكستان",
+      "filename": "TJ.png",
+      "path": "assets/images/flags/TJ.png"
+    },
+    "433": {
+      "iso": "GH",
+      "country": "غانا",
+      "filename": "GH.png",
+      "path": "assets/images/flags/GH.png"
+    },
+    "443": {
+      "iso": "LK",
+      "country": "سريلانكا",
+      "filename": "LK.png",
+      "path": "assets/images/flags/LK.png"
+    },
+    "453": {
+      "iso": "PL",
+      "country": "بولندا",
+      "filename": "PL.png",
+      "path": "assets/images/flags/PL.png"
+    },
+    "463": {
+      "iso": "UZ",
+      "country": "أوزبكستان / أوروغواي",
+      "filename": "UZ.png",
+      "path": "assets/images/flags/UZ.png"
+    },
+    "473": {
+      "iso": "GB-WLS",
+      "country": "ويلز",
+      "filename": "GB-WLS.png",
+      "path": "assets/images/flags/GB-WLS.png"
+    },
+    "483": {
+      "iso": "GB",
+      "country": "المملكة المتحدة / المملكة",
+      "filename": "GB.png",
+      "path": "assets/images/flags/GB.png"
+    },
+    "493": {
+      "iso": "UY",
+      "country": "الأوروغواي",
+      "filename": "UY.png",
+      "path": "assets/images/flags/UY.png"
+    },
+    "503": {
+      "iso": "MC",
+      "country": "موناكو / إندونيسيا",
+      "filename": "MC.png",
+      "path": "assets/images/flags/MC.png"
+    },
+    "513": {
+      "iso": "DZ",
+      "country": "الجزائر",
+      "filename": "DZ.png",
+      "path": "assets/images/flags/DZ.png"
+    },
+    "523": {
+      "iso": "CD",
+      "country": "الكونغو الديمقراطية",
+      "filename": "CD.png",
+      "path": "assets/images/flags/CD.png"
+    },
+    "533": {
+      "iso": "JP",
+      "country": "اليابان",
+      "filename": "JP.png",
+      "path": "assets/images/flags/JP.png"
+    },
+    "543": {
+      "iso": "KZ",
+      "country": "كازاخستان",
+      "filename": "KZ.png",
+      "path": "assets/images/flags/KZ.png"
+    },
+    "553": {
+      "iso": "CN",
+      "country": "الصين",
+      "filename": "CN.png",
+      "path": "assets/images/flags/CN.png"
+    },
+    "563": {
+      "iso": "KZ",
+      "country": "كازاخستان",
+      "filename": "KZ.png",
+      "path": "assets/images/flags/KZ.png"
+    },
+    "573": {
+      "iso": "GB-ENG",
+      "country": "إنجلترا",
+      "filename": "GB-ENG.png",
+      "path": "assets/images/flags/GB-ENG.png"
+    },
+    "583": {
+      "iso": "JP",
+      "country": "اليابان",
+      "filename": "JP.png",
+      "path": "assets/images/flags/JP.png"
+    },
+    "225-2": {
+      "iso": "FI",
+      "country": "فنلندا",
+      "filename": "FI.png",
+      "path": "assets/images/flags/FI.png"
+    },
+    "226-2": {
+      "iso": "DK",
+      "country": "الدنمارك",
+      "filename": "DK.png",
+      "path": "assets/images/flags/DK.png"
+    },
+    "227-2": {
+      "iso": "IS",
+      "country": "آيسلندا",
+      "filename": "IS.png",
+      "path": "assets/images/flags/IS.png"
+    },
+    "228-2": {
+      "iso": "IE",
+      "country": "أيرلندا",
+      "filename": "IE.png",
+      "path": "assets/images/flags/IE.png"
+    },
+    "229-2": {
+      "iso": "AT",
+      "country": "النمسا",
+      "filename": "AT.png",
+      "path": "assets/images/flags/AT.png"
+    },
+    "230-2": {
+      "iso": "NL",
+      "country": "هولندا",
+      "filename": "NL.png",
+      "path": "assets/images/flags/NL.png"
+    },
+    "231-2": {
+      "iso": "BE",
+      "country": "بلجيكا",
+      "filename": "BE.png",
+      "path": "assets/images/flags/BE.png"
+    },
+    "232-2": {
+      "iso": "UA",
+      "country": "أوكرانيا",
+      "filename": "UA.png",
+      "path": "assets/images/flags/UA.png"
+    },
+    "233-2": {
+      "iso": "RU",
+      "country": "روسيا",
+      "filename": "RU.png",
+      "path": "assets/images/flags/RU.png"
+    },
+    "234-2": {
+      "iso": "KR",
+      "country": "كوريا الجنوبية",
+      "filename": "KR.png",
+      "path": "assets/images/flags/KR.png"
+    },
+    "235-2": {
+      "iso": "IN",
+      "country": "الهند",
+      "filename": "IN.png",
+      "path": "assets/images/flags/IN.png"
+    },
+    "236-2": {
+      "iso": "PK",
+      "country": "باكستان",
+      "filename": "PK.png",
+      "path": "assets/images/flags/PK.png"
+    },
+    "237-2": {
+      "iso": "BD",
+      "country": "بنغلاديش",
+      "filename": "BD.png",
+      "path": "assets/images/flags/BD.png"
+    },
+    "238-2": {
+      "iso": "TR",
+      "country": "تركيا",
+      "filename": "TR.png",
+      "path": "assets/images/flags/TR.png"
+    },
+    "239-2": {
+      "iso": "QA",
+      "country": "قطر",
+      "filename": "QA.png",
+      "path": "assets/images/flags/QA.png"
+    },
+    "240-2": {
+      "iso": "BH",
+      "country": "البحرين",
+      "filename": "BH.png",
+      "path": "assets/images/flags/BH.png"
+    },
+    "241-2": {
+      "iso": "JO",
+      "country": "الأردن",
+      "filename": "JO.png",
+      "path": "assets/images/flags/JO.png"
+    },
+    "242-2": {
+      "iso": "PS",
+      "country": "فلسطين",
+      "filename": "PS.png",
+      "path": "assets/images/flags/PS.png"
+    },
+    "243-2": {
+      "iso": "IQ",
+      "country": "العراق",
+      "filename": "IQ.png",
+      "path": "assets/images/flags/IQ.png"
+    },
+    "244-2": {
+      "iso": "LY",
+      "country": "ليبيا",
+      "filename": "LY.png",
+      "path": "assets/images/flags/LY.png"
+    },
+    "245-2": {
+      "iso": "OM",
+      "country": "سلطنة عمان",
+      "filename": "OM.png",
+      "path": "assets/images/flags/OM.png"
+    },
+    "246-2": {
+      "iso": "SO",
+      "country": "الصومال",
+      "filename": "SO.png",
+      "path": "assets/images/flags/SO.png"
+    },
+    "247-2": {
+      "iso": "SN",
+      "country": "السنغال",
+      "filename": "SN.png",
+      "path": "assets/images/flags/SN.png"
+    },
+    "248-2": {
+      "iso": "ML",
+      "country": "مالي",
+      "filename": "ML.png",
+      "path": "assets/images/flags/ML.png"
+    },
+    "249-2": {
+      "iso": "NG",
+      "country": "نيجيريا",
+      "filename": "NG.png",
+      "path": "assets/images/flags/NG.png"
+    },
+    "250-2": {
+      "iso": "ZA",
+      "country": "جنوب إفريقيا",
+      "filename": "ZA.png",
+      "path": "assets/images/flags/ZA.png"
+    },
+    "251-2": {
+      "iso": "ZW",
+      "country": "زيمبابوي",
+      "filename": "ZW.png",
+      "path": "assets/images/flags/ZW.png"
+    },
+    "252-2": {
+      "iso": "NA",
+      "country": "ناميبيا",
+      "filename": "NA.png",
+      "path": "assets/images/flags/NA.png"
+    },
+    "253-2": {
+      "iso": "AO",
+      "country": "أنغولا",
+      "filename": "AO.png",
+      "path": "assets/images/flags/AO.png"
+    },
+    "254-2": {
+      "iso": "CL",
+      "country": "تشيلي",
+      "filename": "CL.png",
+      "path": "assets/images/flags/CL.png"
+    },
+    "255-2": {
+      "iso": "MX",
+      "country": "المكسيك",
+      "filename": "MX.png",
+      "path": "assets/images/flags/MX.png"
+    },
+    "256-2": {
+      "iso": "PE",
+      "country": "بيرو",
+      "filename": "PE.png",
+      "path": "assets/images/flags/PE.png"
+    },
+    "257-2": {
+      "iso": "EC",
+      "country": "الإكوادور",
+      "filename": "EC.png",
+      "path": "assets/images/flags/EC.png"
+    },
+    "258-2": {
+      "iso": "BO",
+      "country": "بوليفيا",
+      "filename": "BO.png",
+      "path": "assets/images/flags/BO.png"
+    },
+    "259-2": {
+      "iso": "JM",
+      "country": "جامايكا",
+      "filename": "JM.png",
+      "path": "assets/images/flags/JM.png"
+    },
+    "260-2": {
+      "iso": "PH",
+      "country": "الفلبين",
+      "filename": "PH.png",
+      "path": "assets/images/flags/PH.png"
+    },
+    "261-2": {
+      "iso": "TH",
+      "country": "تايلاند",
+      "filename": "TH.png",
+      "path": "assets/images/flags/TH.png"
+    },
+    "262-2": {
+      "iso": "MY",
+      "country": "ماليزيا",
+      "filename": "MY.png",
+      "path": "assets/images/flags/MY.png"
+    },
+    "263-2": {
+      "iso": "SG",
+      "country": "سنغافورة",
+      "filename": "SG.png",
+      "path": "assets/images/flags/SG.png"
+    },
+    "264-2": {
+      "iso": "AU",
+      "country": "أستراليا",
+      "filename": "AU.png",
+      "path": "assets/images/flags/AU.png"
+    },
+    "265-2": {
+      "iso": "NZ",
+      "country": "نيوزيلندا",
+      "filename": "NZ.png",
+      "path": "assets/images/flags/NZ.png"
+    },
+    "266-2": {
+      "iso": "HR",
+      "country": "كرواتيا",
+      "filename": "HR.png",
+      "path": "assets/images/flags/HR.png"
+    },
+    "267-2": {
+      "iso": "AL",
+      "country": "ألبانيا",
+      "filename": "AL.png",
+      "path": "assets/images/flags/AL.png"
+    },
+    "268-2": {
+      "iso": "BA",
+      "country": "البوسنة والهرسك",
+      "filename": "BA.png",
+      "path": "assets/images/flags/BA.png"
+    },
+    "269-2": {
+      "iso": "MT",
+      "country": "مالطا",
+      "filename": "MT.png",
+      "path": "assets/images/flags/MT.png"
+    },
+    "270-2": {
+      "iso": "CZ",
+      "country": "جمهورية التشيك",
+      "filename": "CZ.png",
+      "path": "assets/images/flags/CZ.png"
+    },
+    "271-2": {
+      "iso": "BG",
+      "country": "بلغاريا",
+      "filename": "BG.png",
+      "path": "assets/images/flags/BG.png"
+    },
+    "272-2": {
+      "iso": "RO",
+      "country": "رومانيا",
+      "filename": "RO.png",
+      "path": "assets/images/flags/RO.png"
+    },
+    "273-2": {
+      "iso": "HU",
+      "country": "المجر",
+      "filename": "HU.png",
+      "path": "assets/images/flags/HU.png"
+    },
+    "274-2": {
+      "iso": "EE",
+      "country": "إستونيا",
+      "filename": "EE.png",
+      "path": "assets/images/flags/EE.png"
+    },
+    "275-2": {
+      "iso": "AM",
+      "country": "أرمينيا",
+      "filename": "AM.png",
+      "path": "assets/images/flags/AM.png"
+    },
+    "276-2": {
+      "iso": "AZ",
+      "country": "أذربيجان",
+      "filename": "AZ.png",
+      "path": "assets/images/flags/AZ.png"
+    },
+    "277-2": {
+      "iso": "GE",
+      "country": "جورجيا",
+      "filename": "GE.png",
+      "path": "assets/images/flags/GE.png"
+    },
+    "278-2": {
+      "iso": "SK",
+      "country": "سلوفاكيا",
+      "filename": "SK.png",
+      "path": "assets/images/flags/SK.png"
+    },
+    "279-2": {
+      "iso": "SE",
+      "country": "السويد",
+      "filename": "SE.png",
+      "path": "assets/images/flags/SE.png"
+    },
+    "280-2": {
+      "iso": "MV",
+      "country": "المالديف",
+      "filename": "MV.png",
+      "path": "assets/images/flags/MV.png"
+    }
+  },
+  "notes": {
+    "GB-ENG": "England flag - part of UK",
+    "GB-WLS": "Wales flag - part of UK",
+    "MC": "Monaco and Indonesia have identical flags",
+    "US": "50 stars on US flag",
+    "JP": "Japan appears multiple times",
+    "DE": "Germany appears twice",
+    "SN": "Senegal appears twice",
+    "KZ": "Kazakhstan appears multiple times",
+    "LY": "Libya appears twice (old green flag + current)",
+    "UY": "Uruguay appears twice",
+    "LK": "Sri Lanka appears twice"
+  }
+}

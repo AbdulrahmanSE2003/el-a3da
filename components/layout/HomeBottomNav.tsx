@@ -5,6 +5,7 @@ import { Gamepad2, Home, MessageSquare, Settings, Users } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import AbuOmar from "../ui/AbuOmar"
+import { useSound } from "@/lib/sounds"
 
 const navItems = [
   {
@@ -36,6 +37,11 @@ const navItems = [
 
 const HomeBottomNav = () => {
   const pathname = usePathname()
+  const { play } = useSound()
+
+  const handleClick = () => {
+    play("uiClick")
+  }
 
   return (
     <nav className="fixed inset-x-0 bottom-0 z-50">
@@ -47,6 +53,7 @@ const HomeBottomNav = () => {
 
           return (
             <Link
+              onClick={handleClick}
               key={item.href}
               href={item.href}
               className={`flex min-w-16 flex-col items-center gap-1 px-3 py-2 transition-colors ${

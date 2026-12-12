@@ -1,10 +1,34 @@
+"use client"
+
 import Link from "next/link"
-import { ArrowUpLeft, type LucideIcon } from "lucide-react"
+import {
+  ArrowUpLeft,
+  CircleQuestionMark,
+  Flame,
+  Gamepad2,
+  MessageSquare,
+  PlantPot,
+  Sparkles,
+  Users,
+  type LucideIcon,
+} from "lucide-react"
+import { useOptionalSound } from "@/lib/sounds"
+import type { ActivityIconName } from "@/lib/constants"
+
+const ICON_MAP: Record<ActivityIconName, LucideIcon> = {
+  sparkles: Sparkles,
+  flame: Flame,
+  users: Users,
+  gamepad: Gamepad2,
+  circleQuestionMark: CircleQuestionMark,
+  plantPot: PlantPot,
+  messageSquare: MessageSquare,
+}
 
 export interface ActivityCardItem {
   number: string
   href: string
-  icon: LucideIcon
+  iconName: ActivityIconName
   stamp: string
   title: string
   description: string
@@ -23,15 +47,19 @@ export function ActivityCard({
   className = "",
   showWatermark = true,
 }: ActivityCardProps) {
-  const Icon = item.icon
+  const Icon = ICON_MAP[item.iconName] ?? Sparkles
   const activeClassName = className || item.className || ""
-
-  // Added missing isDark variable derivation
   const isDark = item.variant === "dark"
+  const sound = useOptionalSound()
+
+  const handleClick = () => {
+    sound?.play("uiClick")
+  }
 
   return (
     <Link
       href={item.href}
+      onClick={handleClick}
       className={`group shadow-brutal ${
         isDark
           ? "border-paper-warm/30 bg-ink text-paper shadow-[3px_3px_0_var(--color-paper-warm)] hover:shadow-[5px_5px_0_var(--color-paper-warm)]"

@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect, useState, useTransition } from "react"
+import { useCallback, useEffect, useRef, useState, useTransition } from "react"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { buildQueryUrl } from "../../questions/lib/build-query-url"
 
@@ -14,6 +14,12 @@ export function useFeedbackFilters(query: string) {
   /** Last value committed to the URL — prevents overwriting mid-typing. */
   const [committed, setCommitted] = useState(query)
   const [isPending, startTransition] = useTransition()
+
+  /** Latest draft value, updated on every render. Used by the sync effect
+   *  without making it a dependency (which would re-run the effect on every
+   *  keystroke and risk overwriting live input during navigation windows). */
+  const draftRef = useRef(draft)
+  draftRef.current = draft
 
   const buildHref = useCallback(
     (updates: Record<string, string | null>) =>
@@ -60,17 +66,21 @@ export function useFeedbackFilters(query: string) {
    * Runs when the URL changes from outside this hook (back/forward, status
    * filter changes, etc.). Only overwrites the draft if the user has no
    * pending uncommitted changes (draft === committed).
+   *
+   * NOTE: `draft` is intentionally NOT in the dependency array. The effect
+   * must not re-run on every keystroke, because during navigation windows
+   * `query` can lag behind `committed`, causing the effect to overwrite the
+   * user's live input with a stale URL value.
    */
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => {
     if (committed === query) return
 
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCommitted(query)
 
-    // Don't clobber text the user is actively typing.
-    if (draft === committed) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect
+    // Only sync draft to the URL value when there are no pending changes.
+    // draftRef.current is accurate because this effect only runs when query
+    // or committed changes, not on keystrokes.
+    if (draftRef.current === committed) {
       setDraft(query)
     }
   }, [query, committed])

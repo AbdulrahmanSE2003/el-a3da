@@ -230,6 +230,8 @@ export function SoundProvider({ children }: PropsWithChildren) {
     qa3daSounds.configure(storedSettings, storedMuted)
     qa3daSounds.preload()
 
+    // Sync persisted sound settings to local state after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSettings(storedSettings)
     setMutedState(storedMuted)
     setMounted(true)
@@ -324,4 +326,8 @@ export function useSound() {
     throw new Error("useSound must be used inside a SoundProvider.")
   }
   return context
+}
+
+export function useOptionalSound() {
+  return useContext(SoundContext) ?? null
 }

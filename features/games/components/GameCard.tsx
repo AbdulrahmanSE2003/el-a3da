@@ -1,7 +1,28 @@
+"use client"
+
 import Link from "next/link"
-import { ArrowUpLeft, Lock, Sparkles } from "lucide-react"
-import { GameItem } from "../data/games"
+import {
+  ArrowUpLeft,
+  Bomb,
+  Dices,
+  Ghost,
+  Glasses,
+  Lock,
+  Mic2Icon,
+  Sparkles,
+  type LucideIcon,
+} from "lucide-react"
+import { GameItem, type GameIconName } from "../data/games"
 import { gameThemes } from "../lib/gameTheme"
+import { useOptionalSound } from "@/lib/sounds"
+
+const GAME_ICON_MAP: Record<GameIconName, LucideIcon> = {
+  dices: Dices,
+  bomb: Bomb,
+  mic: Mic2Icon,
+  ghost: Ghost,
+  glasses: Glasses,
+}
 
 interface GameCardProps {
   game: GameItem
@@ -9,8 +30,14 @@ interface GameCardProps {
 
 export function GameCard({ game }: GameCardProps) {
   const t = gameThemes[game.theme]
-  const Icon = game.icon
+  const Icon = GAME_ICON_MAP[game.iconName]
   const isAvailable = game.status === "متاحة"
+
+  const sound = useOptionalSound()
+
+  const handleClick = () => {
+    sound?.play("uiClick")
+  }
 
   const CardContent = (
     <div
@@ -99,7 +126,11 @@ export function GameCard({ game }: GameCardProps) {
   )
 
   if (isAvailable && game.href) {
-    return <Link href={game.href}>{CardContent}</Link>
+    return (
+      <Link href={game.href} onClick={handleClick}>
+        {CardContent}
+      </Link>
+    )
   }
 
   return CardContent

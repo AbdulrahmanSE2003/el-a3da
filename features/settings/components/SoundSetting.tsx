@@ -36,14 +36,12 @@ export function SoundSetting() {
 
   const handleVolumeLevel = (level: number) => {
     setVolume(level)
-    play("flip")
+    play("uiClick")
   }
 
   const handleUiClickToggle = (enabled: boolean) => {
     updateSettings({ uiClickEnabled: enabled })
-    if (enabled) {
-      play("uiClick")
-    }
+    play("uiClick")
   }
 
   return (

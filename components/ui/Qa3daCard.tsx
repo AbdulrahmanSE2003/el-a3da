@@ -35,7 +35,7 @@ export default function Qa3daCard({
 
     if (previousIdRef.current !== id) {
       previousIdRef.current = id
-      if (enabled) play("flip")
+      play("flip")
     }
   }, [id, play, enabled])
 

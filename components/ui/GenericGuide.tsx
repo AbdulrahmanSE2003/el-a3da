@@ -1,6 +1,7 @@
 import { BookOpen, Info } from "lucide-react"
 import { AppDialog } from "./AppDialog"
 import { ReactNode } from "react"
+import { useSound } from "@/lib/sounds"
 
 const triggerButton = (
   <button className="group flex size-10 items-center justify-center rounded-xl border-2 border-ink bg-paper shadow-[2px_2px_0_var(--color-ink)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none">
@@ -20,8 +21,14 @@ const GenericGuide = ({
   subtitle: string
   children: ReactNode
 }) => {
+  const { play } = useSound()
+
+  const handleClick = () => {
+    play("uiClick")
+  }
   return (
     <AppDialog
+      onOpenChange={handleClick}
       trigger={triggerButton}
       title={
         <>

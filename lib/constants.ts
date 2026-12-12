@@ -1,13 +1,28 @@
-import {
-  CircleQuestionMark,
-  Gamepad2,
-  MessageCircle,
-  PlantPot,
-  Zap,
-} from "lucide-react"
 import { ActivityCardItem } from "@/components/layout/ActivityCard"
 import { ChangelogUpdate } from "@/features/marketing/changelog/ChangelogEntry"
 import { Pose } from "./types"
+
+// Example shape in lib/constants.ts
+export type ActivityIconName =
+  | "sparkles"
+  | "flame"
+  | "users"
+  | "gamepad"
+  | "messageSquare"
+  | "plantPot"
+  | "circleQuestionMark"
+// add the icon keys your activities use
+
+export interface ActivityItem {
+  number: string
+  href: string
+  iconName: ActivityIconName
+  stamp: string
+  title: string
+  description: string
+  className?: string
+  variant?: "default" | "dark"
+}
 
 export const activities: ActivityCardItem[] = [
   {
@@ -16,7 +31,7 @@ export const activities: ActivityCardItem[] = [
     title: "مواضيع وحوارات",
     description: "سؤال يرمي الخيط... وسيب الباقي على الشلة❕",
     href: "/platform/topics",
-    icon: MessageCircle,
+    iconName: "sparkles",
   },
   {
     number: "02",
@@ -24,7 +39,7 @@ export const activities: ActivityCardItem[] = [
     title: "تحديات",
     description: "الدور على مين النهاردة؟ ⚡",
     href: "/platform/challenges",
-    icon: Zap,
+    iconName: "flame",
   },
   {
     number: "03",
@@ -32,7 +47,7 @@ export const activities: ActivityCardItem[] = [
     title: "شيخ الحارة",
     description: "أسرار واعترافات.. جاهز للسين وجيم؟ 🕵️‍♂️",
     href: "/platform/sheikh",
-    icon: CircleQuestionMark,
+    iconName: "circleQuestionMark",
   },
   {
     number: "04",
@@ -40,7 +55,7 @@ export const activities: ActivityCardItem[] = [
     title: "زاد القعدة",
     description: "مش لازم كل الوقت لعب ، خلينا نستفاد بشوية من وقتنا ✨",
     href: "/platform/zad",
-    icon: PlantPot,
+    iconName: "plantPot",
     className: "col-span-2 border-2 border-copper/40 shadow-copper/40",
   },
   {
@@ -49,7 +64,7 @@ export const activities: ActivityCardItem[] = [
     title: "ألعاب",
     description: "من هنا اللعب والضحك الجد بيبدأ! 🎮",
     href: "/platform/games",
-    icon: Gamepad2,
+    iconName: "gamepad",
     className: "col-span-2",
   },
 ]

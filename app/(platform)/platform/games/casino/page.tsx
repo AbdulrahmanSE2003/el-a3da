@@ -3,7 +3,7 @@
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
 import Header from "@/components/layout/Header"
-import Casino from "@/features/games/casino/Casino"
+import Casino from "@/features/games/casino/components/Casino"
 import { useRequirePlayers } from "@/hooks/use-require-players"
 import { usePartyStore } from "@/store/party-store"
 
