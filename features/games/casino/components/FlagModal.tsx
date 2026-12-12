@@ -1,5 +1,6 @@
 "use client"
 
+import Image from "next/image"
 import { X } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -9,7 +10,7 @@ import {
   DialogContent,
   DialogTitle,
 } from "@/components/ui/dialog"
-import Image from "next/image"
+import { useOptionalSound } from "@/lib/sounds"
 
 type FlagModalProps = {
   flag: string
@@ -18,34 +19,44 @@ type FlagModalProps = {
 }
 
 const FlagModal = ({ flag, visible, onClose }: FlagModalProps) => {
+  const sound = useOptionalSound()
+
+  const handleClose = () => {
+    sound?.play("uiClick")
+    onClose()
+  }
 
   return (
-    <Dialog open={visible} onOpenChange={(open) => !open && onClose()}>
+    <Dialog open={visible} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent
         showCloseButton={false}
-        className="max-w-lg border-white/15 bg-zinc-950 p-6 text-white sm:max-w-xl"
+        className="rounded-2xl border-2 border-ink bg-paper-warm p-5 text-ink"
       >
-        <DialogTitle className="sr-only">{flag} flag</DialogTitle>
+        <DialogTitle className="sr-only">العلم</DialogTitle>
 
-        <DialogClose asChild>
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={onClose}
-            aria-label="Close flag"
-            className="absolute top-4 right-4 z-10 size-10 rounded-full bg-white/10 text-white hover:bg-white/20 hover:text-white"
-          >
-            <X className="size-5" />
-          </Button>
-        </DialogClose>
+        <div className="flex items-center justify-between border-b border-ink/15 pb-3">
+          <DialogClose asChild>
+            <Button
+              type="button"
+              variant="outline"
+              size="icon"
+              onClick={handleClose}
+              aria-label="إغلاق العلم"
+              className="ms-auto size-9 rounded-lg border-2 border-ink bg-paper text-ink shadow-[2px_2px_0_var(--color-ink)]"
+            >
+              <X className="size-4" />
+            </Button>
+          </DialogClose>
+        </div>
 
-        <div className="flex w-full items-center justify-center overflow-hidden rounded-xl pt-6">
+        <div className="relative mt-4 flex max-h-[420px] min-h-52 w-full items-center justify-center overflow-hidden rounded-xl p-3">
           {flag && (
             <Image
+              fill
               src={flag}
-              alt={`${flag} flag`}
-              className="max-h-[70vh] w-full object-contain"
+              alt="علم الدولة"
+              className="object-contain p-2 select-none"
+              draggable={false}
             />
           )}
         </div>

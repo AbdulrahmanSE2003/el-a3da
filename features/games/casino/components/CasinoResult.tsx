@@ -1,8 +1,11 @@
 "use client"
 
+import { Crown, RotateCcw, Trophy } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
 import type { CasinoGame } from "@/games/casino/types"
-import { Trophy, RotateCcw } from "lucide-react"
+import { useOptionalSound } from "@/lib/sounds"
+import { cn } from "@/lib/utils"
 
 const CasinoResult = ({
   game,
@@ -11,71 +14,116 @@ const CasinoResult = ({
   game: CasinoGame
   onRestart: () => void
 }) => {
-  const sortedPlayers = [...game.players].sort((a, b) => b.score - a.score)
+  const sound = useOptionalSound()
 
-  const winner = game.winner
+  const sortedPlayers = [...game.players].sort((a, b) => b.score - a.score)
+  const topScore = sortedPlayers[0]?.score ?? 0
+  const topPlayers =
+    sortedPlayers.length > 0
+      ? sortedPlayers.filter((player) => player.score === topScore)
+      : []
+
+  const winner = game.winner ?? (topPlayers.length === 1 ? topPlayers[0] : null)
+  const isTieAtTop = !game.winner && topPlayers.length > 1
+
+  const handleRestart = () => {
+    sound?.play("uiClick")
+    onRestart()
+  }
 
   return (
-    <section className="flex h-full w-full flex-col gap-8">
+    <section className="flex h-full w-full flex-col gap-6" dir="rtl">
       {/* Header */}
-      <div className="flex flex-col items-center gap-3 border-b border-ink/20 pb-6 text-center">
-        <div className="flex size-16 items-center justify-center rounded-full border-2 border-copper">
-          <Trophy className="size-8 text-copper" />
-        </div>
+      <div className="flex flex-col items-center gap-3 border-b border-ink/10 pb-5 text-center">
+        <h1 className="text-4xl font-black tracking-tight text-ink">
+          خلصت القعدة!
+        </h1>
 
-        <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-          CASINO
+        <p className="text-sm font-semibold text-ink-soft">
+          {isTieAtTop
+            ? "تعادل على القمة في نهاية الجولات!"
+            : "والملك اتحدد في الكافيه"}
         </p>
-
-        <h1 className="text-4xl font-black text-ink">خلصت القعدة!</h1>
-
-        <p className="text-sm text-ink-soft">والملك اتحدد 👑</p>
       </div>
 
-      {/* Winner */}
+      {/* Winner / Tie Banner */}
       {winner && (
-        <div className="flex flex-col items-center gap-2 rounded-md border-2 border-copper bg-copper/5 p-6 text-center">
-          <p className="text-sm font-semibold text-ink-soft">الفائز</p>
+        <div className="shadow-brutal flex flex-col items-center gap-2 rounded-xl border-2 border-ink bg-paper-warm p-6 text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-copper/40 bg-copper/15 px-3 py-1 text-xs font-extrabold text-copper">
+            <Crown className="size-3.5" />
+            <span>بطل القعدة</span>
+          </span>
 
-          <h2 className="text-3xl font-black text-ink">{winner.name}</h2>
+          <h2 className="mt-1 text-3xl font-black tracking-tight text-ink">
+            {winner.name}
+          </h2>
 
-          <p className="text-lg font-bold text-copper">{winner.score} نقطة</p>
+          <p className="font-mono text-xl font-black text-copper tabular-nums">
+            {winner.score} نقطة
+          </p>
         </div>
       )}
 
       {/* Leaderboard */}
-      <div className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold text-ink">النتيجة النهائية</h2>
+      <div className="shadow-brutal rounded-xl border-2 border-ink bg-paper-warm p-4">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="text-base font-black text-ink">النتيجة النهائية</h2>
+          <span className="font-mono text-[11px] font-bold text-ink-soft">
+            {sortedPlayers.length} لاعبين
+          </span>
+        </div>
 
         <div className="flex flex-col gap-2">
-          {sortedPlayers.map((player, index) => (
-            <div
-              key={player.id}
-              className={`flex items-center justify-between rounded-md border p-4 ${
-                player.id === winner?.id
-                  ? "border-copper bg-copper/5"
-                  : "border-ink/20"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex size-8 items-center justify-center rounded-full bg-ink/5 text-sm font-bold">
-                  {index + 1}
+          {sortedPlayers.map((player, index) => {
+            const isTop = player.score === topScore && topScore > 0
+
+            return (
+              <div
+                key={player.id}
+                className={cn(
+                  "flex items-center justify-between gap-3 rounded-lg border-2 px-4 py-3 transition-colors",
+                  isTop
+                    ? "border-copper bg-copper/10 shadow-[2px_2px_0_var(--color-ink)]"
+                    : "border-ink/15 bg-paper"
+                )}
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <span
+                    className={cn(
+                      "flex size-8 shrink-0 items-center justify-center rounded-full border font-mono text-xs font-black tabular-nums",
+                      isTop
+                        ? "border-copper bg-copper/20 text-copper"
+                        : "border-ink/15 bg-paper-warm text-ink"
+                    )}
+                  >
+                    {index + 1}
+                  </span>
+
+                  <span className="truncate text-sm font-extrabold text-ink">
+                    {player.name}
+                  </span>
+                </div>
+
+                <span className="shrink-0 font-mono text-base font-black text-copper tabular-nums">
+                  {player.score}
                 </span>
-
-                <span className="font-semibold">{player.name}</span>
               </div>
-
-              <span className="font-bold text-copper">{player.score}</span>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
 
-      {/* Action */}
-      <div className="mt-auto">
-        <Button onClick={onRestart} className="w-full" variant="secondary">
-          <RotateCcw />
-          قعدة جديدة
+      {/* Restart Action */}
+      <div className="mt-auto pt-2">
+        <Button
+          type="button"
+          size="lg"
+          onClick={handleRestart}
+          variant="secondary"
+          className="w-full gap-2 font-extrabold"
+        >
+          <RotateCcw className="size-4" />
+          <span>قعدة جديدة</span>
         </Button>
       </div>
     </section>

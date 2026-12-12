@@ -31,7 +31,7 @@ const QuestionHeader = ({
             </span>
           </div>
           <h3 className="text-xl leading-relaxed font-black tracking-wider text-ink">
-            {currentQuestion.text}
+            {currentQuestion.text.split("[")[0]}
           </h3>
         </div>
 

@@ -1,7 +1,12 @@
-export function getFlagPath(code: string) {
-  return `/images/flags/${code.toUpperCase()}.png`
-}
+const FLAG_CODE_REGEX = /^[A-Z]{2}$/
 
+export function getFlagPath(code: string): string | undefined {
+  const normalized = code.trim().toUpperCase()
+  if (!FLAG_CODE_REGEX.test(normalized)) {
+    return undefined
+  }
+  return `/images/flags/${normalized}.png`
+}
 
 // export const flags = {
 //   AD: require('@/public/images/flags/AD.png'),
