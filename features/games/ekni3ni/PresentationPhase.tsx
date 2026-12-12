@@ -35,7 +35,7 @@ export function PresentationPhase({
   }
 
   return (
-    <div className="flex flex-1 flex-col px-6">
+    <div className="flex flex-1 flex-col">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -71,9 +71,11 @@ export function PresentationPhase({
           <span className="text-xs font-bold">مهمتك النهارده</span>
         </div>
 
-        <p className="mt-6 text-3xl leading-snug font-black">اقنعهم إن...</p>
+        <p className="mt-6 text-xl leading-snug font-black sm:text-3xl">
+          اقنعهم إن...
+        </p>
 
-        <p className="mt-3 text-4xl leading-relaxed font-black text-copper">
+        <p className="mt-3 text-2xl leading-relaxed font-black text-copper sm:text-4xl">
           {text}
         </p>
 

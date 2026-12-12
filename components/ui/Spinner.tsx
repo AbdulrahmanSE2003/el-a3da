@@ -380,9 +380,9 @@ const Spinner = ({ players, onChoosePlayer }: SpinnerProps) => {
           </motion.div>
 
           {/* Lever — right side of cabinet */}
-          <div className="ml-2 flex w-14 shrink-0 flex-col items-center justify-end">
+          <div className="ml-2 flex w-14 shrink-0 flex-col items-center justify-center">
             <div
-              className="relative flex w-14 flex-col items-center rounded-r-2xl border-2 border-ink bg-paper-warm pt-4 pb-2 shadow-[3px_3px_0_var(--color-paper-warm)]"
+              className="relative flex w-14 flex-col items-center rounded-l-2xl border-2 border-ink bg-paper-warm pt-4 pb-2 shadow-[3px_3px_0_var(--color-paper-warm)]"
               style={{ height: LEVER_ARM_LENGTH + 60 }}
             >
               {/* Slot the arm swings through */}

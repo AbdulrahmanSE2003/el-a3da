@@ -37,10 +37,10 @@ const Ekni3niSection = () => {
   }
 
   return (
-    <div className="relative z-50 flex min-h-full w-full flex-1 flex-col items-center pb-16">
-      <div className="relative z-10 mx-auto flex w-full flex-1 flex-col pt-6">
+    <div className="relative z-50 flex min-h-full w-full flex-1 flex-col items-center">
+      <div className="relative z-10 mx-auto flex w-full flex-1 flex-col">
         {phase === "idle" && (
-          <div className="my-auto flex flex-1 items-center justify-center p-6">
+          <div className="my-auto flex flex-1 items-center justify-center">
             <Spinner players={players} onChoosePlayer={chooseSeller} />
           </div>
         )}

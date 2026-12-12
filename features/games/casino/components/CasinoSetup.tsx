@@ -94,7 +94,7 @@ const CasinoSetup = ({
         <div className="border-b border-ink/10 pb-4">
           <div className="flex items-center justify-between">
             <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-              CASINO • DECK &amp; SCORE
+              CASINO
             </span>
             <GameGuideModal />
           </div>

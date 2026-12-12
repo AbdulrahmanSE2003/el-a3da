@@ -12,12 +12,12 @@ export const metadata: Metadata = {
 
 export default function SettingsPage() {
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-4 pb-24 text-ink">
+    <main className="relative min-h-dvh overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
-        <Header stamp="SETTINGS" />
-        <header className="mb-8 flex flex-col gap-2">
+      <Header  />
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
+        <div className="mt-5 mb-8 flex flex-col gap-2">
           <p className="text-xs font-black tracking-[0.25em] text-copper uppercase">
             SETTINGS
           </p>
@@ -25,7 +25,7 @@ export default function SettingsPage() {
           <p className="text-sm leading-relaxed font-medium text-ink-soft">
             ظبّط تفضيلاتك في القعدة بالشكل اللي يريحك.
           </p>
-        </header>
+        </div>
 
         <SettingsContent />
       </div>

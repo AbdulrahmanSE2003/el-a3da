@@ -13,7 +13,7 @@ export function RevealedPhase({
   onStartQuestions,
 }: RevealedPhaseProps) {
   return (
-    <div className="flex flex-1 flex-col gap-3 px-6">
+    <div className="flex flex-1 flex-col gap-3">
       {/* Header */}
       <div className="flex flex-col items-center">
         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-copper/10">

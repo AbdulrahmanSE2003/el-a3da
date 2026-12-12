@@ -14,13 +14,12 @@ export default function Ekni3niPage() {
   if (!hasPlayers) return null
 
   return (
-    <main className="relative min-h-dvh overflow-hidden bg-paper px-5 py-6 text-ink">
+    <main className="relative min-h-dvh overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3">
-        <Header stamp="EKNE3NI" href="/platform/games" linkText="الألعاب" />
-
+      <Header href="/platform/games" linkText="الألعاب" />
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
         <Ekni3niSection />
       </div>
     </main>

@@ -58,7 +58,7 @@ const CasinoResult = ({
             {winner.name}
           </h2>
 
-          <p className="font-mono text-xl font-black text-copper tabular-nums">
+          <p className="text-xl font-black text-copper tabular-nums">
             {winner.score} نقطة
           </p>
         </div>

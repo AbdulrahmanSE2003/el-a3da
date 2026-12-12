@@ -5,7 +5,6 @@ import { AlertTriangleIcon, Trash2Icon } from "lucide-react"
 import { AppDialog } from "@/components/ui/AppDialog"
 import { Button } from "@/components/ui/button"
 import { deleteQuestionAction } from "../server/question-actions"
-import { useSound } from "@/lib/sounds"
 import type { ContentSetMeta, QuestionRow } from "../lib/types"
 
 interface QuestionDeleteDialogProps {
@@ -21,12 +20,10 @@ export function QuestionDeleteDialog({
   onClose,
   onDeleted,
 }: QuestionDeleteDialogProps) {
-  const { play } = useSound()
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
   const handleDelete = () => {
-    play("uiClick")
     setError(null)
     startTransition(async () => {
       try {

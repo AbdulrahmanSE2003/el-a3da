@@ -66,10 +66,7 @@ const BombPlaySession = ({
           )}
         >
           <span
-            className={cn(
-              "text-6xl select-none",
-              isDangerZone ? "animate-bounce" : "animate-pulse"
-            )}
+            className={cn("animate-pulse text-6xl select-none")}
             aria-hidden="true"
           >
             💣

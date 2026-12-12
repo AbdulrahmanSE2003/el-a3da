@@ -10,12 +10,12 @@ import PlayersPageClient from "@/features/players/PlayersPageClient"
 
 export default function PlayersPage() {
   return (
-    <main className="relative min-h-dvh overflow-x-clip bg-paper px-5 py-4 pb-24 text-ink">
+    <main className="relative min-h-dvh overflow-x-clip bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
-        <Header stamp="PLAYERS" />
+      <Header />
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 py-4 pb-24">
         <PlayersIntro />
 
         <Suspense

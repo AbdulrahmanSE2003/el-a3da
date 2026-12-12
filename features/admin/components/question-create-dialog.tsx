@@ -13,7 +13,6 @@ import {
 import type { CategoryCount, ContentSetMeta } from "../lib/types"
 import { getCategoryValues } from "../lib/question-categories"
 import { QuestionFormFields } from "./question-form-fields"
-import { useSound } from "@/lib/sounds"
 
 interface QuestionCreateDialogProps {
   setMeta: ContentSetMeta
@@ -49,10 +48,8 @@ export function QuestionCreateDialog({
     setFormError(null)
   }
 
-  const { play } = useSound()
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    play("uiClick")
     setFormError(null)
 
     const validation = validateQuestionDraft(draft, setMeta)

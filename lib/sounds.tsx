@@ -20,6 +20,7 @@ export const SOUND_SOURCES = {
   bombTickFast: "/sounds/bomb/bomb-tick-fast.wav",
   bombExplosion: "/sounds/bomb/bomb-explosion.wav",
   uiClick: "/sounds/ui-click-soft.wav",
+  mafiaWin: "/sounds/mafia-win.wav",
 } as const
 
 export type SoundName = keyof typeof SOUND_SOURCES
@@ -35,6 +36,7 @@ export const SOUND_LABELS: Record<SoundName, string> = {
   bombTickFast: "تكة سريعة",
   bombExplosion: "انفجار القنبلة",
   uiClick: "نقر التفاعل",
+  mafiaWin: "فوز المافيا",
 }
 
 export type SoundSettings = {

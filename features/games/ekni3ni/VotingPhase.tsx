@@ -52,7 +52,7 @@ export function VotingPhase({
   }
 
   return (
-    <div className="flex flex-1 flex-col px-6 pt-8 pb-8">
+    <div className="flex flex-1 flex-col">
       {/* Header */}
       <div className="flex flex-col items-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-copper/10">
@@ -89,7 +89,7 @@ export function VotingPhase({
           {currentIndex + 1} من {voters.length}
         </p>
 
-        <div className="mt-auto mb-6 flex w-full flex-col gap-3">
+        <div className="mt-3 mb-6 flex w-full flex-col gap-3">
           <Button
             variant="secondary"
             size="lg"

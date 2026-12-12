@@ -14,7 +14,7 @@ import {
 
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
 import { Button } from "@/components/ui/button"
-import { useOptionalSound } from "@/lib/sounds"
+import { useOptionalSound, useSound } from "@/lib/sounds"
 import { cn } from "@/lib/utils"
 
 type Role = AmirGameState["players"][number]["role"]
@@ -54,10 +54,12 @@ const ROLE_BADGES: Record<
 }
 
 const GameFinished = ({ game }: GameFinishedProps) => {
-  const sound = useOptionalSound()
+  const { play } = useSound()
 
   const mafiaWon = game.winner === "mafia"
   const aliveCount = game.players.filter((player) => player.alive).length
+
+  mafiaWon ? play("mafiaWin") : play("victory")
 
   return (
     <section className="flex w-full flex-col gap-5">
@@ -189,7 +191,7 @@ const GameFinished = ({ game }: GameFinishedProps) => {
           asChild
           className="w-full gap-2 font-extrabold"
         >
-          <Link href={"/platform/games/amir-elzalam"}>
+          <Link href={"/platform/games/amir-el-zalam"}>
             <RotateCcw className="size-4" />
             <span>جولة جديدة بنفس اللاعبين</span>
           </Link>
@@ -200,7 +202,6 @@ const GameFinished = ({ game }: GameFinishedProps) => {
           size="lg"
           asChild
           className="w-full gap-2 font-bold"
-          onClick={() => sound?.play("uiClick")}
         >
           <Link href="/platform/games">
             <span>رجوع للألعاب</span>

@@ -6,13 +6,12 @@ import Games from "@/features/games/components/Games"
 
 export default function GamesPage() {
   return (
-    <main className="relative min-h-dvh overflow-x-clip bg-paper px-5 py-4 pb-24 text-ink">
+    <main className="relative min-h-dvh overflow-x-clip bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
-        <Header stamp="GAMES" />
-
+      <Header  />
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="mt-8 mb-6">
           <p className="text-xs font-bold tracking-[0.25em] text-copper">
             اختاروا لعبتكم 🎲

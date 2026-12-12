@@ -24,13 +24,12 @@ export default function SheikhPage() {
   if (players.length === 0) return null
 
   return (
-    <main className="relative flex min-h-dvh flex-col overflow-hidden bg-paper px-5 py-6 text-ink">
+    <main className="relative flex min-h-dvh flex-col overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
+      <Header />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col">
-        <Header stamp="SHEIKH" />
-
+      <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-5 py-6">
         {/* {phase === "idle" && <IdlePhase onChooseSheikh={chooseSheikh} />} */}
         {phase === "idle" && (
           <div className={`flex h-[85svh] items-center justify-center py-3`}>

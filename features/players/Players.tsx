@@ -103,7 +103,7 @@ const Players = ({ redirect }: { redirect: string }) => {
       <section className="flex flex-col gap-3">
         <div className="flex items-center justify-between">
           <h2 className="text-sm font-black text-ink">الشلة اللي في الجيم</h2>
-          <span className="rounded-full border border-ink/20 bg-paper-warm px-2.5 py-0.5 font-mono text-xs font-extrabold text-ink tabular-nums">
+          <span className="rounded-full border border-ink/20 bg-paper-warm px-2.5 py-0.5 text-xs font-extrabold text-ink tabular-nums">
             {players.length} لعيبة
           </span>
         </div>
