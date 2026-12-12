@@ -1,80 +1,76 @@
 "use client"
 
-import { MessageCircle } from "lucide-react"
+import { Gavel } from "lucide-react"
+import { useState } from "react"
 
-import { startElimination } from "@/games/amir-el-zalam"
+import { eliminate } from "@/games/amir-el-zalam"
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
 import { Button } from "@/components/ui/button"
 
-interface DiscussionPhaseProps {
+interface EliminationPhaseProps {
   game: AmirGameState
   onChange: (game: AmirGameState) => void
 }
 
-const DiscussionPhase = ({ game, onChange }: DiscussionPhaseProps) => {
-  const alivePlayers = game.players.filter((player) => player.alive)
+const EliminationPhase = ({ game, onChange }: EliminationPhaseProps) => {
+  const [selectedId, setSelectedId] = useState<string | null>(null)
 
-  const silencedPlayers = alivePlayers.filter((player) => player.silenced)
+  const players = game.players.filter((player) => player.alive)
+
+  const handleEliminate = () => {
+    if (!selectedId) return
+
+    onChange(eliminate(game, selectedId))
+  }
 
   return (
     <section className="flex w-full flex-col gap-6">
       <div className="border-b border-ink/20 pb-5">
         <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-          DAY {game.night}
+          VOTE
         </p>
 
-        <h1 className="mt-2 text-4xl font-black text-ink">المناقشة</h1>
+        <h1 className="mt-2 text-4xl font-black text-ink">مين يخرج؟</h1>
 
         <p className="mt-3 text-sm leading-7 text-ink-soft">
-          اتكلموا.
+          اختاروا لاعب واحد.
           <br />
-          شكّوا في بعض.
-          <br />
-          وبعدين قرروا مين يخرج.
+          القرار نهائي.
         </p>
       </div>
 
-      <div className="bg-warm-paper rounded-md border border-ink/20 p-5">
-        <div className="flex items-center gap-3">
-          <MessageCircle className="size-5 text-copper" />
+      <div className="flex flex-col gap-2 rounded-md">
+        {players.map((player) => {
+          const selected = selectedId === player.id
 
-          <div>
-            <p className="font-bold text-ink">اللاعبين الأحياء</p>
-
-            <p className="mt-1 text-xs text-ink-soft">
-              {alivePlayers.length} لاعبين
-            </p>
-          </div>
-        </div>
-
-        <div className="mt-4 flex flex-wrap gap-2 rounded-md">
-          {alivePlayers.map((player) => (
-            <span
+          return (
+            <button
               key={player.id}
-              className={`rounded-md border px-3 py-1 text-sm font-bold ${
-                player.silenced
-                  ? "border-danger-brand/20 bg-danger-brand/5 text-danger-brand"
-                  : "border-ink/20 bg-paper text-ink"
+              type="button"
+              onClick={() => setSelectedId(player.id)}
+              className={`flex items-center gap-3 rounded-md border p-4 text-right transition-colors ${
+                selected
+                  ? "border-danger-brand bg-danger-brand/5"
+                  : "bg-warm-paper border-ink/20 hover:border-copper/40"
               }`}
             >
-              {player.name}
-            </span>
-          ))}
-        </div>
+              <Gavel
+                className={`size-4 ${
+                  selected ? "text-danger-brand" : "text-ink-soft"
+                }`}
+              />
+
+              <span className="font-bold text-ink">{player.name}</span>
+            </button>
+          )
+        })}
       </div>
 
-      {silencedPlayers.length > 0 && (
-        <p className="rounded-md border border-danger-brand/20 bg-danger-brand/5 p-3 text-center text-sm font-bold text-danger-brand">
-          {silencedPlayers.map((player) => player.name).join("، ")} مش هيشارك في
-          الكلام.
-        </p>
-      )}
-
-      <Button onClick={() => onChange(startElimination(game))}>
-        نبدأ التصويت
+      <Button onClick={handleEliminate} disabled={!selectedId}>
+        يخرج من اللعبة
       </Button>
     </section>
   )
 }
 
-export default DiscussionPhase
+export default EliminationPhase

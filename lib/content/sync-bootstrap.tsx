@@ -27,12 +27,23 @@ let lastVisibilitySyncAt = 0
 
 export function ContentSyncBootstrap() {
   useEffect(() => {
-    // 1) التشغيل الأول. بنأجّله لميكروتاسك عشان ما يتزاحمش مع أول رسم.
-    const initial = setTimeout(() => {
-      if (!isVersionCheckDue()) return
-      void syncContent().then((result) => {
+    // تُستخدم هذه العلامة فقط لتجاوز الفاصل 24 ساعة في اختبار يدوي واحد،
+    // وتُضبط من واجهة المتصفح (console) عند الحاجة.
+    const checkBypass = () => {
+      return typeof window !== "undefined" && !!(window as any).__qa3daForceSync
+    }
+
+    const runSync = async (options?: { force?: boolean }) => {
+      const bypassInterval = checkBypass()
+      if (!bypassInterval && !isVersionCheckDue()) return
+      void syncContent({ ...options, bypassInterval }).then((result) => {
         if (result.ok) writeLastVersionCheck(Date.now())
       })
+    }
+
+    // 1) التشغيل الأول. بنأجّله لميكروتاسك عشان ما يتزاحمش مع أول رسم.
+    const initial = setTimeout(() => {
+      void runSync()
     }, 0)
 
     // 2) العودة للواجهة.
@@ -43,18 +54,12 @@ export function ContentSyncBootstrap() {
       if (now - lastVisibilitySyncAt < VISIBILITY_COOLDOWN_MS) return
       lastVisibilitySyncAt = now
 
-      if (!isVersionCheckDue()) return
-      void syncContent().then((result) => {
-        if (result.ok) writeLastVersionCheck(Date.now())
-      })
+      void runSync()
     }
 
     // 3) رجوع الشبكة. بنتجاهل تغييرات خروج الشبكة (offline event).
     const handleOnline = () => {
-      if (!isVersionCheckDue()) return
-      void syncContent({ force: true }).then((result) => {
-        if (result.ok) writeLastVersionCheck(Date.now())
-      })
+      void runSync({ force: true })
     }
 
     document.addEventListener("visibilitychange", handleVisibility)

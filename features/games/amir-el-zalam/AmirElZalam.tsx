@@ -14,6 +14,7 @@ import DiscussionPhase from "./DiscussionPhase"
 import EliminationPhase from "./EliminationPhase"
 import GameFinished from "./GameFinished"
 import EliminationResult from "./EliminationResult"
+import ReadyPhase from "./ReadyPhase"
 
 const AmirElZalam = () => {
   const [game, setGame] = useState<AmirGameState | null>(null)
@@ -27,7 +28,7 @@ const AmirElZalam = () => {
       return <RoleReveal game={game} onChange={setGame} />
 
     case "ready":
-      return <div className={``}>ss</div>
+      return <ReadyPhase game={game} onChange={setGame} />
 
     case "mafia":
       return <MafiaPhase game={game} onChange={setGame} />

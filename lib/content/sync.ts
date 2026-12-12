@@ -231,6 +231,7 @@ async function runSync(): Promise<SyncResult> {
  */
 export function syncContent(options?: {
   force?: boolean
+  bypassInterval?: boolean
 }): Promise<SyncResult> {
   if (inFlight) return inFlight
 
