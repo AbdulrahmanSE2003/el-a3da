@@ -29,7 +29,7 @@ const ZadArea = () => {
     setCurrentTopic(deck.next())
   }
   return (
-    <section className="relative z-10 my-auto flex w-full max-w-md flex-col items-center pt-2">
+    <section className="relative z-10 my-auto flex w-full max-w-xl flex-col items-center pt-2">
       {/* Section Context */}
       <div className="mb-6 text-center">
         <h2 className="mb-1 text-2xl font-bold text-ink-glow">

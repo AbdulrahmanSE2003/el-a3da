@@ -4,20 +4,21 @@
  * مشغّل المزامنة الصامت.
  *
  * بيبدأ المزامنة في تلات حالات بس:
- *   1. أول تشغيل (بعد ما الصفحة تبقى تفاعلية).
- *   2. لما التطبيق يرجع للواجهة بعد ما كان في الخلفية.
- *   3. لما الشبكة ترجع.
+ *   1. أول تشغيل (بعد ما الصفحة تبقى تفاعلية) — لو مرّت 24 ساعة على آخر فحص ناجح.
+ *   2. لما التطبيق يرجع للواجهة بعد ما كان في الخلفية — بشرط respecter الفاصل 24 ساعة.
+ *   3. لما الشبكة ترجع — بشرط respecter الفاصل 24 ساعة.
  *
  * ما بيتنفّذش أي polling أو timers، وما بيعرضش أي UI أو toast — الفشل
  * الصامت مقصود: اللاعب ما ينزعجش من مشكلة محتوى.
  *
- * مهم: ما بنوعدش بمزامنة والتطبيق مقفول تمامًا. الـ service worker هنا
- * بيخدم offline shell بس؛ المزامنة محتاجة الصفحة تكون حيّة.
+ * الفاصل الأدنى بين فحصين ناجحين هو 24 ساعة per device. الفشل لا يُسجّل
+ * ك فحص ناجح، وتُعاد المحاولة في المرة القادمة.
  */
 
 import { useEffect } from "react"
 
 import { syncContent } from "./sync"
+import { isVersionCheckDue, writeLastVersionCheck } from "./sync-state"
 
 /** أقل مدة بين مزامنة عند العودة للواجهة — يمنع رجّة التبديل السريع. */
 const VISIBILITY_COOLDOWN_MS = 30_000
@@ -28,7 +29,10 @@ export function ContentSyncBootstrap() {
   useEffect(() => {
     // 1) التشغيل الأول. بنأجّله لميكروتاسك عشان ما يتزاحمش مع أول رسم.
     const initial = setTimeout(() => {
-      void syncContent()
+      if (!isVersionCheckDue()) return
+      void syncContent().then((result) => {
+        if (result.ok) writeLastVersionCheck(Date.now())
+      })
     }, 0)
 
     // 2) العودة للواجهة.
@@ -39,12 +43,18 @@ export function ContentSyncBootstrap() {
       if (now - lastVisibilitySyncAt < VISIBILITY_COOLDOWN_MS) return
       lastVisibilitySyncAt = now
 
-      void syncContent()
+      if (!isVersionCheckDue()) return
+      void syncContent().then((result) => {
+        if (result.ok) writeLastVersionCheck(Date.now())
+      })
     }
 
     // 3) رجوع الشبكة. بنتجاهل تغييرات خروج الشبكة (offline event).
     const handleOnline = () => {
-      void syncContent({ force: true })
+      if (!isVersionCheckDue()) return
+      void syncContent({ force: true }).then((result) => {
+        if (result.ok) writeLastVersionCheck(Date.now())
+      })
     }
 
     document.addEventListener("visibilitychange", handleVisibility)

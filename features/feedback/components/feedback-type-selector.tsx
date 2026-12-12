@@ -8,6 +8,7 @@ import {
   type FeedbackType,
 } from "../lib/feedback"
 import { cn } from "@/lib/utils"
+import { useSound } from "@/lib/sounds"
 
 const TYPE_ICONS: Record<FeedbackType, typeof Bug> = {
   general: MessageCircle,
@@ -25,6 +26,12 @@ export function FeedbackTypeSelector({
   value,
   onChange,
 }: FeedbackTypeSelectorProps) {
+  const { play } = useSound()
+
+  const handleClick = (item: (typeof FEEDBACK_TYPES)[0]) => {
+    onChange(item)
+    play("uiClick")
+  }
   return (
     <fieldset>
       <legend className="mb-1.5 font-mono text-[10px] font-bold tracking-widest text-ink-soft">
@@ -41,7 +48,7 @@ export function FeedbackTypeSelector({
               key={item}
               type="button"
               aria-pressed={active}
-              onClick={() => onChange(item)}
+              onClick={() => handleClick(item)}
               className={cn(
                 "flex flex-col items-start gap-1.5 rounded-md border-2 p-3 text-start transition-all outline-none focus-visible:ring-[3px] focus-visible:ring-copper/50",
                 active

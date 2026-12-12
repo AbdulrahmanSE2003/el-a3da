@@ -15,11 +15,12 @@ export function useQuestionFilters(query: string) {
   const [committed, setCommitted] = useState(query)
   const [isPending, startTransition] = useTransition()
 
-  /** Latest draft value, updated on every render. Used by the sync effect
-   *  without making it a dependency (which would re-run the effect on every
-   *  keystroke and risk overwriting live input during navigation windows). */
+  /** Latest draft value, synced after render so the sync effect can read it
+   *  without making `draft` a dependency. */
   const draftRef = useRef(draft)
-  draftRef.current = draft
+  useEffect(() => {
+    draftRef.current = draft
+  }, [draft])
 
   const buildHref = useCallback(
     (updates: Record<string, string | null>) =>
@@ -75,6 +76,8 @@ export function useQuestionFilters(query: string) {
   useEffect(() => {
     if (committed === query) return
 
+    // Sync external URL state to local state.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setCommitted(query)
 
     // Only sync draft to the URL value when there are no pending changes.

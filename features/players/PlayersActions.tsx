@@ -3,7 +3,7 @@ import Link from "next/link"
 
 const PlayersActions = ({
   clearPlayers,
-  href,
+  href = "/platform",
 }: {
   clearPlayers: () => void
   href: string

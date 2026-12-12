@@ -7,16 +7,19 @@ import { usePartyStore } from "@/store/party-store"
 import EmptyQa3da from "@/features/players/EmptyQa3da"
 import PlayersActions from "@/features/players/PlayersActions"
 import PlayersList from "./PlayersList"
+import { useSound } from "@/lib/sounds"
 
 const Players = ({ redirect }: { redirect: string }) => {
   const { players, addPlayer, removePlayer, clearPlayers } = usePartyStore()
 
   const [name, setName] = useState("")
+  const { play } = useSound()
 
   const handleSubmit = () => {
     const trimmedName = name.trim()
 
     if (!trimmedName) return
+    play("uiClick")
     addPlayer(trimmedName)
 
     setName("")

@@ -2,6 +2,7 @@
 
 import { Star } from "lucide-react"
 import { cn } from "@/lib/utils"
+import { useSound } from "@/lib/sounds"
 
 interface FeedbackRatingProps {
   value: number | null
@@ -9,6 +10,12 @@ interface FeedbackRatingProps {
 }
 
 export function FeedbackRating({ value, onChange }: FeedbackRatingProps) {
+  const { play } = useSound()
+
+  const handleClick = (value: number | null) => {
+    onChange(value)
+    play("uiClick")
+  }
   return (
     <fieldset>
       <legend className="mb-1.5 font-mono text-[10px] font-bold tracking-widest text-ink-soft">
@@ -25,7 +32,7 @@ export function FeedbackRating({ value, onChange }: FeedbackRatingProps) {
               type="button"
               aria-pressed={value === star}
               aria-label={`${star} من 5`}
-              onClick={() => onChange(value === star ? null : star)}
+              onClick={() => handleClick(value === star ? null : star)}
               className="rounded-md border-2 border-ink/20 bg-paper p-2 text-ink-soft transition-all outline-none hover:border-ink/50 focus-visible:ring-[3px] focus-visible:ring-copper/50 aria-pressed:border-ink"
             >
               <Star

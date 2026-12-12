@@ -6,7 +6,7 @@ import Players from "@/features/players/Players"
 export default function PlayersPageClient() {
   const searchParams = useSearchParams()
 
-  const redirect = searchParams.get("redirect") || "/"
+  const redirect = searchParams.get("redirect") || "/platform"
 
   return (
     <div className={``}>

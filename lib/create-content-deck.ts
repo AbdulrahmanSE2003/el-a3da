@@ -11,6 +11,33 @@ export type ContentDeck<T extends ContentItem> = {
   remaining: () => number
 }
 
+/**
+ * Calculate a stable seed from the item IDs so shuffling is deterministic
+ * across server and client renders (no hydration mismatch).
+ */
+const seedFromItems = (items: ContentItem[]): number => {
+  let hash = 0
+  for (const item of items) {
+    const id = String(item.id)
+    for (let i = 0; i < id.length; i++) {
+      hash = (hash << 5) - hash + id.charCodeAt(i)
+      hash |= 0 // Convert to 32bit integer
+    }
+  }
+  return hash
+}
+
+/** Simple xorshift32 PRNG — deterministic given the same seed. */
+const createSeededRandom = (seed: number) => {
+  let state = seed !== 0 ? seed : 1
+  return () => {
+    state ^= state << 13
+    state ^= state >>> 17
+    state ^= state << 5
+    return (state >>> 0) / 0xffffffff
+  }
+}
+
 export const createContentDeck = <T extends ContentItem>(
   items: T[]
 ): ContentDeck<T> => {
@@ -20,9 +47,10 @@ export const createContentDeck = <T extends ContentItem>(
 
   const shuffle = (items: T[]) => {
     const shuffled = [...items]
+    const random = createSeededRandom(seedFromItems(items))
 
     for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1))
+      const j = Math.floor(random() * (i + 1))
 
       ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
     }

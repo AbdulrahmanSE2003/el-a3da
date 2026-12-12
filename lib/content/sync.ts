@@ -18,6 +18,7 @@ import {
   writeCachedSet,
   isContentCacheSupported,
 } from "./cache"
+import { contentChangeEvent, removeStaleSnapshots } from "./provider"
 
 export type SyncSetStatus =
   | "updated"
@@ -192,6 +193,15 @@ async function runSync(): Promise<SyncResult> {
       questions: payload.questions,
       savedAt: Date.now(),
     })
+
+    if (written) {
+      removeStaleSnapshots(payload.id, payload.version)
+      contentChangeEvent.dispatchEvent(
+        new CustomEvent("contentversionchange", {
+          detail: { id: payload.id, version: payload.version },
+        })
+      )
+    }
 
     results.push({
       id,

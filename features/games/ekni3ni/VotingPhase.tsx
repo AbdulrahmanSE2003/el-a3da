@@ -42,7 +42,7 @@ export function VotingPhase({
 
   if (!currentVoter) {
     return (
-      <div className="flex flex-1 items-center justify-center p-6">
+      <div className="flex flex-1 items-center justify-center px-6">
         <p className="text-xl font-bold text-ink">مفيش لاعبين للتصويت!</p>
       </div>
     )

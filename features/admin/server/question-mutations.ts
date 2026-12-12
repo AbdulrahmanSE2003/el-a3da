@@ -30,16 +30,25 @@ export async function updateQuestionRecord(
     return { ok: false, error: "معرف السؤال غير صحيح." }
   }
 
-  const rows = (await getSql().query(
+  const sql = getSql()
+
+  const rows = (await sql.query(
     `
-      select q.set_id, cs.name
+      select q.set_id, cs.name, q.text, q.category, q.correct_answer, q.badge_label
       from questions q
       join content_sets cs on cs.id = q.set_id
       where q.id = $1
         and q.deleted_at is null
     `,
     [id]
-  )) as Array<{ set_id: string; name: string }>
+  )) as Array<{
+    set_id: string
+    name: string
+    text: string
+    category: string | null
+    correct_answer: string | null
+    badge_label: string | null
+  }>
 
   const row = rows[0]
   if (!row) {
@@ -60,8 +69,21 @@ export async function updateQuestionRecord(
     }
   }
 
-  const updated = (await getSql().query(
-    `
+  const v = validation.value
+
+  // لو القيم نفسها بالظبط، مفيش تغيير حقيقي لل content — لا نرفع النسخة.
+  if (
+    row.text === v.text &&
+    row.category === v.category &&
+    row.correct_answer === v.correctAnswer &&
+    row.badge_label === v.badgeLabel
+  ) {
+    return { ok: true }
+  }
+
+  const updated = await sql.transaction((txn) => [
+    txn.query(
+      `
       update questions
          set text = $2,
              category = $3,
@@ -71,16 +93,15 @@ export async function updateQuestionRecord(
          and deleted_at is null
       returning id
     `,
-    [
-      id,
-      validation.value.text,
-      validation.value.category,
-      validation.value.correctAnswer,
-      validation.value.badgeLabel,
-    ]
-  )) as Array<{ id: string }>
+      [id, v.text, v.category, v.correctAnswer, v.badgeLabel]
+    ),
+    txn.query(`update content_sets set version = version + 1 where id = $1`, [
+      row.set_id,
+    ]),
+  ])
 
-  if (updated.length === 0) {
+  const updateResult = updated[0] as Array<{ id: string }>
+  if (updateResult.length === 0) {
     return { ok: false, error: "السؤال مش موجود أو تم حذفه من قبل." }
   }
 
@@ -94,18 +115,36 @@ export async function softDeleteQuestionRecord(
     return { ok: false, error: "معرف السؤال غير صحيح." }
   }
 
-  const deleted = (await getSql().query(
-    `
+  const sql = getSql()
+
+  const rows = (await sql.query(
+    `select set_id from questions where id = $1 and deleted_at is null`,
+    [id]
+  )) as Array<{ set_id: string }>
+
+  const row = rows[0]
+  if (!row) {
+    return { ok: false, error: "السؤال مش موجود أو تم حذفه من قبل." }
+  }
+
+  const deleted = await sql.transaction((txn) => [
+    txn.query(
+      `
       update questions
          set deleted_at = now()
        where id = $1
          and deleted_at is null
       returning id
     `,
-    [id]
-  )) as Array<{ id: string }>
+      [id]
+    ),
+    txn.query(`update content_sets set version = version + 1 where id = $1`, [
+      row.set_id,
+    ]),
+  ])
 
-  if (deleted.length === 0) {
+  const deleteResult = deleted[0] as Array<{ id: string }>
+  if (deleteResult.length === 0) {
     return { ok: false, error: "السؤال مش موجود أو تم حذفه من قبل." }
   }
 
@@ -231,6 +270,9 @@ export async function insertQuestionRecords(
       `,
       [setId, texts, categories, correctAnswers, badgeLabels]
     ),
+    txn.query(`update content_sets set version = version + 1 where id = $1`, [
+      setId,
+    ]),
   ])
 
   const inserted = results[1] as Array<{

@@ -53,6 +53,13 @@ const snapshotPool = new Map<string, ContentSnapshot>()
 const poolKey = (id: ContentSetId, version: string | null) =>
   `${id}@${version ?? "bundled"}`
 
+/**
+ * هدف eventos للإعلان عن تحديث كاش مجموعة محتوى.
+ * بنستخدمها عشان المكوّنات اللي مُرحَّلة بالفعل تعرف إنّ المحتوى اتغيّر
+ * وتعيد تحميل الكاش للجلسات الجديدة بدون ما تؤثر على الجلسات الشغالة.
+ */
+export const contentChangeEvent = new EventTarget()
+
 function frozenQuestions(
   questions: readonly ContentQuestion[]
 ): readonly ContentQuestion[] {
@@ -85,7 +92,7 @@ function bundledSnapshot(id: ContentSetId): ContentSnapshot {
  * - غير كده → بنرجع للملفات المدمجة على طول، من غير ما ننتظر الشبكة.
  *
  * بيرجّع دايمًا نتيجة صالحة؛ المجموعات المدمجة عندها fallback فوري،
- * والمجموعات الجديدة اللي في Neon بس بتعتمد على الكاش المحلي.
+ * والمجموعات الجديدة اللي في Neon بس تعتمد على الكاش المحلي.
  */
 export async function loadContentSnapshot(
   id: ContentSetId
@@ -113,6 +120,23 @@ export async function loadContentSnapshot(
 /** نسخة البندل المتزامنة — للأماكن اللي محتاجة محتوى فورًا بدون await. */
 export function getBundledSnapshot(id: ContentSetId): ContentSnapshot {
   return bundledSnapshot(id)
+}
+
+/**
+ * إزالة snapshots قديمة لمجموعة معينة من الميموري بول.
+ * بنحتفظ بالنسخة المحددة (`keepVersion`) ونحذف الباقي.
+ * بيتم استدعاءه بعد ما الكاش يتكتب بنجاح، عشان مينتصرش snapshots قديمة.
+ */
+export function removeStaleSnapshots(
+  id: ContentSetId,
+  keepVersion: string | null
+): void {
+  const keepKey = poolKey(id, keepVersion)
+  for (const key of snapshotPool.keys()) {
+    if (key.startsWith(`${id}@`) && key !== keepKey) {
+      snapshotPool.delete(key)
+    }
+  }
 }
 
 /**

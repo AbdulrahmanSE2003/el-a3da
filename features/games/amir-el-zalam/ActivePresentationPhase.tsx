@@ -74,7 +74,7 @@ export function ActivePresentationPhase({
   const isUrgent = time > 0 && time <= 10
 
   return (
-    <div className="flex flex-1 flex-col px-6 pt-8 pb-8">
+    <div className="flex flex-1 flex-col gap-3 px-6">
       {/* Header */}
       <div className="flex flex-col items-center">
         <div className="flex h-14 w-14 items-center justify-center rounded-full bg-copper/10">
