@@ -27,7 +27,7 @@ const RootHeader = ({
 
         {/* Notifications + Profile Trigger */}
         <div className="flex shrink-0 items-center gap-2">
-          <Notifications unreadCount={1} />
+          <Notifications />
 
           <UserDropdown />
         </div>

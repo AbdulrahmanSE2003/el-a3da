@@ -8,7 +8,7 @@
    DEFAULT / ROOT LIGHT FALLBACK
    ========================================================================== */
 :root {
-  --radius: 0.65rem;
+  --radius: 0.5rem;
 
   /* Brand & Illustration Tokens — Qa3da Warm Cream */
   --ink: #201b15;

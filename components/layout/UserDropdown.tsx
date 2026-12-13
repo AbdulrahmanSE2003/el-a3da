@@ -62,7 +62,7 @@ const UserDropdown = ({ avatarSrc }: UserDropdownProps) => {
           type="button"
           onClick={handleClick}
           aria-label="قائمة الحساب والإعدادات"
-          className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink/15 bg-ink-soft/10 text-ink transition-colors hover:border-copper/50 focus-visible:ring-2 focus-visible:ring-copper focus-visible:outline-none"
+          className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-ink-glow/50 bg-ink-soft/10 text-ink transition-colors hover:border-copper/50 focus-visible:ring-2 focus-visible:ring-copper focus-visible:outline-none"
         >
           {avatarSrc ? (
             <Image

@@ -1,47 +1,29 @@
 import GridPattern from "@/components/atmosphere/GridPattern"
-import Hero from "@/features/home/components/Hero"
 import { ActivityCard } from "@/components/layout/ActivityCard"
 import HomeBottomNav from "@/components/layout/HomeBottomNav"
 import { activities } from "@/lib/constants"
-import { ChangelogModal } from "@/features/home/components/ChangeLogModal"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
-import { DownloadModal } from "@/components/ui/DownloadModal"
 import RootHeader from "@/components/layout/RootHeader"
+import { HomeGreeting } from "@/features/home/components/HomeGreetings"
+import { QuickSessionCard } from "@/features/home/components/QuickSessionCard"
+import { QuickTopicsCarousel } from "@/features/home/components/QuickTopicsCarousel"
+import { FeaturedGamesSection } from "@/features/home/components/FeaturedGamesSection"
 
 const page = () => {
+  // NOTE Remove when auth finished
   return (
     <main className="relative overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
       <RootHeader />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
-        <div className="flex items-center justify-between">
-          <Hero />
-          <div className={`flex items-center gap-3`}>
-            <DownloadModal />
-            <ChangelogModal />
-            {/* NOTE Commented now untill we finish update platform provide better guide */}
-            {/* <GenericGuide
-                title="القعدة"
-                subtitle="كل حاجة محتاج تعرفها قبل ما تبدأ — في دقيقتين"
-              >
-                <PlatformGuide />
-              </GenericGuide> */}
-          </div>
-        </div>
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-7 px-5 pb-24">
+        <HomeGreeting />
+        <QuickSessionCard />
+        <QuickTopicsCarousel />
+        <FeaturedGamesSection />
 
-        <section className="mt-10 mb-5">
-          <h2 className="text-2xl font-black tracking-tight">
-            النهاردة هنعمل إيه؟
-          </h2>
-          <p className="mt-1 text-sm font-medium text-ink-soft/70">
-            اختار حاجة تفتح الكلام... أو تولّع القعدة.
-          </p>
-        </section>
-
-        <ActivityCard item={activities[0]} />
-
+        {/* <ActivityCard item={activities[0]} />
         <section className="mt-4 grid grid-cols-2 gap-3">
           {activities.slice(1).map((item) => (
             <ActivityCard
@@ -50,8 +32,7 @@ const page = () => {
               className={item?.className ?? ""}
             />
           ))}
-        </section>
-
+        </section> */}
         <HomeBottomNav />
       </div>
     </main>
