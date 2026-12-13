@@ -3,6 +3,7 @@
 import { useState } from "react"
 
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
+import { restartGame } from "@/games/amir-el-zalam"
 
 import RoleReveal from "./RoleReveal"
 import RoleSetup from "./RoleSetup"
@@ -51,8 +52,12 @@ const AmirElZalam = () => {
     case "elimination-result":
       return <EliminationResult game={game} onChange={setGame} />
     case "finished":
-      return <GameFinished game={game} />
-
+      return (
+        <GameFinished
+          game={game}
+          onRestart={() => setGame(restartGame(game))}
+        />
+      )
     default:
       return null
   }

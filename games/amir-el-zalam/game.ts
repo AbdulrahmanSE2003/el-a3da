@@ -29,6 +29,8 @@ export const createAmirGame = (players: AmirPlayer[]): AmirGameState => ({
   winner: null,
 })
 
+
+
 export const setPhase = (
   state: AmirGameState,
   phase: AmirPhase

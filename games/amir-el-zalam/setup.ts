@@ -1,17 +1,20 @@
-import type { Player } from "@/store/party-store"
+import type { PartyPlayer } from "@/store/party-store"
 import type { AmirPlayer, AmirRole } from "./types"
 
-const shuffleArray = <T>(items: T[]): T[] => {
-  const copy = [...items]
-  for (let i = copy.length - 1; i > 0; i--) {
+const shuffle = <T>(items: T[]): T[] => {
+  const shuffled = [...items]
+
+  for (let i = shuffled.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1))
-    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+
+    ;[shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]]
   }
-  return copy
+
+  return shuffled
 }
 
 export const assignRoles = (
-  players: Player[],
+  players: Pick<PartyPlayer, "id" | "name">[],
   mafiaCount: number
 ): AmirPlayer[] => {
   const maxMafia = Math.floor(players.length / 2)
@@ -24,22 +27,23 @@ export const assignRoles = (
     throw new Error("Invalid Mafia count")
   }
 
-  const civilianCount = Math.max(0, players.length - mafiaCount - 2)
-
-  const roles = shuffleArray<AmirRole>([
+  const roles: AmirRole[] = [
     ...Array<AmirRole>(mafiaCount).fill("mafia"),
     "police",
     "doctor",
-    ...Array<AmirRole>(civilianCount).fill("civilian"),
-  ])
+    ...Array<AmirRole>(players.length - mafiaCount - 2).fill("civilian"),
+  ]
 
-  const orderedPlayers = shuffleArray(players)
+  const shuffledPlayers = shuffle(players)
+  const shuffledRoles = shuffle(roles)
 
-  return orderedPlayers.map((player, index) => ({
+  const assignedPlayers = shuffledPlayers.map((player, index) => ({
     id: player.id,
     name: player.name,
-    role: roles[index] ?? "civilian",
+    role: shuffledRoles[index],
     alive: true,
     silenced: false,
   }))
+
+  return shuffle(assignedPlayers)
 }

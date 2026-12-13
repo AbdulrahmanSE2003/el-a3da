@@ -16,11 +16,13 @@ import type { AmirGameState } from "@/games/amir-el-zalam/types"
 import { Button } from "@/components/ui/button"
 import { useOptionalSound, useSound } from "@/lib/sounds"
 import { cn } from "@/lib/utils"
+import { createAmirGame } from "@/games/amir-el-zalam/game"
 
 type Role = AmirGameState["players"][number]["role"]
 
 interface GameFinishedProps {
   game: AmirGameState
+  onRestart: () => void
 }
 
 const ROLE_BADGES: Record<
@@ -53,13 +55,17 @@ const ROLE_BADGES: Record<
   },
 }
 
-const GameFinished = ({ game }: GameFinishedProps) => {
+const GameFinished = ({ game, onRestart }: GameFinishedProps) => {
   const { play } = useSound()
 
   const mafiaWon = game.winner === "mafia"
   const aliveCount = game.players.filter((player) => player.alive).length
 
   mafiaWon ? play("mafiaWin") : play("victory")
+
+  const restar = () => {
+    // onChange()
+  }
 
   return (
     <section className="flex w-full flex-col gap-5">
@@ -189,12 +195,11 @@ const GameFinished = ({ game }: GameFinishedProps) => {
           type="button"
           size="lg"
           asChild
+          onClick={onRestart}
           className="w-full gap-2 font-extrabold"
         >
-          <Link href={"/platform/games/amir-el-zalam"}>
             <RotateCcw className="size-4" />
             <span>جولة جديدة بنفس اللاعبين</span>
-          </Link>
         </Button>
 
         <Button

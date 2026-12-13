@@ -32,6 +32,11 @@ export const createGame = (players: Player[], mafiaCount: number) => {
   return createAmirGame(playersWithRoles)
 }
 
+export const restartGame = (state: AmirGameState) => {
+  const mafiaCount = state.players.filter((player) => player.role === 'mafia').length
+  return startRoleReveal(createGame(state.players, mafiaCount))
+}
+
 export const startRoleReveal = (state: AmirGameState) => {
   return setPhase(state, "role-reveal")
 }
