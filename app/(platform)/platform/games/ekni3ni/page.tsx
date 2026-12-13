@@ -5,6 +5,7 @@ import RootHeader from "@/components/layout/RootHeader"
 import Ekni3niSection from "@/features/games/ekni3ni/Ekni3niSection"
 import { usePartyStore } from "@/store/party-store"
 import { useRequirePlayers } from "@/hooks/use-require-players"
+import ScreenHeader from "@/components/layout/ScreenHeader"
 
 export default function Ekni3niPage() {
   const players = usePartyStore((state) => state.players)
@@ -18,7 +19,7 @@ export default function Ekni3niPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <RootHeader href="/platform/games" linkText="الألعاب" />
+      <ScreenHeader label="اقنعني" href="/platform/games" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
         <Ekni3niSection />
       </div>

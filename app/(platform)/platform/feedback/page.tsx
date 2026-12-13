@@ -18,7 +18,7 @@ export default function FeedbackPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <RootHeader />
+      <RootHeader label="آراءكم" subtitle="شاركنا تطوير القعدة" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="mt-8 mb-6">
           <p className="text-xs font-bold tracking-[0.25em] text-copper">

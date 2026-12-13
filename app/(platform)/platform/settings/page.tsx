@@ -15,7 +15,7 @@ export default function SettingsPage() {
     <main className="relative min-h-dvh overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <RootHeader />
+      <RootHeader label="الأعدادات" subtitle="التفضيلات والحساب" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="mt-5 mb-8 flex flex-col gap-2">
           <p className="text-xs font-black tracking-[0.25em] text-copper uppercase">

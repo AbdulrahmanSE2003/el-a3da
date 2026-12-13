@@ -2,10 +2,10 @@
 
 import GridPattern from "@/components/atmosphere/GridPattern"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
-import RootHeader from "@/components/layout/RootHeader"
 import AmirElZalam from "@/features/games/amir-el-zalam/AmirElZalam"
 import { usePartyStore } from "@/store/party-store"
 import { useRequirePlayers } from "@/hooks/use-require-players"
+import ScreenHeader from "@/components/layout/ScreenHeader"
 
 export default function AmirElZalamPage() {
   const players = usePartyStore((state) => state.players)
@@ -19,7 +19,7 @@ export default function AmirElZalamPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <RootHeader href="/platform/games" linkText="الألعاب" />
+      <ScreenHeader label="أمير الظلام" href="/platform/games/" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
         <AmirElZalam />
       </div>

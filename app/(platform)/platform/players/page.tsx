@@ -14,7 +14,7 @@ export default function PlayersPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <RootHeader />
+      <RootHeader label="اللاعبين" subtitle="إدارة اللاعبين" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 py-4 pb-24">
         <PlayersIntro />
 

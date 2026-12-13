@@ -15,7 +15,7 @@ const page = () => {
       <BackgroundAtmosphere />
       <RootHeader />
 
-      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-7 px-5 pb-24">
+      <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-7 px-3.5 pb-24">
         <HomeGreeting />
         <QuickSessionCard />
         <QuickTopicsCarousel />

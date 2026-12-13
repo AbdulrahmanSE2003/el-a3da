@@ -8,6 +8,7 @@ import { useSheikh } from "@/hooks/use-sheikh"
 import { RevealedPhase } from "@/features/sheikh/RevealedPhase"
 import { QuestionsPhase } from "@/features/sheikh/QuestionsPhase"
 import Spinner from "@/components/ui/Spinner"
+import ScreenHeader from "@/components/layout/ScreenHeader"
 
 export default function SheikhPage() {
   const {
@@ -27,7 +28,7 @@ export default function SheikhPage() {
     <main className="relative flex min-h-dvh flex-col overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <RootHeader />
+      <ScreenHeader label="شيخ الحارة" />
 
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-5 py-6">
         {/* {phase === "idle" && <IdlePhase onChooseSheikh={chooseSheikh} />} */}

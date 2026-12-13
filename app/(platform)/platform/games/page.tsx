@@ -10,7 +10,7 @@ export default function GamesPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <RootHeader />
+      <RootHeader label="الألعاب" subtitle="مكتبة القعدة" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pt-5 pb-24">
         <Games />
       </div>
