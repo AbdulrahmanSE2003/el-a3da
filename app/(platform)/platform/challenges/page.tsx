@@ -1,6 +1,6 @@
 import GridPattern from "@/components/atmosphere/GridPattern"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 import ChallengesSection from "@/features/challenges/ChallengesSection"
 
 export default function ChallengesPage() {
@@ -11,7 +11,7 @@ export default function ChallengesPage() {
       <BackgroundAtmosphere />
 
       {/* Navigation & Header */}
-      <Header stamp="CHALLENGES" />
+      <RootHeader />
 
       {/* Main Experience Section */}
       <ChallengesSection />

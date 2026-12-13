@@ -26,12 +26,11 @@ import { useMounted } from "@/hooks/use-mounted"
 import { useSound } from "@/lib/sounds"
 
 interface HeaderProps {
-  stamp?: string
   href?: string
   linkText?: string
 }
 
-const Header = ({ stamp, href, linkText }: HeaderProps) => {
+const Header = ({ href, linkText }: HeaderProps) => {
   const { resolvedTheme, setTheme } = useTheme()
   const {
     settings: { enabled },
@@ -58,7 +57,7 @@ const Header = ({ stamp, href, linkText }: HeaderProps) => {
   }
 
   return (
-    <header className="relative z-10 w-full max-w-xl border-b border-ink/10">
+    <header className="relative z-10 mx-auto w-full max-w-xl border-b border-ink/10">
       <div className="flex items-center justify-between p-3">
         {/* زر الرجوع / الرئيسية */}
         <Link
@@ -72,12 +71,6 @@ const Header = ({ stamp, href, linkText }: HeaderProps) => {
 
         {/* الجزء الأيسر: التاج (لو موجود) + قائمة المستخدم */}
         <div className="flex items-center gap-3">
-          {stamp && (
-            <span className="rounded-full bg-ink-soft/10 px-2.5 py-0.5 text-[11px] font-medium text-ink-soft">
-              {stamp}
-            </span>
-          )}
-
           {/* NOTE Leave for now Till we implement notification system */}
           {/* <DropdownMenu dir="rtl">
             <DropdownMenuTrigger asChild>

@@ -6,12 +6,14 @@ import { activities } from "@/lib/constants"
 import { ChangelogModal } from "@/features/home/components/ChangeLogModal"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import { DownloadModal } from "@/components/ui/DownloadModal"
+import RootHeader from "@/components/layout/RootHeader"
 
 const page = () => {
   return (
     <main className="relative overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
+      <RootHeader />
 
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="flex items-center justify-between">

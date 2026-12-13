@@ -2,7 +2,7 @@ import { Suspense } from "react"
 
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 import HomeBottomNav from "@/components/layout/HomeBottomNav"
 import { Skeleton } from "@/components/ui/skeleton"
 import PlayersIntro from "@/features/players/PlayersIntro"
@@ -14,7 +14,7 @@ export default function PlayersPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <Header />
+      <RootHeader />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 py-4 pb-24">
         <PlayersIntro />
 

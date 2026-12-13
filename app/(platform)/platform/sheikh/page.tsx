@@ -2,7 +2,7 @@
 
 import GridPattern from "@/components/atmosphere/GridPattern"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 
 import { useSheikh } from "@/hooks/use-sheikh"
 import { RevealedPhase } from "@/features/sheikh/RevealedPhase"
@@ -27,7 +27,7 @@ export default function SheikhPage() {
     <main className="relative flex min-h-dvh flex-col overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <Header />
+      <RootHeader />
 
       <div className="relative z-10 mx-auto flex w-full max-w-md flex-1 flex-col px-5 py-6">
         {/* {phase === "idle" && <IdlePhase onChooseSheikh={chooseSheikh} />} */}

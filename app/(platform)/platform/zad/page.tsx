@@ -1,6 +1,6 @@
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 import ZadArea from "@/features/zad/ZadArea"
 
 export default function TopicsPage() {
@@ -10,7 +10,7 @@ export default function TopicsPage() {
       <GridPattern />
       <BackgroundAtmosphere />
       {/* Navigation & Header */}
-      <Header />
+      <RootHeader />
       {/* Zad */}
       <ZadArea />
     </main>

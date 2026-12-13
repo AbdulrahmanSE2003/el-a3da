@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import GridPattern from "@/components/atmosphere/GridPattern"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 import HomeBottomNav from "@/components/layout/HomeBottomNav"
 import { FeedbackForm } from "@/features/feedback/components/feedback-form"
 import { Suspense } from "react"
@@ -18,7 +18,7 @@ export default function FeedbackPage() {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <Header />
+      <RootHeader />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="mt-8 mb-6">
           <p className="text-xs font-bold tracking-[0.25em] text-copper">

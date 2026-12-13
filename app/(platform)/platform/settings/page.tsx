@@ -1,6 +1,6 @@
 import type { Metadata } from "next"
 import { SettingsContent } from "@/features/settings/components/settings-content"
-import Header from "@/components/layout/Header"
+import RootHeader from "@/components/layout/RootHeader"
 import HomeBottomNav from "@/components/layout/HomeBottomNav"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
@@ -15,7 +15,7 @@ export default function SettingsPage() {
     <main className="relative min-h-dvh overflow-hidden bg-paper text-ink">
       <GridPattern />
       <BackgroundAtmosphere />
-      <Header  />
+      <RootHeader />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
         <div className="mt-5 mb-8 flex flex-col gap-2">
           <p className="text-xs font-black tracking-[0.25em] text-copper uppercase">
