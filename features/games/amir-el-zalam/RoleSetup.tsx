@@ -91,9 +91,7 @@ const RoleSetup = ({ onStart }: RoleSetupProps) => {
                 ? "مفيش لاعبين متسجلين"
                 : playerCount === 1
                   ? "لاعب واحد"
-                  : playerCount === 2
-                    ? "لاعبين"
-                    : `${playerCount} لاعبين`}
+                  : `${playerCount} لاعبين`}
             </p>
           </div>
         </div>
@@ -181,7 +179,7 @@ const RoleSetup = ({ onStart }: RoleSetupProps) => {
       {playerCount < MIN_PLAYERS && (
         <div
           role="alert"
-          className="rounded-md border-2 border-ink bg-paper-warm px-4 py-3 text-center text-sm font-bold text-ink"
+          className="rounded-md warning border-2 px-4 py-3 text-center text-sm font-bold"
         >
           محتاجين {MIN_PLAYERS} لاعبين على الأقل عشان نبدأ القعدة.
         </div>

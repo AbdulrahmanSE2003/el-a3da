@@ -23,11 +23,7 @@ function AppearanceSection() {
   }
 
   return (
-    <section
-      className="space-y-4"
-
-      aria-labelledby="appearance-heading"
-    >
+    <section className="space-y-4" aria-labelledby="appearance-heading">
       <div className="flex items-center justify-between gap-3">
         <div className="space-y-1">
           <h2 id="appearance-heading" className="text-sm font-black text-ink">
@@ -39,7 +35,7 @@ function AppearanceSection() {
           </p>
         </div>
 
-        <div className="badge-pill flex shrink-0 items-center gap-1.5 px-2.5 py-1">
+        <div className="badge-pill flex shrink-0 items-center gap-1.5 rounded-full px-2.5 py-1">
           <Palette className="size-4 stroke-primary" />
           <span className="text-xs font-bold text-primary">
             {labels[theme]}
@@ -52,7 +48,7 @@ function AppearanceSection() {
           {QA3DA_ACCENT_THEMES.map((value) => (
             <div
               key={value}
-              className="h-28 animate-pulse rounded-xl border-2 border-ink/15 bg-paper-warm"
+              className="h-28 animate-pulse rounded-2xl border-2 border-ink/15 bg-paper-warm"
             />
           ))}
         </div>
@@ -80,54 +76,49 @@ function AppearanceSection() {
                   {/* Mini Theme Preview */}
                   <div
                     aria-hidden="true"
-                    className="flex h-20 w-24 shrink-0 flex-col justify-between border-2 p-2"
+                    className="flex h-22 w-24 shrink-0 flex-col justify-between rounded-xl border-2 p-2"
                     style={{
                       backgroundColor: style.surface,
                       borderColor: style.border,
-                      borderRadius: style.radius,
                       boxShadow: style.shadow,
+                      borderRadius: "0.5rem",
                     }}
                   >
                     <div className="flex items-center gap-1">
                       <span
-                        className="size-2"
+                        className="size-2 rounded-full"
                         style={{
                           backgroundColor: style.accent,
-                          borderRadius: value === "cafe" ? "0" : "999px",
                         }}
                       />
                       <span
-                        className="h-1 w-7"
+                        className="h-1 w-7 rounded-full"
                         style={{
                           backgroundColor: style.foreground,
                           opacity: 0.8,
-                          borderRadius: style.radius,
                         }}
                       />
                     </div>
 
                     <div className="space-y-1">
                       <div
-                        className="h-1.5 w-full"
+                        className="h-1.5 w-full rounded-full"
                         style={{
                           backgroundColor: style.foreground,
-                          borderRadius: style.radius,
                         }}
                       />
                       <div
-                        className="h-1 w-2/3"
+                        className="h-1 w-2/3 rounded-full"
                         style={{
                           backgroundColor: style.muted,
-                          borderRadius: style.radius,
                         }}
                       />
                     </div>
 
                     <div
-                      className="h-2 w-8"
+                      className="h-2 w-8 rounded-full"
                       style={{
                         backgroundColor: style.accent,
-                        borderRadius: style.radius,
                       }}
                     />
                   </div>
@@ -139,11 +130,17 @@ function AppearanceSection() {
                         {meta.label}
                       </span>
 
-                      {selected && (
-                        <span className="flex size-6 shrink-0 items-center justify-center rounded-md border border-ink bg-copper text-paper">
-                          <Check className="size-3.5 stroke-[2.5]" />
-                        </span>
-                      )}
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          "flex size-6 shrink-0 items-center justify-center rounded-full border transition-opacity",
+                          selected
+                            ? "border-ink bg-copper text-paper opacity-100"
+                            : "border-transparent opacity-0"
+                        )}
+                      >
+                        <Check className="size-3.5 stroke-[2.5]" />
+                      </span>
                     </div>
 
                     <p className="text-xs leading-5 text-ink-soft">
@@ -156,10 +153,9 @@ function AppearanceSection() {
                           <span
                             key={`${value}-swatch-${idx}`}
                             aria-hidden="true"
-                            className="size-3.5 border border-ink/20"
+                            className="size-3.5 rounded-full border border-ink/20"
                             style={{
                               backgroundColor: color,
-                              borderRadius: style.radius,
                             }}
                           />
                         )

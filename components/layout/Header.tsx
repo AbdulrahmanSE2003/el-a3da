@@ -2,12 +2,7 @@
 
 import {
   ArrowRight,
-  Bell,
-  BellDotIcon,
-  Gamepad2,
-  Gift,
   LogOut,
-  Megaphone,
   Moon,
   Settings,
   Sun,

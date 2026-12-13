@@ -1,6 +1,6 @@
 const PlayersIntro = () => {
   return (
-    <section className="mt-10">
+    <section className="">
       <div className="mb-2 flex items-center gap-2 text-base font-bold text-copper">
         <span>مين معانا؟ 👥</span>
       </div>

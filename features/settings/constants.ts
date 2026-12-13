@@ -8,7 +8,6 @@ export const THEME_STYLES: Record<
     muted: string
     accent: string
     border: string
-    radius: string
     shadow: string
   }
 > = {
@@ -18,7 +17,6 @@ export const THEME_STYLES: Record<
     muted: "#2C2820",
     accent: "#B5832A",
     border: "#0F0D0A",
-    radius: "0px",
     shadow: "3px 3px 0 #0F0D0A",
   },
   "original-green": {
@@ -27,7 +25,6 @@ export const THEME_STYLES: Record<
     muted: "#C0D0AE",
     accent: "#A1FF00",
     border: "#405B2B",
-    radius: "8px",
     shadow: "0 3px 12px rgb(0 0 0 / 22%)",
   },
   "night-blue": {
@@ -36,7 +33,6 @@ export const THEME_STYLES: Record<
     muted: "#B7BCE6",
     accent: "#B9A6FF",
     border: "#45466B",
-    radius: "10px",
     shadow: "0 3px 12px rgb(0 0 0 / 20%)",
   },
   "ember-red": {
@@ -45,7 +41,6 @@ export const THEME_STYLES: Record<
     muted: "#E5BFC0",
     accent: "#FF626B",
     border: "#6D3A40",
-    radius: "10px",
     shadow: "0 3px 12px rgb(0 0 0 / 20%)",
   },
   "velvet-purple": {
@@ -54,7 +49,6 @@ export const THEME_STYLES: Record<
     muted: "#D1B3F2",
     accent: "#A855F7",
     border: "#6B21A8",
-    radius: "10px",
     shadow: "0 3px 12px rgb(0 0 0 / 20%)",
   },
   mango: {
@@ -63,7 +57,6 @@ export const THEME_STYLES: Record<
     muted: "#78521A",
     accent: "#F59E0B",
     border: "#FBBF24",
-    radius: "8px",
     shadow: "0 3px 12px rgb(31 20 6 / 12%)",
   },
   espresso: {
@@ -72,7 +65,6 @@ export const THEME_STYLES: Record<
     muted: "#525252",
     accent: "#262626",
     border: "#D4D4D4",
-    radius: "8px",
     shadow: "0 3px 12px rgb(9 9 9 / 12%)",
   },
 }

@@ -39,7 +39,7 @@ html:not(.dark)[data-accent-theme="cafe"] {
   --sidebar-accent-foreground: #1c1512;
   --sidebar-border: #d1c2b4;
   --sidebar-ring: #b45309;
-  --radius: 0;
+  --radius: 0.5rem;
 }
 
 /* GREEN — Light */
@@ -119,7 +119,7 @@ html:not(.dark)[data-accent-theme="night-blue"] {
   --sidebar-accent-foreground: #0b101d;
   --sidebar-border: #b2bddf;
   --sidebar-ring: #4f46e5;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* RED — Light */
@@ -159,7 +159,7 @@ html:not(.dark)[data-accent-theme="ember-red"] {
   --sidebar-accent-foreground: #1f0a0b;
   --sidebar-border: #e0b4b6;
   --sidebar-ring: #e11d48;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* PURPLE — Light */
@@ -199,7 +199,7 @@ html:not(.dark)[data-accent-theme="velvet-purple"] {
   --sidebar-accent-foreground: #140a1f;
   --sidebar-border: #d1b1f7;
   --sidebar-ring: #9333ea;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* MANGO — Light */
@@ -323,7 +323,7 @@ html.dark[data-accent-theme="cafe"] {
   --sidebar-accent-foreground: #f7efea;
   --sidebar-border: #52443c;
   --sidebar-ring: #b45309;
-  --radius: 0;
+  --radius: 0.5rem;
 }
 
 /* GREEN — Dark */
@@ -363,7 +363,7 @@ html.dark[data-accent-theme="original-green"] {
   --sidebar-accent-foreground: #f0f5e8;
   --sidebar-border: #405b2b;
   --sidebar-ring: #a1ff00;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* BLUE — Dark */
@@ -403,7 +403,7 @@ html.dark[data-accent-theme="night-blue"] {
   --sidebar-accent-foreground: #f0eff8;
   --sidebar-border: #45466b;
   --sidebar-ring: #b9a6ff;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* RED — Dark */
@@ -443,7 +443,7 @@ html.dark[data-accent-theme="ember-red"] {
   --sidebar-accent-foreground: #fff0ee;
   --sidebar-border: #6d3a40;
   --sidebar-ring: #ff626b;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* PURPLE — Dark */
@@ -483,7 +483,7 @@ html.dark[data-accent-theme="velvet-purple"] {
   --sidebar-accent-foreground: #f8f0ff;
   --sidebar-border: #6b21a8;
   --sidebar-ring: #a855f7;
-  --radius: 0.625rem;
+  --radius: 0.5rem;
 }
 
 /* MANGO — Dark */

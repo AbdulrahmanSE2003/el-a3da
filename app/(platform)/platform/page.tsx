@@ -6,7 +6,6 @@ import { activities } from "@/lib/constants"
 import { ChangelogModal } from "@/features/home/components/ChangeLogModal"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import { DownloadModal } from "@/components/ui/DownloadModal"
-import Header from "@/components/layout/Header"
 
 const page = () => {
   return (
@@ -14,10 +13,8 @@ const page = () => {
       <GridPattern />
       <BackgroundAtmosphere />
 
-      <Header />
-
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col px-5 pb-24">
-        <div className="flex items-center  justify-between">
+        <div className="flex items-center justify-between">
           <Hero />
           <div className={`flex items-center gap-3`}>
             <DownloadModal />

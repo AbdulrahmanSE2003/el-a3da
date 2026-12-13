@@ -260,8 +260,20 @@
   animation: wave var(--wave-duration, 480ms) ease-in-out infinite;
 }
 
-@utility warning{
-  @apply bg-amber-500/10 text-amber-600 border-amber-500/50
+@utility warning {
+  @apply border border-amber-500/40 bg-amber-500/10 text-amber-800 dark:border-amber-400/35 dark:bg-amber-400/15 dark:text-amber-300;
+}
+
+@utility danger {
+  @apply border border-red-500/40 bg-red-500/10 text-red-700 dark:border-red-400/35 dark:bg-red-400/15 dark:text-red-300;
+}
+
+@utility success {
+  @apply border border-emerald-500/40 bg-emerald-500/10 text-emerald-800 dark:border-emerald-400/35 dark:bg-emerald-400/15 dark:text-emerald-300;
+}
+
+@utility info {
+  @apply border border-sky-500/40 bg-sky-500/10 text-sky-800 dark:border-sky-400/35 dark:bg-sky-400/15 dark:text-sky-300;
 }
 
 .hide-scrollbar {
