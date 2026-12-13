@@ -1,4 +1,3 @@
-import { ActivityCardItem } from "@/components/layout/ActivityCard"
 import { ChangelogUpdate } from "@/features/marketing/changelog/ChangelogEntry"
 import { Pose } from "./types"
 
@@ -24,50 +23,6 @@ export interface ActivityItem {
   variant?: "default" | "dark"
 }
 
-export const activities: ActivityCardItem[] = [
-  {
-    number: "01",
-    stamp: "TOPICS",
-    title: "مواضيع وحوارات",
-    description: "سؤال يرمي الخيط... وسيب الباقي على الشلة❕",
-    href: "/platform/topics",
-    iconName: "sparkles",
-  },
-  {
-    number: "02",
-    stamp: "CHALLENGE",
-    title: "تحديات",
-    description: "الدور على مين النهاردة؟ ⚡",
-    href: "/platform/challenges",
-    iconName: "flame",
-  },
-  {
-    number: "03",
-    stamp: "QUESTIONS",
-    title: "شيخ الحارة",
-    description: "أسرار واعترافات.. جاهز للسين وجيم؟ 🕵️‍♂️",
-    href: "/platform/sheikh",
-    iconName: "circleQuestionMark",
-  },
-  {
-    number: "04",
-    stamp: "ZAD",
-    title: "زاد القعدة",
-    description: "مش لازم كل الوقت لعب ، خلينا نستفاد بشوية من وقتنا ✨",
-    href: "/platform/zad",
-    iconName: "plantPot",
-    className: "col-span-2 border-2 border-copper/40 shadow-copper/40",
-  },
-  {
-    number: "05",
-    stamp: "GAMES",
-    title: "ألعاب",
-    description: "من هنا اللعب والضحك الجد بيبدأ! 🎮",
-    href: "/platform/games",
-    iconName: "gamepad",
-    className: "col-span-2",
-  },
-]
 
 export const updates: ChangelogUpdate[] = [
   {

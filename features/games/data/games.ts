@@ -1,5 +1,3 @@
-import { GameTheme } from "../lib/gameTheme"
-
 export type GameIconName = "dices" | "bomb" | "mic" | "ghost" | "glasses"
 export type GameMode = "solo" | "duo" | "multi"
 export interface GameItem {
@@ -7,11 +5,11 @@ export interface GameItem {
   title: string
   description: string
   status: "متاحة" | "لسه عالرمالة⏳"
-  iconName: GameIconName
   href?: string
-  theme: GameTheme
   isRecommended?: boolean
   isNew?: boolean
+  imageSrc: string
+  mode?: GameMode
 }
 
 export const GAMES_LIST: GameItem[] = [
@@ -20,10 +18,9 @@ export const GAMES_LIST: GameItem[] = [
     title: "كافيه الألعاب",
     description: "تحدي معلومات وعصر دماغ.. مين فيكم هيقفل اللعبة؟ 💡",
     status: "متاحة",
-    iconName: "dices",
     isRecommended: true,
+    imageSrc: "/images/cards/games/casino.jpg",
     href: "/platform/games/casino",
-    theme: "nordic",
   },
   {
     id: "bomb",
@@ -31,36 +28,39 @@ export const GAMES_LIST: GameItem[] = [
     description:
       "جاوب بسرعة وسلّم الموبايل للي بعدك قبل ما القنبلة تفرقع في وشك! 💣🔥",
     status: "متاحة",
-    iconName: "bomb",
+    imageSrc: "/images/cards/games/bomb.jpg",
     href: "/platform/games/bomb",
-    theme: "sunset",
-    isNew: true,
   },
   {
     id: "ekni3ni",
     title: "إقنعني",
     description: "دورك تقنعهم بأي حاجة، مهما كانت هبلة 🎤",
+    isNew: true,
     status: "متاحة",
-    iconName: "mic",
+    imageSrc: "/images/cards/games/ekni3ni.jpg",
     href: "/platform/games/ekni3ni",
-    theme: "midnight",
   },
   {
     id: "amir-el-zalam",
     title: "أمير الظلام",
     description: "مين الذكي اللي هيقفش المافيا قبل ما يدوّخوا القعدة؟ 🕵️‍♂️",
     status: "متاحة",
-    iconName: "ghost",
+    imageSrc: "/images/cards/games/amir.jpg",
     href: "/platform/games/amir-el-zalam",
-    theme: "dark",
   },
   {
-    id: "bekasa",
+    id: "bakasa",
     title: "بكاسة",
-    description: "لعبة جديدة بتستوي ونازلة تظبط الكلام قريب! 🎯",
+    description: "لعبة جديدة ونازلة تظبط الكلام قريب! 🎯",
     status: "لسه عالرمالة⏳",
-    iconName: "glasses",
-    theme: "emerald",
+    imageSrc: "/images/cards/games/bakasa.jpg",
+  },
+  {
+    id: "mafioso",
+    title: "مافيوسو",
+    description: "لعبة جديدة ونازلة تظبط الكلام قريب! 🎯",
+    status: "لسه عالرمالة⏳",
+    imageSrc: "",
   },
 ]
 

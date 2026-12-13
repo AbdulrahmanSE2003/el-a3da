@@ -1,164 +1,96 @@
 "use client"
 
+import Image from "next/image"
 import Link from "next/link"
-import {
-  ArrowUpLeft,
-  Bomb,
-  Dices,
-  Ghost,
-  Glasses,
-  Lock,
-  Mic2Icon,
-  Sparkles,
-  type LucideIcon,
-} from "lucide-react"
+import { Gamepad2, Clock } from "lucide-react"
 
-import { useOptionalSound } from "@/lib/sounds"
+import { Button } from "@/components/ui/button"
+import { useSound } from "@/lib/sounds"
 import { cn } from "@/lib/utils"
-import type { GameIconName, GameItem } from "../data/games"
-import { gameThemes } from "../lib/gameTheme"
-
-const GAME_ICON_MAP: Record<GameIconName, LucideIcon> = {
-  dices: Dices,
-  bomb: Bomb,
-  mic: Mic2Icon,
-  ghost: Ghost,
-  glasses: Glasses,
-}
+import type { GameItem } from "../data/games"
 
 interface GameCardProps {
   game: GameItem
+  variant?: "default" | "soon"
 }
 
-export function GameCard({ game }: GameCardProps) {
-  const t = gameThemes[game.theme]
-  const Icon = GAME_ICON_MAP[game.iconName]
-  const isAvailable = game.status === "متاحة"
-  const sound = useOptionalSound()
+export default function GameCard({ game, variant = "default" }: GameCardProps) {
+  const sound = useSound()
+  const isSoon = variant === "soon"
 
-  const handleClick = () => {
-    sound?.play("uiClick")
-  }
+  const content = (
+    <>
+      <div className="relative flex aspect-[4/3] w-full items-center justify-center overflow-hidden rounded-2xl bg-danger-brand">
+        {game.imageSrc ? (
+          <Image
+            fill
+            src={game.imageSrc}
+            alt={game.title}
+            sizes="(max-width: 640px) 50vw, 300px"
+            className={cn(
+              "object-cover transition-transform duration-500",
+              !isSoon && "group-hover:scale-105",
+              isSoon && "grayscale-[35%]"
+            )}
+          />
+        ) : (
+          <Gamepad2 className="size-10 text-accent-theme" />
+        )}
 
-  const cardBody = (
-    <article
-      className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-xl border-2 p-5 transition-all duration-200",
-        t.card,
-        isAvailable
-          ? cn(
-              "cursor-pointer hover:-translate-x-1 hover:-translate-y-1",
-              t.hoverShadow
-            )
-          : "cursor-not-allowed opacity-80",
-        game.isRecommended &&
-          "ring-2 ring-copper/80 ring-offset-2 ring-offset-paper"
-      )}
-    >
-      {/* Recommended Badge (Top-Right) */}
-      {game.isRecommended && (
-        <div className="absolute top-0 right-0 z-20 flex items-center gap-1 rounded-bl-lg bg-copper px-3 py-1 text-[10px] font-black text-paper shadow-sm">
-          <Sparkles className="size-3 fill-current" aria-hidden="true" />
-          <span>ترشيح القعدة</span>
-        </div>
-      )}
+        {isSoon ? (
+          <span className="absolute inset-x-2.5 bottom-2.5 flex items-center justify-center gap-1.5 rounded-xl border border-paper-warm/20 bg-ink/85 px-3 py-2 text-[10px] font-black text-paper-warm shadow-lg backdrop-blur-md">
+            <Clock className="size-3.5 text-copper" />
+            قريباً
+          </span>
+        ) : (
+          <div className="absolute top-1.5 left-1.5 flex justify-between">
+            {game.isRecommended && (
+              <span className="inline-flex items-center gap-1 rounded-full border border-ink/15 bg-ink/90 px-2.5 py-0.5 text-[10px] font-extrabold text-paper-warm shadow-sm">
+                مقترحة
+              </span>
+            )}
 
-      {/* New Badge (Top-Left to avoid overlap) */}
-      {game.isNew && (
-        <div className="absolute top-0 right-0 z-20 flex items-center gap-1 rounded-bl-lg bg-paper px-3 py-1 text-xs font-black text-ink shadow-sm">
-          <Sparkles className="size-3 fill-current" aria-hidden="true" />
-          <span>لعبة جديدة</span>
-        </div>
-      )}
-
-      {/* Decorative Background Icon */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-5 -left-5 opacity-20 transition-transform duration-300 group-hover:scale-110"
-      >
-        <Icon className={cn("size-40", t.iconBg)} strokeWidth={1} />
+            {game.isNew && (
+              <span className="ms-auto inline-flex items-center gap-1 rounded-full border border-copper/40 bg-copper px-2.5 py-0.5 text-[10px] font-black text-paper-warm shadow-sm">
+                جديد
+              </span>
+            )}
+          </div>
+        )}
       </div>
 
-      {/* Header */}
-      <div className="relative z-10 flex items-start justify-between">
-        <div className="min-h-6 pt-1">
-          {!isAvailable && (
-            <span
-              className={cn(
-                "inline-flex items-center rounded-full px-2.5 py-0.5 text-[10px] font-bold",
-                t.badge
-              )}
-            >
-              {game.status}
-            </span>
-          )}
-        </div>
-
-        <div
-          className={cn(
-            "flex size-11 items-center justify-center rounded-lg border-2 p-2 shadow-[2px_2px_0_rgba(0,0,0,0.4)] transition-transform group-hover:rotate-6",
-            t.iconBox
-          )}
-        >
-          <Icon className="size-6" strokeWidth={2} aria-hidden="true" />
-        </div>
-      </div>
-
-      {/* Body */}
-      <div className="relative z-10 mt-8">
-        <h2
-          className={cn(
-            "text-2xl font-black tracking-tight transition-colors",
-            t.title
-          )}
-        >
+      <div className="mt-3 w-full space-y-1 px-0.5 pb-0.5">
+        <h3 className="line-clamp-1 text-sm font-black text-ink">
           {game.title}
-        </h2>
+        </h3>
 
-        <p
-          className={cn(
-            "mt-2 text-xs leading-relaxed font-semibold",
-            t.description
-          )}
-        >
+        <p className="line-clamp-2 text-xs font-semibold text-ink-soft">
           {game.description}
         </p>
-
-        <div className="mt-6 flex items-center justify-end">
-          <span
-            aria-hidden="true"
-            className={cn(
-              "flex size-9 items-center justify-center rounded-lg border transition-all",
-              isAvailable
-                ? cn(
-                    t.actionBtn,
-                    "group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
-                  )
-                : "border-zinc-800 bg-zinc-900 text-zinc-500"
-            )}
-          >
-            {isAvailable ? (
-              <ArrowUpLeft className="size-4 stroke-[2.5]" />
-            ) : (
-              <Lock className="size-3.5" />
-            )}
-          </span>
-        </div>
       </div>
-    </article>
+    </>
   )
 
-  if (isAvailable && game.href) {
-    return (
-      <Link
-        href={game.href}
-        onClick={handleClick}
-        className="block outline-none"
-      >
-        {cardBody}
-      </Link>
-    )
+  const className = cn(
+    "group flex w-full flex-col overflow-hidden rounded-3xl border p-3 text-start transition-all",
+    isSoon
+      ? "cursor-default border-dashed border-border bg-card/50 opacity-80"
+      : "border-accent-theme/50 bg-paper-warm hover:-translate-y-0.5 hover:border-copper focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none active:translate-y-0.5"
+  )
+
+  if (!game.href || isSoon) {
+    return <div className={className}>{content}</div>
   }
 
-  return cardBody
+  return (
+    <Button asChild variant="ghost" className="h-auto rounded-3xl p-0">
+      <Link
+        href={game.href!}
+        onClick={() => sound?.play("uiClick")}
+        className={className}
+      >
+        {content}
+      </Link>
+    </Button>
+  )
 }

@@ -1,6 +1,7 @@
+
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import GridPattern from "@/components/atmosphere/GridPattern"
-import RootHeader from "@/components/layout/RootHeader"
+import ScreenHeader from "@/components/layout/ScreenHeader"
 import TopicsArea from "@/features/topics/TopicsArea"
 
 export default function TopicsPage() {
@@ -10,7 +11,7 @@ export default function TopicsPage() {
       <GridPattern />
       <BackgroundAtmosphere />
       {/* Navigation & Header */}
-      <RootHeader />
+      <ScreenHeader label="مواضيع" />
       {/* Topics */}
       <TopicsArea />
     </main>

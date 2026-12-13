@@ -1,7 +1,5 @@
 import GridPattern from "@/components/atmosphere/GridPattern"
-import { ActivityCard } from "@/components/layout/ActivityCard"
 import HomeBottomNav from "@/components/layout/HomeBottomNav"
-import { activities } from "@/lib/constants"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import RootHeader from "@/components/layout/RootHeader"
 import { HomeGreeting } from "@/features/home/components/HomeGreetings"
@@ -23,16 +21,6 @@ const page = () => {
         <QuickTopicsCarousel />
         <FeaturedGamesSection />
 
-        {/* <ActivityCard item={activities[0]} />
-        <section className="mt-4 grid grid-cols-2 gap-3">
-          {activities.slice(1).map((item) => (
-            <ActivityCard
-              item={item}
-              key={item.number}
-              className={item?.className ?? ""}
-            />
-          ))}
-        </section> */}
         <HomeBottomNav />
       </div>
     </main>
