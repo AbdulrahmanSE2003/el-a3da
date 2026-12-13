@@ -39,3 +39,11 @@ next-env.d.ts
 # local tooling / docs
 /opencode.json
 /docs/
+/AGENTS.md
+
+# Local AI development tools
+/.opencode/
+/.specify/
+/.github/skills/impeccable/
+/.github/agents/impeccable-*.agent.md
+/.github/hooks/impeccable.json
