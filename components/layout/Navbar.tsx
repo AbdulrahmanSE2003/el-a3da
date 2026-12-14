@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -13,7 +13,6 @@ import {
 import { Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import { Button } from "@/components/ui/button"
 import { useMounted } from "@/hooks/use-mounted"
 import { CTA_LABELS, MARKETING_LINKS } from "@/lib/marketing/config"
 import { useOptionalSound } from "@/lib/sounds"
@@ -38,6 +37,23 @@ const Navbar = () => {
   const [menuOpen, setMenuOpen] = useState(false)
   const { scrollY } = useScroll()
 
+  useEffect(() => {
+    setMenuOpen(false)
+  }, [pathname])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [menuOpen])
+
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious() ?? 0
 
@@ -46,7 +62,11 @@ const Navbar = () => {
       return
     }
 
-    setHidden(latest > previous)
+    if (latest - previous > 4) {
+      setHidden(true)
+    } else if (previous - latest > 4) {
+      setHidden(false)
+    }
   })
 
   const toggleTheme = () => {
@@ -60,19 +80,20 @@ const Navbar = () => {
     <motion.header
       initial={false}
       animate={{ y: hidden && !menuOpen ? "-100%" : "0%" }}
-      transition={{ duration: 0.25, ease: "easeInOut" }}
-      className="fixed inset-x-0 top-0 z-50 border-b-2 border-ink bg-paper/95 px-4 py-2.5 backdrop-blur-md"
+      transition={{ duration: 0.22, ease: "easeInOut" }}
+      className="fixed inset-x-0 top-0 z-50 border-b border-ink/10 bg-paper/85 px-4 py-3 backdrop-blur-md"
     >
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3">
+      <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-4">
+        {/* Brand */}
         <Link
           href="/"
           onClick={() => {
             sound?.play("uiClick")
             setMenuOpen(false)
           }}
-          className="flex items-center gap-2.5 text-xl font-black tracking-tight text-ink"
+          className="group flex items-center gap-2.5 rounded-xl py-0.5 text-xl font-black tracking-tight text-ink focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none"
         >
-          <div className="size-9 shrink-0 overflow-hidden rounded-lg border-2 border-ink shadow-[2px_2px_0_var(--color-ink)]">
+          <span className="size-9 shrink-0 overflow-hidden rounded-xl border border-ink/15 bg-paper-warm shadow-xs transition-transform duration-200 group-hover:scale-105">
             <Image
               src={LogoDark}
               alt="شعار القعدة"
@@ -80,14 +101,14 @@ const Navbar = () => {
               height={36}
               className="block size-full object-cover"
             />
-          </div>
+          </span>
           <span>القعدة</span>
         </Link>
 
         {/* Desktop Nav */}
         <nav
           aria-label="التنقل الرئيسي"
-          className="hidden items-center gap-5 text-sm md:flex"
+          className="hidden items-center gap-1 rounded-full border border-ink/10 bg-paper-warm/70 p-1 text-sm md:flex"
         >
           {LINKS.map((link) => {
             const isActive =
@@ -99,12 +120,13 @@ const Navbar = () => {
               <Link
                 key={link.href}
                 href={link.href}
+                aria-current={isActive ? "page" : undefined}
                 onClick={() => sound?.play("uiClick")}
                 className={cn(
-                  "rounded-md px-2 py-1 whitespace-nowrap transition-colors",
+                  "rounded-full px-3.5 py-1.5 whitespace-nowrap transition-all duration-150 focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none",
                   isActive
-                    ? "bg-ink font-black text-paper"
-                    : "font-bold text-ink/80 hover:bg-paper-warm hover:text-ink"
+                    ? "bg-ink font-bold text-paper shadow-xs"
+                    : "font-medium text-ink-soft hover:bg-paper hover:text-ink"
                 )}
               >
                 {link.label}
@@ -114,14 +136,12 @@ const Navbar = () => {
         </nav>
 
         {/* Desktop Actions */}
-        <div className="hidden items-center gap-2 md:flex">
-          <Button
+        <div className="hidden items-center gap-2.5 md:flex">
+          <button
             type="button"
-            variant="outline"
-            size="icon"
             onClick={toggleTheme}
-            aria-label="تغيير المظهر"
-            className="border-2 border-ink bg-paper-warm shadow-[2px_2px_0_var(--color-ink)]"
+            aria-label={isDark ? "تفعيل الوضع الفاتح" : "تفعيل الوضع الليلي"}
+            className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-ink/15 bg-paper-warm text-ink shadow-2xs transition-all duration-150 hover:border-ink/25 hover:bg-paper focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none active:scale-95"
           >
             {mounted ? (
               isDark ? (
@@ -132,47 +152,45 @@ const Navbar = () => {
             ) : (
               <span className="size-4" />
             )}
-          </Button>
+          </button>
 
-          <Button
-            asChild
-            variant="marketing"
-            size="sm"
+          <Link
+            href={MARKETING_LINKS.play}
             onClick={() => sound?.play("uiClick")}
-            className="px-5 font-extrabold"
+            className="inline-flex h-9 items-center justify-center rounded-full bg-accent-theme px-5 text-sm font-extrabold text-primary-foreground shadow-xs transition-all duration-150 hover:bg-copper focus-visible:ring-2 focus-visible:ring-accent-theme focus-visible:ring-offset-2 focus-visible:ring-offset-paper focus-visible:outline-none active:scale-[0.98]"
           >
-            <Link href={MARKETING_LINKS.play}>{CTA_LABELS.play}</Link>
-          </Button>
+            {CTA_LABELS.play}
+          </Link>
         </div>
 
         {/* Mobile Menu Trigger */}
-        <Button
+        <button
           type="button"
-          variant="outline"
-          size="icon"
           onClick={() => {
             sound?.play("uiClick")
             setMenuOpen((prev) => !prev)
           }}
           aria-expanded={menuOpen}
+          aria-controls="mobile-nav-drawer"
           aria-label={menuOpen ? "إغلاق القائمة" : "فتح القائمة"}
-          className="border-2 border-ink bg-paper-warm shadow-[2px_2px_0_var(--color-ink)] md:hidden"
+          className="inline-flex size-9 cursor-pointer items-center justify-center rounded-full border border-ink/15 bg-paper-warm text-ink shadow-2xs transition-all duration-150 hover:bg-paper focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none active:scale-95 md:hidden"
         >
-          {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
-        </Button>
+          {menuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+        </button>
       </div>
 
       {/* Mobile Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
+            id="mobile-nav-drawer"
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18, ease: "easeOut" }}
             className="absolute inset-x-0 top-full z-50 px-4 pt-2 md:hidden"
           >
-            <div className="shadow-brutal flex flex-col gap-1 rounded-2xl border-2 border-ink bg-paper-warm p-3">
+            <div className="flex flex-col gap-1 rounded-2xl border border-ink/10 bg-paper-warm/95 p-3 shadow-xl backdrop-blur-md">
               {LINKS.map((link) => {
                 const isActive =
                   link.href === "/"
@@ -184,15 +202,16 @@ const Navbar = () => {
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={isActive ? "page" : undefined}
                     onClick={() => {
                       sound?.play("uiClick")
                       setMenuOpen(false)
                     }}
                     className={cn(
-                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors",
+                      "flex items-center justify-between rounded-xl px-3.5 py-2.5 text-sm transition-colors focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none",
                       isActive
-                        ? "border-2 border-ink bg-ink font-black text-paper"
-                        : "font-bold text-ink hover:bg-paper"
+                        ? "bg-ink font-bold text-paper shadow-2xs"
+                        : "font-medium text-ink-soft hover:bg-paper hover:text-ink"
                     )}
                   >
                     <span>{link.label}</span>
@@ -200,40 +219,34 @@ const Navbar = () => {
                 )
               })}
 
-              <div className="mt-2 flex flex-col gap-2 border-t-2 border-ink/10 pt-3">
-                <Button
+              <div className="mt-2 flex flex-col gap-2 border-t border-ink/10 pt-3">
+                <button
                   type="button"
-                  variant="outline"
-                  onClick={() => {
-                    toggleTheme()
-                    setMenuOpen(false)
-                  }}
-                  className="h-10 w-full justify-between border-2 border-ink bg-paper px-3.5 font-bold"
+                  onClick={toggleTheme}
+                  className="inline-flex h-10 w-full cursor-pointer items-center justify-between rounded-xl border border-ink/10 bg-paper px-3.5 text-sm font-medium text-ink transition-colors hover:bg-paper/70 focus-visible:ring-2 focus-visible:ring-ink/30 focus-visible:outline-none"
                 >
                   <span>{isDark ? "الوضع الفاتح" : "الوضع الليلي"}</span>
                   {mounted ? (
                     isDark ? (
-                      <Sun className="size-4" />
+                      <Sun className="size-4 text-ink-soft" />
                     ) : (
-                      <Moon className="size-4" />
+                      <Moon className="size-4 text-ink-soft" />
                     )
                   ) : (
                     <span className="size-4" />
                   )}
-                </Button>
+                </button>
 
-                <Button
-                  asChild
-                  variant="marketing"
-                  size="lg"
+                <Link
+                  href={MARKETING_LINKS.play}
                   onClick={() => {
                     sound?.play("uiClick")
                     setMenuOpen(false)
                   }}
-                  className="w-full font-extrabold"
+                  className="inline-flex h-11 w-full items-center justify-center rounded-full bg-accent-theme px-4 text-sm font-extrabold text-primary-foreground shadow-xs transition-colors hover:bg-copper focus-visible:ring-2 focus-visible:ring-accent-theme focus-visible:ring-offset-2 focus-visible:ring-offset-paper-warm focus-visible:outline-none active:scale-[0.99]"
                 >
-                  <Link href={MARKETING_LINKS.play}>{CTA_LABELS.play}</Link>
-                </Button>
+                  {CTA_LABELS.play}
+                </Link>
               </div>
             </div>
           </motion.div>

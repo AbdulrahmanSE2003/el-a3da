@@ -22,17 +22,12 @@ const Qa3daThemeContext = React.createContext<Qa3daThemeContextValue | null>(
 function applyAccentTheme(theme: Qa3daAccentTheme) {
   if (typeof document === "undefined") return
 
-  // Accent themes are platform-only: apply to the platform section so the
-  // scoped theme CSS ([data-app="platform"][data-accent-theme="..."]) only
-  // affects platform routes. Marketing and admin inherit globals.
-  // Also apply to <html> so portaled content (dialogs, popovers) rendered
-  // outside [data-app="platform"] can still inherit the accent tokens.
-  const target =
-    document.querySelector<HTMLElement>('[data-app="platform"]') ??
-    document.documentElement
+  // Accent themes are platform-only. Keep the theme attribute on the platform
+  // section so marketing and admin continue to use the root globals.
+  const target = document.querySelector<HTMLElement>('[data-app="platform"]')
+  if (!target) return
 
   target.setAttribute("data-accent-theme", theme)
-  document.documentElement.setAttribute("data-accent-theme", theme)
 }
 
 function Qa3daThemeProvider({ children }: { children: React.ReactNode }) {
