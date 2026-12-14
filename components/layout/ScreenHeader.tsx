@@ -18,7 +18,7 @@ const ScreenHeader = ({
 }: ScreenHeaderProps) => {
   const { play } = useSound()
   return (
-    <header className="sticky top-0 z-20 mx-auto w-full max-w-xl border-b border-ink/10 bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-20 mx-auto w-full max-w-xl border-b border-ink/10 bg-background backdrop-blur-md">
       <div className="grid grid-cols-[2.25rem_1fr_2.25rem] items-center gap-3 px-4 py-3">
         <Link
           href={href}

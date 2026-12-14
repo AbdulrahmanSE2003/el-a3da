@@ -93,7 +93,7 @@ const CasinoSetup = ({
         {/* Header */}
         <div className="border-b border-ink/10 pb-4">
           <div className="flex items-center justify-between">
-            <span className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
+            <span className="text-[10px] font-bold tracking-[0.25em] text-copper">
               CASINO
             </span>
             <GameGuideModal />
@@ -109,8 +109,8 @@ const CasinoSetup = ({
         </div>
 
         {/* Winning Score Card */}
-        <div className="shadow-brutal rounded-xl border-2 border-ink bg-paper-warm p-4">
-          <div className="flex flex-col items-start justify-between gap-3">
+        <div className="shadow-brutal space-y-4 rounded-xl border-2 border-ink bg-paper-warm p-4">
+          <div className="flex flex-col items-start justify-between gap-7">
             <div className="flex items-center gap-2.5">
               <div className="flex size-10 items-center justify-center rounded-lg border border-ink/15 bg-paper text-copper">
                 <Trophy className="size-5" />
@@ -154,7 +154,7 @@ const CasinoSetup = ({
                 value={rawInput}
                 onChange={handleInputChange}
                 onBlur={handleInputBlur}
-                className="h-9 w-20 text-center font-mono text-base font-black tabular-nums"
+                className="h-9 w-20 text-center text-base font-black tabular-nums"
               />
 
               <Button
@@ -193,7 +193,7 @@ const CasinoSetup = ({
                     }}
                     aria-pressed={active}
                     className={cn(
-                      "cursor-pointer rounded-md border px-3 py-1 font-mono text-xs font-extrabold transition-all",
+                      "cursor-pointer rounded-md border px-3 py-1 text-xs font-extrabold transition-all",
                       active
                         ? "border-ink bg-ink text-paper shadow-[2px_2px_0_var(--color-copper)]"
                         : "border-ink/15 bg-paper text-ink hover:border-ink/40"
@@ -216,24 +216,11 @@ const CasinoSetup = ({
               </div>
               <div>
                 <h2 className="text-base font-black text-ink">اللاعبين</h2>
-                <p className="font-mono text-xs text-ink-soft">
+                <p className="text-xs text-ink-soft">
                   {players.length} لاعبين في القعدة
                 </p>
               </div>
             </div>
-
-            <Button
-              variant="outline"
-              size="sm"
-              asChild
-              className="gap-1.5 font-bold"
-              onClick={() => sound?.play("uiClick")}
-            >
-              <Link href="/platform/players?redirect=/platform/games/casino">
-                <PencilLine className="size-3.5" />
-                <span>عدل الشلّة</span>
-              </Link>
-            </Button>
           </div>
 
           {players.length > 0 ? (
@@ -274,7 +261,19 @@ const CasinoSetup = ({
         >
           <Play className="size-4 fill-current" />
           <span>يلا بينا</span>
-          <ArrowLeft className="size-4" />
+        </Button>
+
+        <Button
+          variant="outline"
+          size="lg"
+          asChild
+          className="gap-1.5 font-bold"
+          onClick={() => sound?.play("uiClick")}
+        >
+          <Link href="/platform/players?redirect=/platform/games/casino">
+            <PencilLine className="size-3.5" />
+            <span>عدل الشلّة</span>
+          </Link>
         </Button>
       </div>
     </section>

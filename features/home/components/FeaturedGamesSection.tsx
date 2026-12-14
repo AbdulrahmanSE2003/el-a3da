@@ -72,8 +72,7 @@ export function FeaturedGamesSection({
           >
             <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-paper-warm">
               <Image
-                width={88}
-                height={144}
+                fill
                 src={item.src}
                 alt={item.title}
                 className="size-full object-cover transition-transform duration-300 group-hover:scale-105"

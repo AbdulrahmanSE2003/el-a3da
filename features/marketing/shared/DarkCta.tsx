@@ -64,7 +64,7 @@ export function DarkCta({
         initial="hidden"
         whileInView="visible"
         viewport={{ once: true, amount: 0.25 }}
-        className="shadow-brutal relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-copper/40 bg-ink px-6 py-14 text-center text-background sm:px-12 lg:flex-row lg:justify-between lg:px-16 lg:text-right dark:border-rose-gold/30 dark:bg-card dark:text-foreground"
+        className="relative isolate flex flex-col items-center gap-8 overflow-hidden rounded-[2rem] border border-copper/40 bg-ink px-6 py-14 text-center text-background sm:px-12 lg:flex-row lg:justify-between lg:px-16 lg:text-right dark:border-rose-gold/30 dark:bg-card dark:text-foreground"
       >
         <div
           aria-hidden="true"

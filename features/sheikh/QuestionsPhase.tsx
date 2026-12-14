@@ -1,11 +1,14 @@
-import { ArrowRight, RotateCcw } from "lucide-react"
-import { Player } from "@/store/party-store"
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { RefreshCw, RotateCcw } from "lucide-react"
+
 import { Button } from "@/components/ui/button"
-import { useSound } from "@/lib/sounds"
+import Qa3daCard from "@/components/ui/Qa3daCard"
 
 interface QuestionsPhaseProps {
-  sheikh: Player
-  currentQuestion: { text: string }
+  sheikh: { name: string }
+  currentQuestion: { id: string; text: string; category?: string } | null
   onNextQuestion: () => void
   onReset: () => void
 }
@@ -16,61 +19,71 @@ export function QuestionsPhase({
   onNextQuestion,
   onReset,
 }: QuestionsPhaseProps) {
-  const { play } = useSound()
-  const handleNextQuestion = () => {
-    play("uiClick")
-    onNextQuestion()
+  const [isFlipped, setIsFlipped] = useState(false)
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
+  if (!currentQuestion) return null
+
+  const handleNext = () => {
+    if (isFlipped) return
+
+    setIsFlipped(true)
+
+    timeoutRef.current = setTimeout(() => {
+      onNextQuestion()
+      setIsFlipped(false)
+    }, 1500)
   }
-  const handleReset = () => {
-    play("uiClick")
-    onReset()
-  }
+
   return (
-    <section className="mt-5 flex flex-1 flex-col justify-between gap-4">
-      {/* Top Content: Header & Card */}
-      <div className="flex flex-col gap-3">
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-sm font-bold text-ink-soft/50">شيخ الحارة</p>
-            <h1 className="mt-1 text-3xl font-semibold">
-              {" "}
-              هيسأل :{" "}
-              <span className={`font-black text-primary`}>{sheikh.name}</span>
-            </h1>
-          </div>
-        </div>
-
-        <div className="mt-4 rounded-md border-2 border-ink bg-paper-warm p-6 shadow-[5px_5px_0_var(--color-ink)]">
-          {/* <div className="flex items-center justify-between border-b border-ink/10 pb-4">
-            <span className="text-sm font-bold text-copper">سؤال</span>
-          </div> */}
-
-          <p className="mt text-xl leading-relaxed font-black">
-            {currentQuestion.text}
-          </p>
-        </div>
+    <div className="flex w-full flex-1 flex-col items-center">
+      {/* Header */}
+      <div className="mb-6 text-center">
+        <h1 className="mb-1 text-2xl font-bold text-ink-glow">
+          شيخ الحارة — {sheikh.name}
+        </h1>
+        <p className="text-sm font-medium text-ink-soft/80">
+          جاوب بصراحة... ولا تتهرب 😉
+        </p>
       </div>
 
-      {/* Bottom Actions Fixed at Bottom */}
-      <div className="mt-auto flex flex-col gap-3 pt-6">
+      {/* Card */}
+      <Qa3daCard
+        isFlipped={isFlipped}
+        text={currentQuestion.text}
+        id={currentQuestion.id}
+        category={currentQuestion.category}
+        badgeLabel="شيخ الحارة"
+      />
+
+      {/* Actions */}
+      <div className="mt-8 flex w-full flex-col gap-3">
         <Button
-          variant="default"
-          onClick={handleNextQuestion}
-          className="flex w-full items-center justify-center"
+          onClick={handleNext}
+          disabled={isFlipped}
+          className="w-full gap-2"
+          size="lg"
         >
-          <ArrowRight className="size-5" />
           <span>سؤال تاني</span>
+          <RefreshCw className="size-4" />
         </Button>
 
         <Button
           variant="outline"
-          onClick={handleReset}
-          className="hover:text-danger mx-auto flex w-full items-center justify-center gap-2 text-sm font-bold text-ink-soft/50 transition-colors"
+          onClick={onReset}
+          className="w-full gap-2"
+          size="lg"
         >
-          <RotateCcw className="size-5" />
-          ابدأ من جديد
+          <span>ابدأ من جديد</span>
+          <RotateCcw className="size-4" />
         </Button>
       </div>
-    </section>
+    </div>
   )
 }

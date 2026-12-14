@@ -29,7 +29,7 @@ export function HomeGreeting({ userName }: HomeGreetingProps) {
   )
   return (
     <section className="mt-5">
-      <h2 className="text-2xl font-black tracking-tight text-ink-glow">
+      <h2 className="text-2xl font-black tracking-tight text-copper">
         {greeting}
         {userName ? ` يا ${userName}` : ""}
       </h2>

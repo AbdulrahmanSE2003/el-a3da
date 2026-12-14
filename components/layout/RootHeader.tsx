@@ -16,7 +16,7 @@ const RootHeader = ({
         {/* Brand Badge + Title */}
         <div className="flex min-w-0 items-center gap-3">
           <div className="min-w-0">
-            <h1 className="truncate text-base leading-tight font-black text-ink-glow">
+            <h1 className="truncate text-base font-black text-copper">
               {label}
             </h1>
             <p className="mt-0.5 truncate text-xs font-medium text-ink-soft">

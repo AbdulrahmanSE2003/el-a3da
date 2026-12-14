@@ -79,10 +79,9 @@ export function QuickTopicsCarousel({
                 onClick={() => sound?.play("uiClick")}
                 className="group flex flex-col items-center gap-2 rounded-2xl border border-border bg-card p-3 transition-colors hover:border-copper/50 hover:bg-paper-warm focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
               >
-                <div className="flex size-18 items-center justify-center overflow-hidden rounded-xl bg-danger-brand shadow-2xs transition-transform duration-200 group-hover:scale-105">
+                <div className="relative flex aspect-square size-18 w-full items-center justify-center overflow-hidden rounded-xl bg-danger-brand shadow-2xs transition-transform duration-200 group-hover:scale-105">
                   <Image
-                    width={64}
-                    height={64}
+                    fill
                     src={item.src}
                     alt={item.title}
                     className="size-full object-cover"

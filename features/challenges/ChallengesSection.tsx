@@ -1,58 +1,84 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { Button } from "@/components/ui/button"
 import { RefreshCw } from "lucide-react"
-import Qa3daCard from "@/components/ui/Qa3daCard"
+
+import { Button } from "@/components/ui/button"
 import { createContentDeck } from "@/lib/create-content-deck"
 import { useContentSet } from "@/lib/content/use-content-set"
-import { useSound } from "@/lib/sounds"
+import Qa3daCard from "@/components/ui/Qa3daCard"
 
 const ChallengesSection = () => {
-  // محتوى الجلسة ثابت: بنحلّ النسخة مرة واحدة والـ deck بيفضل عليها.
-  const { snapshot, ready } = useContentSet("challenges")
-  const { play } = useSound()
+  const [isFlipped, setIsFlipped] = useState(false)
 
+  const { snapshot, ready } = useContentSet("challenges")
   const [deck] = useState(() => createContentDeck([...snapshot.questions]))
   const activatedRef = useRef(snapshot.version)
-
   const [currentChallenge, setCurrentChallenge] = useState(() => deck.next())
+  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     if (!ready) return
     if (activatedRef.current === snapshot.version) return
-
     activatedRef.current = snapshot.version
     deck.reset([...snapshot.questions])
     setCurrentChallenge(deck.next())
   }, [ready, snapshot, deck])
 
+  useEffect(() => {
+    return () => {
+      if (timeoutRef.current) clearTimeout(timeoutRef.current)
+    }
+  }, [])
+
   const handleNext = () => {
-    play("uiClick")
-    setCurrentChallenge(deck.next())
+    if (isFlipped) return
+
+    setIsFlipped(true)
+
+    timeoutRef.current = setTimeout(() => {
+      const nextChallenge = deck.next()
+      if (nextChallenge) {
+        setCurrentChallenge(nextChallenge)
+      }
+      setIsFlipped(false)
+    }, 1500)
   }
 
+  if (!currentChallenge) return null
+
   return (
-    <section className="relative z-10 my-auto flex w-full max-w-xl flex-col items-center px-6 py-3">
-      <div className="mb-6 text-center">
-        <h2 className="mb-1 text-2xl font-bold text-ink-glow">أسئلة وتحديات</h2>
-        <p className="text-sm font-medium text-ink-soft/80">
-          &quot;جاهز تعمل حاجة محدش متوقعها؟&quot;
+    <section
+      dir="rtl"
+      className="relative z-10 flex h-full w-full max-w-xl flex-col items-center p-6"
+    >
+      {/* Heading */}
+      <div className="mb-6 flex flex-col items-center">
+        <h1 className="mb-1 text-center text-2xl font-bold text-ink-glow">
+          أسئلة وتحديات
+        </h1>
+        <p className="text-center text-sm leading-5 font-medium text-ink-soft/80">
+          &ldquo;جاهز تعمل حاجة محدش متوقعها؟&rdquo;
         </p>
       </div>
 
-      {/* Dynamic Card Component */}
+      {/* Card */}
       <Qa3daCard
-        id={currentChallenge.id}
+        isFlipped={isFlipped}
         text={currentChallenge.text}
+        id={currentChallenge.id}
         category={currentChallenge.category}
-        badgeLabel="CHALLENGE"
       />
 
       {/* Action Button */}
-      <Button onClick={handleNext} className="group mt-8 w-full" size="lg">
+      <Button
+        onClick={handleNext}
+        className="mt-auto w-full gap-2"
+        size="lg"
+        disabled={isFlipped}
+      >
         <span>تحدي تاني</span>
-        <RefreshCw className="transition-transform duration-500 ease-out group-active:rotate-180" />
+        <RefreshCw className="size-4" />
       </Button>
     </section>
   )
