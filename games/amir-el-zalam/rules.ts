@@ -96,8 +96,14 @@ export const checkWinner = (
   const doctorAlive = alivePlayers.some((player) => player.role === "doctor")
 
   if (doctorAlive) {
-    if (mafiaCount > nonMafiaCount) {
-      return "mafia"
+    if (mafiaCount >= nonMafiaCount) {
+      if (mafiaCount === 1 && nonMafiaCount === 1) {
+        return "mafia"
+      }
+
+      if (mafiaCount > nonMafiaCount) {
+        return "mafia"
+      }
     }
 
     return null

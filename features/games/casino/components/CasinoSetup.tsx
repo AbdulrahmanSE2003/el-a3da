@@ -110,7 +110,7 @@ const CasinoSetup = ({
 
         {/* Winning Score Card */}
         <div className="shadow-brutal rounded-xl border-2 border-ink bg-paper-warm p-4">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-col items-start justify-between gap-3">
             <div className="flex items-center gap-2.5">
               <div className="flex size-10 items-center justify-center rounded-lg border border-ink/15 bg-paper text-copper">
                 <Trophy className="size-5" />
@@ -129,7 +129,7 @@ const CasinoSetup = ({
             </div>
 
             {/* Stepper Controls */}
-            <div className="flex items-center gap-2">
+            <div className="flex w-full items-center justify-between gap-2">
               <Button
                 type="button"
                 variant="outline"
@@ -176,38 +176,40 @@ const CasinoSetup = ({
 
           {/* Quick Score Presets */}
           <div className="mt-4 flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-ink-soft">
+            <span className="inline-flex items-start gap-1 text-xs font-bold text-ink-soft">
               <Sparkles className="size-3.5 text-copper" />
               <span>اختيارات سريعة:</span>
             </span>
-            {SCORE_PRESETS.map((preset) => {
-              const active = winningScore === preset
-              return (
-                <button
-                  key={preset}
-                  type="button"
-                  onClick={() => {
-                    sound?.play("uiClick")
-                    updateScore(preset)
-                  }}
-                  aria-pressed={active}
-                  className={cn(
-                    "cursor-pointer rounded-md border px-3 py-1 font-mono text-xs font-extrabold transition-all",
-                    active
-                      ? "border-ink bg-ink text-paper shadow-[2px_2px_0_var(--color-copper)]"
-                      : "border-ink/15 bg-paper text-ink hover:border-ink/40"
-                  )}
-                >
-                  {preset} نقط
-                </button>
-              )
-            })}
+            <div className={`flex flex-wrap gap-2`}>
+              {SCORE_PRESETS.map((preset) => {
+                const active = winningScore === preset
+                return (
+                  <button
+                    key={preset}
+                    type="button"
+                    onClick={() => {
+                      sound?.play("uiClick")
+                      updateScore(preset)
+                    }}
+                    aria-pressed={active}
+                    className={cn(
+                      "cursor-pointer rounded-md border px-3 py-1 font-mono text-xs font-extrabold transition-all",
+                      active
+                        ? "border-ink bg-ink text-paper shadow-[2px_2px_0_var(--color-copper)]"
+                        : "border-ink/15 bg-paper text-ink hover:border-ink/40"
+                    )}
+                  >
+                    {preset} نقط
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
 
         {/* Players Roster Card */}
-        <div className="shadow-brutal rounded-xl border-2 border-ink bg-paper-warm p-4">
-          <div className="flex items-center justify-between gap-2">
+        <div className="shadow-brutal space-y-4 rounded-xl border-2 border-ink bg-paper-warm p-4">
+          <div className="gap- flex items-center justify-between">
             <div className="flex items-center gap-2.5">
               <div className="flex size-10 items-center justify-center rounded-lg border border-ink/15 bg-paper text-copper">
                 <Users className="size-5" />

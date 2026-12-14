@@ -63,9 +63,7 @@ const GameFinished = ({ game, onRestart }: GameFinishedProps) => {
 
   mafiaWon ? play("mafiaWin") : play("victory")
 
-  const restar = () => {
-    // onChange()
-  }
+  
 
   return (
     <section className="flex w-full flex-col gap-5">

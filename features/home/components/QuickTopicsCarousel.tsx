@@ -41,7 +41,7 @@ const QUICK_TOPICS: QuickTopicItem[] = [
     id: "zad-el-qa3da",
     title: "زاد القعدة",
     href: "/platform/topics",
-    src: "/images/cards/games/topics.jpg",
+    src: "/images/cards/games/zad.png",
   },
 ]
 

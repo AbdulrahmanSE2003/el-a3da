@@ -191,7 +191,7 @@ const RoleReveal = ({
           </div>
 
           {/* Revealed Role Image Face */}
-          <div className="absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-[14px] bg-paper [backface-visibility:hidden]">
+          <div className="absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-[14px] [backface-visibility:hidden]">
             <Image
               fill
               src={frontImageSrc}

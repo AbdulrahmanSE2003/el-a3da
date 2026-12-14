@@ -6,10 +6,11 @@ import { Flag, RotateCw } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import type { CasinoGame, CasinoGamePlayer } from "@/games/casino/types"
 import { useOptionalSound } from "@/lib/sounds"
-import { getFlagPath } from "../flags"
 import FlagModal from "./FlagModal"
 import PlayersPoints from "./PlayersPoints"
 import QuestionHeader from "./QuestionHeader"
+
+const FLAG_REGEX = /\[\[FLAG:([A-Z]{2})\]\]/
 
 const CasinoPlay = ({
   game,
@@ -40,17 +41,15 @@ const CasinoPlay = ({
     flagModalState.questionKey === questionKey && flagModalState.open
 
   const isFlagQuestion = currentQuestion?.category === "أعلام"
+  const flagMatch = isFlagQuestion
+    ? currentQuestion.text.match(FLAG_REGEX)
+    : null
 
-  console.log(currentQuestion?.text)
+  const flagCode = flagMatch?.[1]
+  console.log(flagCode)
 
-  let flag: string | undefined
-
-  if (isFlagQuestion) {
-    const flagCode = currentQuestion.text.split("[")[1]
-    flag = getFlagPath(flagCode ?? "")
-  }
   const openFlagModal = () => {
-    if (!flag) return
+    if (!flagCode) return
     sound?.play("uiClick")
     setFlagModalState({ questionKey, open: true })
   }
@@ -74,14 +73,14 @@ const CasinoPlay = ({
 
         {showFlag && (
           <FlagModal
-            flag={flag || ""}
+            flag={flagCode || ""}
             visible={showFlag}
             onClose={closeFlagModal}
           />
         )}
 
         {/* Flag Action */}
-        {isFlagQuestion && flag && (
+        {isFlagQuestion && flagCode && (
           <Button size="lg" onClick={openFlagModal} variant="outline">
             <Flag className="size-4 text-copper" />
             <span>أظهر العلم</span>
@@ -105,10 +104,10 @@ const CasinoPlay = ({
       <PlayersPoints players={players} onChange={onChangeScore} />
 
       {/* Flag Modal */}
-      {showFlag && flag && (
+      {showFlag && flagCode && (
         <FlagModal
           key={questionKey}
-          flag={flag}
+          flag={flagCode}
           onClose={closeFlagModal}
           visible={showFlag}
         />

@@ -1,76 +1,94 @@
 "use client"
 
-import { Gavel } from "lucide-react"
-import { useState } from "react"
+import { MessageCircle } from "lucide-react"
 
-import { eliminate } from "@/games/amir-el-zalam"
+import { startElimination } from "@/games/amir-el-zalam"
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
+import { useSound } from "@/lib/sounds"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
 
-interface EliminationPhaseProps {
+interface DiscussionPhaseProps {
   game: AmirGameState
   onChange: (game: AmirGameState) => void
 }
 
-const EliminationPhase = ({ game, onChange }: EliminationPhaseProps) => {
-  const [selectedId, setSelectedId] = useState<string | null>(null)
+const DiscussionPhase = ({ game, onChange }: DiscussionPhaseProps) => {
+  const { play } = useSound()
 
-  const players = game.players.filter((player) => player.alive)
+  const alivePlayers = game.players.filter((player) => player.alive)
+  const silencedPlayers = alivePlayers.filter((player) => player.silenced)
 
-  const handleEliminate = () => {
-    if (!selectedId) return
-
-    onChange(eliminate(game, selectedId))
+  const handleStartVoting = () => {
+    play("uiClick")
+    onChange(startElimination(game))
   }
 
   return (
     <section className="flex w-full flex-col gap-6">
       <div className="border-b border-ink/20 pb-5">
         <p className="font-mono text-[10px] font-bold tracking-[0.25em] text-copper">
-          VOTE
+          {`DAY ${game.night}`}
         </p>
 
-        <h1 className="mt-2 text-4xl font-black text-ink">مين يخرج؟</h1>
+        <h1 className="mt-2 text-4xl leading-relaxed font-black text-ink">
+          المناقشة
+        </h1>
 
         <p className="mt-3 text-sm leading-7 text-ink-soft">
-          اختاروا لاعب واحد.
+          اتكلموا.
           <br />
-          القرار نهائي.
+          شكّوا في بعض.
+          <br />
+          وبعدين قرروا مين يخرج.
         </p>
       </div>
 
-      <div className="flex flex-col gap-2 rounded-md">
-        {players.map((player) => {
-          const selected = selectedId === player.id
+      <div className="rounded border border-ink/20 bg-paper-warm p-5">
+        <div className="flex items-center gap-3">
+          <MessageCircle className="size-5 text-copper" />
+          <div>
+            <h2 className="text-base font-bold text-ink">اللاعبين الأحياء</h2>
+            <p className="mt-1 text-xs text-ink-soft">
+              {`${alivePlayers.length} لاعبين`}
+            </p>
+          </div>
+        </div>
 
-          return (
-            <button
+        <div className="mt-4 flex flex-wrap gap-2">
+          {alivePlayers.map((player) => (
+            <span
               key={player.id}
-              type="button"
-              onClick={() => setSelectedId(player.id)}
-              className={`flex items-center gap-3 rounded-md border p-4 text-right transition-colors ${
-                selected
-                  ? "border-danger-brand bg-danger-brand/5"
-                  : "bg-warm-paper border-ink/20 hover:border-copper/40"
-              }`}
+              className={cn(
+                "rounded border px-3 py-1.5 text-sm font-bold",
+                player.silenced
+                  ? "border-danger-brand/20 bg-danger-brand/10 text-danger-brand"
+                  : "border-ink/20 bg-paper text-ink"
+              )}
             >
-              <Gavel
-                className={`size-4 ${
-                  selected ? "text-danger-brand" : "text-ink-soft"
-                }`}
-              />
-
-              <span className="font-bold text-ink">{player.name}</span>
-            </button>
-          )
-        })}
+              {player.name}
+            </span>
+          ))}
+        </div>
       </div>
 
-      <Button onClick={handleEliminate} disabled={!selectedId}>
-        يخرج من اللعبة
+      {silencedPlayers.length > 0 && (
+        <div className="rounded border border-danger-brand/20 bg-danger-brand/10 p-3">
+          <p className="text-center text-sm font-bold text-danger-brand">
+            {`${silencedPlayers.map((player) => player.name).join("، ")} مش هيشارك في الكلام.`}
+          </p>
+        </div>
+      )}
+
+      <Button
+        type="button"
+        onClick={handleStartVoting}
+        className="w-full rounded-xl py-3.5 text-base font-extrabold text-primary-foreground"
+      >
+        نبدأ التصويت
       </Button>
     </section>
   )
 }
 
-export default EliminationPhase
+export default DiscussionPhase

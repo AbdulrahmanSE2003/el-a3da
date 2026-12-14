@@ -31,6 +31,7 @@ const CasinoResult = ({
     onRestart()
   }
 
+
   return (
     <section className="flex h-full w-full flex-col gap-6">
       {/* Header */}

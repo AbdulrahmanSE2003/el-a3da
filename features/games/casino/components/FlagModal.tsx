@@ -53,7 +53,7 @@ const FlagModal = ({ flag, visible, onClose }: FlagModalProps) => {
           {flag && (
             <Image
               fill
-              src={flag}
+              src={`/images/flags/${flag}.png`}
               alt="علم الدولة"
               className="object-contain p-2 select-none"
               draggable={false}

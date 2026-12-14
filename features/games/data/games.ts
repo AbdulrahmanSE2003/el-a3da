@@ -60,7 +60,7 @@ export const GAMES_LIST: GameItem[] = [
     title: "مافيوسو",
     description: "لعبة جديدة ونازلة تظبط الكلام قريب! 🎯",
     status: "لسه عالرمالة⏳",
-    imageSrc: "",
+    imageSrc: "/images/cards/games/mafioso.png",
   },
 ]
 
