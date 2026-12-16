@@ -1,6 +1,35 @@
 import { bombCategoryKeys } from "@/games/bomb/constants"
-import { isContentSetId as isContentSetIdentifier } from "@/lib/content/types"
-import type { ContentSetId, ContentSetMeta } from "./types"
+import type { ContentSetId } from "./types"
+
+// `isContentSetId` بيتعرّف في `./types` (المصدر المشترك) ونُعيد تصديره
+// من هنا عشان كل مستخدمي التعريفات يستورد من مصدر واحد.
+export { isContentSetId } from "./types"
+
+/* ------------------------------------------------------------------ */
+/* Content sets                                                        */
+/* ------------------------------------------------------------------ */
+
+/**
+ * وصْف ثابت للمجموعة (اسم، stamp، ملف المصدر، الحقول الاختيارية).
+ * الأرقام والنسخ بتيجي من قاعدة البيانات، مش من هنا.
+ */
+export interface ContentSetMeta {
+  id: ContentSetId
+  title: string
+  stamp: string
+  sourceFile: string
+  /** هل المجموعة مربوطة بصفحة/لعبة في التطبيق؟ */
+  isUsed: boolean
+  hasCorrectAnswer: boolean
+  /** زاد القعدة بس — الفئة اختيارية (نص حر لكل كارت) */
+  hasOptionalCategory: boolean
+  hasBadgeLabel: boolean
+  /**
+   * قيم الفئة المسموح بها للمجموعات اللي فئتها enum فعليًا (زي القنبلة).
+   * لو undefined، الفئة نص حر.
+   */
+  categoryOptions?: readonly string[]
+}
 
 /**
  * Metadata وصفية لمجموعات المحتوى المعروفة. الأعداد والنسخ بتتحسب من
@@ -87,12 +116,6 @@ export const CONTENT_SETS: readonly ContentSetMeta[] = [
     hasBadgeLabel: false,
   },
 ]
-
-export function isContentSetId(
-  value: string | null | undefined
-): value is ContentSetId {
-  return isContentSetIdentifier(value)
-}
 
 /**
  * بيرجّع الوصف المعروف للمجموعة، أو وصف افتراضيًا لأي ID صالح جديد في

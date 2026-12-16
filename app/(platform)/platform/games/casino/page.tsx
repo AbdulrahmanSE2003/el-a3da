@@ -22,7 +22,7 @@ const CasinoPage = () => {
 
       <ScreenHeader label="كازينو الألعاب" href="/platform/games" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
-        <Casino />
+        <Casino players={players} />
       </div>
     </main>
   )

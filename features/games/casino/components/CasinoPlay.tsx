@@ -46,7 +46,6 @@ const CasinoPlay = ({
     : null
 
   const flagCode = flagMatch?.[1]
-  console.log(flagCode)
 
   const openFlagModal = () => {
     if (!flagCode) return

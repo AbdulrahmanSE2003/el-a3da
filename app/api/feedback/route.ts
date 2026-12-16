@@ -22,6 +22,10 @@ import {
   createFeedbackUploadUrl,
   FeedbackStorageConfigurationError,
 } from "@/lib/server/neon-storage"
+import {
+  readJsonBody,
+  RequestBodyTooLargeError,
+} from "@/features/feedback/server/read-json-body"
 
 export const runtime = "nodejs"
 
@@ -76,8 +80,14 @@ export async function POST(request: Request) {
 
   let body: unknown
   try {
-    body = await request.json()
-  } catch {
+    body = await readJsonBody(request, MAX_JSON_BYTES)
+  } catch (error) {
+    if (error instanceof RequestBodyTooLargeError) {
+      return json(
+        { ok: false, error: "حجم البيانات كبير جدًا." },
+        { status: 413 }
+      )
+    }
     return json(
       { ok: false, error: "البيانات المرسلة غير صالحة." },
       { status: 400 }

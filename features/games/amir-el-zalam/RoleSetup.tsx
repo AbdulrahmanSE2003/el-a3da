@@ -17,18 +17,18 @@ import {
 import { Button } from "@/components/ui/button"
 import { createGame, startRoleReveal } from "@/games/amir-el-zalam"
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
-import { usePartyStore } from "@/store/party-store"
+import type { PartyPlayer } from "@/store/party-store"
 import { cn } from "@/lib/utils"
 import { GameGuideModal } from "./GameGuide"
 
 interface RoleSetupProps {
   onStart: (game: AmirGameState) => void
+  players: PartyPlayer[]
 }
 
 const MIN_PLAYERS = 3
 
-const RoleSetup = ({ onStart }: RoleSetupProps) => {
-  const players = usePartyStore((state) => state.players)
+const RoleSetup = ({ onStart, players }: RoleSetupProps) => {
   const playerCount = players.length
 
   const maxMafia = Math.max(0, Math.floor(playerCount / 2))

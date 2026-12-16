@@ -5,7 +5,8 @@ import { AppDialog } from "@/components/ui/AppDialog"
 import { Button } from "@/components/ui/button"
 import { CategoryBadge } from "./category-badge"
 import { formatDateTime } from "../lib/format"
-import type { ContentSetMeta, QuestionRow } from "../lib/types"
+import type { QuestionRow } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 interface QuestionDetailDialogProps {
   question: QuestionRow

@@ -1,6 +1,7 @@
 "use client"
 
 import Spinner from "@/components/ui/Spinner"
+import type { PartyPlayer } from "@/store/party-store"
 import { useSell } from "@/hooks/useSell"
 import { RevealedPhase } from "./RevealedPhase"
 import { PresentationPhase } from "./PresentationPhase"
@@ -11,14 +12,17 @@ import { PunishmentPhase } from "./PunishmentPhase"
 import GameLoading from "@/app/loading"
 import Error from "@/app/error"
 
-const Ekni3niSection = () => {
+interface Ekni3niSectionProps {
+  players: PartyPlayer[]
+}
+
+const Ekni3niSection = ({ players }: Ekni3niSectionProps) => {
   const {
     chooseSeller,
     contentReady,
     assignSeller,
     finishSelling,
     phase,
-    players,
     reset,
     result,
     finishVoting,
@@ -28,9 +32,19 @@ const Ekni3niSection = () => {
     punish,
     changePunish,
     success,
-  } = useSell()
+  } = useSell(players)
 
   if (players.length === 0) return <Error />
+
+  if (players.length < 2) {
+    return (
+      <Error
+        title="لازم تضيف لاعب على الأقل"
+        message="لعبة إقنعني تحتاج لاعبين اثنين على الأقل عشان يبدأ التصويت واللعبة."
+        retryLabel="عدّل الشلّة"
+      />
+    );
+  }
 
   if (!contentReady || !sellingPoint || !punish) {
     return <GameLoading />

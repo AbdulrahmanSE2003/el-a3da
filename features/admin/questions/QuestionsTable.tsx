@@ -12,7 +12,8 @@ import {
 } from "../components/table"
 import { CategoryBadge } from "../components/category-badge"
 import { formatNumber } from "../lib/format"
-import type { ContentSetMeta, QuestionRow } from "../lib/types"
+import type { QuestionRow } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 import { cn } from "@/lib/utils"
 
 interface QuestionsTableProps {

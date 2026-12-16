@@ -21,7 +21,8 @@ import {
   getCategoryLabel,
   getCategoryOptions,
 } from "../lib/question-categories"
-import type { CategoryCount, ContentSetMeta } from "../lib/types"
+import type { CategoryCount } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 interface QuestionBulkDialogProps {
   setMeta: ContentSetMeta

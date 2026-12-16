@@ -10,7 +10,7 @@ import type {
   ContentSetRow,
   QuestionRow,
 } from "../lib/types"
-import { getSetMeta } from "../lib/content-sets"
+import { getSetMeta } from "@/lib/content/registry"
 import { PageHeader } from "./page-header"
 import QuestionsTabs from "../questions/QuestionsTabs"
 import { QuestionsFilters } from "../questions/QuestionsFilters"

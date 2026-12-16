@@ -4,6 +4,7 @@ import { useState } from "react"
 
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
 import { restartGame } from "@/games/amir-el-zalam"
+import type { PartyPlayer } from "@/store/party-store"
 
 import RoleReveal from "./RoleReveal"
 import RoleSetup from "./RoleSetup"
@@ -17,11 +18,15 @@ import GameFinished from "./GameFinished"
 import EliminationResult from "./EliminationResult"
 import ReadyPhase from "./ReadyPhase"
 
-const AmirElZalam = () => {
+interface AmirElZalamProps {
+  players: PartyPlayer[]
+}
+
+const AmirElZalam = ({ players }: AmirElZalamProps) => {
   const [game, setGame] = useState<AmirGameState | null>(null)
 
   if (!game) {
-    return <RoleSetup onStart={setGame} />
+    return <RoleSetup onStart={setGame} players={players} />
   }
 
   switch (game.phase) {

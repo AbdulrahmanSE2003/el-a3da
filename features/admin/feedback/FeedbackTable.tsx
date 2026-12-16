@@ -12,7 +12,7 @@ import {
   Tag,
 } from "../components/table"
 import { formatDateTime, formatNumber } from "../lib/format"
-import { getSetMeta } from "../lib/content-sets"
+import { getSetMeta } from "@/lib/content/registry"
 import {
   FEEDBACK_PRIORITY_LABELS,
   FEEDBACK_STATUS_LABELS,

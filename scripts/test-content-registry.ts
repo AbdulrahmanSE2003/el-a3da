@@ -13,7 +13,7 @@ import {
   isContentSetId,
   parseContentVersionsResponse,
 } from "@/lib/content/types"
-import { CONTENT_SETS, getSetMeta } from "@/features/admin/lib/content-sets"
+import { CONTENT_SETS, getSetMeta } from "@/lib/content/registry"
 import { getSetColor } from "@/features/admin/constants"
 import { validateQuestionDraft } from "@/features/admin/lib/question-form"
 import { FEEDBACK_SET_OPTIONS } from "@/features/feedback/lib/feedback"

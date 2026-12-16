@@ -1,3 +1,11 @@
+/**
+ * Rate limiting للطلبات على الخادم.
+ *
+ * الحالة الحالية: buckets في الذاكرة (process-local). هذا كافٍ لو التطبيق
+ * شغّال على instance واحد فقط (الـ repo ما فيه أي إعداد نشر متعدد instances).
+ * لو نُشر على بيئة multi-instance لاحقًا، حاول استبدل الـ Map بهذا:
+ * Redis أو خادم تخزين مشترك (مثل Upstash/Neon SQL).
+ */
 import "server-only"
 
 interface RateLimitBucket {

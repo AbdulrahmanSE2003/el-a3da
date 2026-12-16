@@ -20,7 +20,7 @@ import {
   type QuestionFieldErrors,
 } from "../lib/question-form"
 import { getCategoryLabel } from "../lib/question-categories"
-import type { ContentSetMeta } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 /** قيمة داخلية لخيار "بدون فئة" لأن Radix Select مابيسمحش بقيمة فاضية. */
 const NO_CATEGORY_VALUE = "__none__"

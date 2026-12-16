@@ -1,4 +1,4 @@
-import type { ContentSetMeta } from "./types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 import { formatCategoryOption, getCategoryOptions } from "./question-categories"
 
 /**

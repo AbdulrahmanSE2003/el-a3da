@@ -8,7 +8,7 @@ import {
   getCategoryOptions,
   type CategoryOption,
 } from "./question-categories"
-import type { ContentSetMeta } from "./types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 /**
  * منطق الـbulk add النقي (بدون DB أو React):

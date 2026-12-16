@@ -3,16 +3,19 @@
 import { useEffect } from "react"
 import { useRouter } from "next/navigation"
 
-import RootHeader from "@/components/layout/RootHeader"
 import Spinner from "@/components/ui/Spinner"
+import type { PartyPlayer } from "@/store/party-store"
 import { useSheikh } from "@/hooks/use-sheikh"
 import { useSound } from "@/lib/sounds"
 import { RevealedPhase } from "./RevealedPhase"
 import { QuestionsPhase } from "./QuestionsPhase"
 
-export default function SheikhSection() {
+interface SheikhSectionProps {
+  players: PartyPlayer[]
+}
+
+export default function SheikhSection({ players }: SheikhSectionProps) {
   const {
-    players,
     sheikh,
     phase,
     currentQuestion,
@@ -20,14 +23,14 @@ export default function SheikhSection() {
     startQuestions,
     nextQuestion,
     reset,
-  } = useSheikh()
+  } = useSheikh(players)
 
   const { play } = useSound()
   const router = useRouter()
 
   useEffect(() => {
     if (players.length === 0) {
-      router.replace("/players")
+      router.replace("/platform/players?redirect=/platform/sheikh")
     }
   }, [players.length, router])
 

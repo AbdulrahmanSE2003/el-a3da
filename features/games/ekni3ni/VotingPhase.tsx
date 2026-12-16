@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ThumbsUp, ThumbsDown, Users } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -23,24 +23,29 @@ export function VotingPhase({
 
   const [currentIndex, setCurrentIndex] = useState(0)
   const [votes, setVotes] = useState({ convinced: 0, unconvinced: 0 })
+  // Indexes of the voters that already cast a vote. Unlike a boolean lock
+  // released by an effect, this blocks any repeat click for the current
+  // voter immediately, and never drops clicks for the next voter.
+  const votedRef = useRef<Set<number>>(new Set())
 
   const currentVoter = voters[currentIndex]
 
   const castVote = (convinced: boolean) => {
-    play("uiClick")
-    const nextVotes = {
-      convinced: votes.convinced + (convinced ? 1 : 0),
-      unconvinced: votes.unconvinced + (convinced ? 0 : 1),
-    }
+    if (votedRef.current.has(currentIndex)) return
 
-    setVotes(nextVotes)
+    votedRef.current.add(currentIndex)
+    play("uiClick")
+
+    const nextConvinced = votes.convinced + (convinced ? 1 : 0)
+    const nextUnconvinced = votes.unconvinced + (convinced ? 0 : 1)
+
+    setVotes({ convinced: nextConvinced, unconvinced: nextUnconvinced })
 
     if (currentIndex + 1 >= voters.length) {
-      onComplete(nextVotes)
-      return
+      onComplete({ convinced: nextConvinced, unconvinced: nextUnconvinced })
+    } else {
+      setCurrentIndex((prev) => prev + 1)
     }
-
-    setCurrentIndex((prev) => prev + 1)
   }
 
   if (!currentVoter) {

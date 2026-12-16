@@ -3,7 +3,7 @@ import "server-only"
 import { connection } from "next/server"
 import { requireAdmin } from "./auth"
 import { getSql } from "./db"
-import { isContentSetId } from "../lib/content-sets"
+import { isContentSetId } from "@/lib/content/registry"
 import type { ContentSetId } from "../lib/types"
 import {
   isFeedbackPriority,

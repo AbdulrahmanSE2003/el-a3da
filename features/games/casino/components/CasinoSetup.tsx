@@ -3,7 +3,6 @@
 import { useMemo, useState } from "react"
 import Link from "next/link"
 import {
-  ArrowLeft,
   Minus,
   PencilLine,
   Play,
@@ -13,7 +12,7 @@ import {
   Users,
 } from "lucide-react"
 
-import { usePartyStore } from "@/store/party-store"
+import type { PartyPlayer } from "@/store/party-store"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -33,14 +32,13 @@ const clampScore = (value: number) => {
   return Math.min(MAX_WINNING_SCORE, Math.round(value))
 }
 
-const CasinoSetup = ({
-  onStart,
-  ready,
-}: {
+interface CasinoSetupProps {
   onStart: (winningScore: number) => void
   ready: boolean
-}) => {
-  const { players } = usePartyStore()
+  players: PartyPlayer[]
+}
+
+const CasinoSetup = ({ onStart, ready, players }: CasinoSetupProps) => {
   const sound = useOptionalSound()
 
   const [winningScore, setWinningScore] = useState<number>(10)

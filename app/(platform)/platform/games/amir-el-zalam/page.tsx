@@ -21,7 +21,7 @@ export default function AmirElZalamPage() {
 
       <ScreenHeader label="أمير الظلام" href="/platform/games/" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
-        <AmirElZalam />
+        <AmirElZalam players={players} />
       </div>
     </main>
   )

@@ -5,7 +5,8 @@ import { AlertTriangleIcon, Trash2Icon } from "lucide-react"
 import { AppDialog } from "@/components/ui/AppDialog"
 import { Button } from "@/components/ui/button"
 import { deleteQuestionAction } from "../server/question-actions"
-import type { ContentSetMeta, QuestionRow } from "../lib/types"
+import type { QuestionRow } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 interface QuestionDeleteDialogProps {
   question: QuestionRow

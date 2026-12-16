@@ -3,7 +3,7 @@ import "server-only"
 import { connection } from "next/server"
 import { requireAdmin } from "./auth"
 import { getSql } from "./db"
-import { CONTENT_SETS, getSetMeta, isContentSetId } from "../lib/content-sets"
+import { CONTENT_SETS, getSetMeta, isContentSetId } from "@/lib/content/registry"
 import type {
   CategoryCount,
   ContentSetId,

@@ -9,7 +9,7 @@ import {
   softDeleteQuestionRecord,
   updateQuestionRecord,
 } from "./question-mutations"
-import { getSetMeta, isContentSetId } from "../lib/content-sets"
+import { getSetMeta, isContentSetId } from "@/lib/content/registry"
 import {
   validateBulkPayload,
   type QuestionBulkResult,

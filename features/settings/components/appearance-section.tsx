@@ -7,11 +7,11 @@ import { useOptionalSound } from "@/lib/sounds"
 import {
   QA3DA_ACCENT_THEME_META,
   QA3DA_ACCENT_THEMES,
+  THEME_STYLES,
   type Qa3daAccentTheme,
 } from "@/lib/qa3da-theme"
 import { cn } from "@/lib/utils"
 import { labels } from "@/packages/design-tokens/src"
-import { THEME_STYLES } from "../constants"
 
 function AppearanceSection() {
   const { theme, setTheme, mounted } = useQa3daTheme()

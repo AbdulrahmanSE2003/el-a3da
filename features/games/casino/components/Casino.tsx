@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react"
 import { useContentSet } from "@/lib/content/use-content-set"
 import { createContentDeck, type ContentDeck } from "@/lib/create-content-deck"
 import type { ContentQuestion } from "@/lib/content/types"
-import { usePartyStore } from "@/store/party-store"
+import type { PartyPlayer } from "@/store/party-store"
 import {
   changePlayerScore,
   createGame,
@@ -19,16 +19,15 @@ import CasinoResult from "./CasinoResult"
 import CasinoSetup from "./CasinoSetup"
 import { useSound } from "@/lib/sounds"
 
-const Casino = () => {
-  const players = usePartyStore((state) => state.players)
+interface CasinoProps {
+  players: PartyPlayer[]
+}
 
+const Casino = ({ players }: CasinoProps) => {
   // محتوى الجلسة: بيتحلّ مرة واحدة قبل بداية اللعب. أي مزامنة بعد كده
   // بتكتب في الكاش بس وبتظهر في الجلسة اللي بعدها.
   const { snapshot, ready } = useContentSet("casino")
-  const {
-    settings: { enabled },
-    play,
-  } = useSound()
+  const { play } = useSound()
 
   const [game, setGame] = useState<CasinoGame | null>(null)
   const deckRef = useRef<ContentDeck<ContentQuestion> | null>(null)
@@ -78,13 +77,13 @@ const Casino = () => {
     if (previousPhase === null) return
     if (previousPhase === game.phase) return
 
-    if (game.phase === "finished" || enabled) {
+    if (game.phase === "finished") {
       play("victory")
     }
-  }, [game, play, enabled])
+  }, [game, play])
 
   if (!game) {
-    return <CasinoSetup ready={ready} onStart={handleStart} />
+    return <CasinoSetup ready={ready} onStart={handleStart} players={players} />
   }
 
   switch (game.phase) {

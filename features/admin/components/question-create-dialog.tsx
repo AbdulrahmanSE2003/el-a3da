@@ -10,7 +10,8 @@ import {
   type QuestionField,
   type QuestionFieldErrors,
 } from "../lib/question-form"
-import type { CategoryCount, ContentSetMeta } from "../lib/types"
+import type { CategoryCount } from "../lib/types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 import { getCategoryValues } from "../lib/question-categories"
 import { QuestionFormFields } from "./question-form-fields"
 

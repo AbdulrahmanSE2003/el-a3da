@@ -5,7 +5,7 @@ import { CalendarClockIcon, ImageIcon, MailIcon } from "lucide-react"
 import { AppDialog } from "@/components/ui/AppDialog"
 import { Button } from "@/components/ui/button"
 import { formatDateTime, formatNumber } from "../lib/format"
-import { getSetMeta } from "../lib/content-sets"
+import { getSetMeta } from "@/lib/content/registry"
 import {
   FEEDBACK_PRIORITY_LABELS,
   FEEDBACK_STATUS_LABELS,

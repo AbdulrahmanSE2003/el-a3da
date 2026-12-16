@@ -1,5 +1,5 @@
 import { bombCategories, isBombCategory } from "@/games/bomb/constants"
-import type { ContentSetMeta } from "./types"
+import type { ContentSetMeta } from "@/lib/content/registry"
 
 /**
  * الفئات المشتركة بين الإضافة الفردية والـbulk.

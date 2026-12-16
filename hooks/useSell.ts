@@ -5,7 +5,7 @@ import {
 import { useContentSet } from '@/lib/content/use-content-set';
 import type { ContentQuestion } from '@/lib/content/types';
 import { createContentDeck } from '@/lib/create-content-deck';
-import { PartyPlayer, usePartyStore } from '@/store/party-store';
+import type { PartyPlayer } from '@/store/party-store';
 import { useEffect, useRef, useState } from 'react';
 
 type SellPhases = 'idle' | 'revealed' | 'assign' | 'sell' | 'voting' | 'result' | 'punishment';
@@ -14,6 +14,9 @@ interface SellResult {
   convinced: number;
   unconvinced: number;
 }
+
+/** أقل عدد لاعبين لازم يبدأ بيه اللعب (البائع + مصوّت واحد على الأقل). */
+const MIN_PLAYERS = 2;
 
 /**
  * يستبعد نقاط البيع اللي محتاجة مصوّتين أكتر من اللاعبين المتاحين.
@@ -30,8 +33,7 @@ function eligibleSellPoints(
   return eligible.length > 0 ? eligible : questions;
 }
 
-export function useSell() {
-  const players = usePartyStore((state) => state.players);
+export function useSell(players: PartyPlayer[]) {
 
   const { snapshot, ready } = useContentSet('sell');
   const { snapshot: punishSnapshot, ready: punishReady } = useContentSet('punishments');
@@ -68,7 +70,7 @@ export function useSell() {
   const seller = players.find((player) => player.id === sellId);
 
   const chooseSeller = (player?: PartyPlayer) => {
-    if (players.length === 0) return;
+    if (players.length < MIN_PLAYERS) return;
     const chosen = player ?? players[Math.floor(Math.random() * players.length)];
     setSellId(chosen.id);
     setPhase('revealed');

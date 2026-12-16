@@ -4,38 +4,6 @@ import type { ContentSetId } from "@/lib/content/types"
 
 export type { ContentSetId }
 
-/* ------------------------------------------------------------------ */
-/* Content sets                                                        */
-/* ------------------------------------------------------------------ */
-
-/**
- * معرّفات مجموعات المحتوى بقت data-driven: أي ID صالح في `content_sets`
- * بيتعرض في الداشبورد والـ API من غير تعديل في الكود. الـ metadata هنا
- * للوصف والحقول الخاصة بالمجموعات المعروفة فقط.
- */
-
-/**
- * وصْف ثابت للمجموعة (اسم، stamp، ملف المصدر، الحقول الاختيارية).
- * الأرقام والنسخ بتيجي من قاعدة البيانات، مش من هنا.
- */
-export interface ContentSetMeta {
-  id: ContentSetId
-  title: string
-  stamp: string
-  sourceFile: string
-  /** هل المجموعة مربوطة بصفحة/لعبة في التطبيق؟ */
-  isUsed: boolean
-  hasCorrectAnswer: boolean
-  /** زاد القعدة بس — الفئة اختيارية (نص حر لكل كارت) */
-  hasOptionalCategory: boolean
-  hasBadgeLabel: boolean
-  /**
-   * قيم الفئة المسموح بها للمجموعات اللي فئتها enum فعليًا (زي القنبلة).
-   * لو undefined، الفئة نص حر.
-   */
-  categoryOptions?: readonly string[]
-}
-
 /** صف مجموعة محتوى بعد دمجه مع إحصائيات `questions`. */
 export interface ContentSetRow {
   id: ContentSetId

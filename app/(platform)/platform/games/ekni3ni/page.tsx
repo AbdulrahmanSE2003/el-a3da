@@ -21,7 +21,7 @@ export default function Ekni3niPage() {
 
       <ScreenHeader label="اقنعني" href="/platform/games" />
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col gap-3 px-5 py-6">
-        <Ekni3niSection />
+        <Ekni3niSection players={players} />
       </div>
     </main>
   )

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import Image from "next/image"
+import { ShieldCheck, UserCheck } from "lucide-react"
 
 import { revealNextPlayer } from "@/games/amir-el-zalam"
 import type { AmirGameState } from "@/games/amir-el-zalam/types"
@@ -45,6 +46,7 @@ const RoleReveal = ({
   roleImages = DEFAULT_ROLE_IMAGES,
   coverImage = DEFAULT_COVER_IMAGE,
 }: RoleRevealProps) => {
+  const [isIdentityConfirmed, setIsIdentityConfirmed] = useState(false)
   const [flipped, setFlipped] = useState(false)
   const [hasSeenOnce, setHasSeenOnce] = useState(false)
   const [isAdvancing, setIsAdvancing] = useState(false)
@@ -60,6 +62,7 @@ const RoleReveal = ({
   const player = game.players[game.currentRevealIndex]
 
   useEffect(() => {
+    setIsIdentityConfirmed(false)
     setFlipped(false)
     setHasSeenOnce(false)
     setIsAdvancing(false)
@@ -81,15 +84,21 @@ const RoleReveal = ({
   const frontImageSrc = roleImages[player.role]
   const isLastPlayer = game.currentRevealIndex >= game.players.length - 1
 
+  const handleConfirmIdentity = () => {
+    if (isAdvancing || isIdentityConfirmed) return
+    sound?.play("uiClick")
+    setIsIdentityConfirmed(true)
+  }
+
   const revealCard = () => {
-    if (isAdvancing) return
+    if (!isIdentityConfirmed || isAdvancing) return
     setFlipped(true)
     sound?.play("flip")
     setHasSeenOnce(true)
   }
 
   const hideCard = () => {
-    if (isAdvancing) return
+    if (!isIdentityConfirmed || isAdvancing) return
     sound?.play("flip")
     setFlipped(false)
   }
@@ -112,6 +121,7 @@ const RoleReveal = ({
     timeoutRef.current = window.setTimeout(
       () => {
         timeoutRef.current = null
+        setIsIdentityConfirmed(false)
         latestOnChangeRef.current(revealNextPlayer(latestGameRef.current))
         setIsAdvancing(false)
       },
@@ -128,14 +138,18 @@ const RoleReveal = ({
             ROLE REVEAL
           </span>
           <span className="rounded-full border border-ink/15 bg-paper-warm px-2.5 py-0.5 font-mono text-xs font-bold text-ink tabular-nums">
-            {game.currentRevealIndex + 1} / {game.players.length}
+            {`${game.currentRevealIndex + 1} / ${game.players.length}`}
           </span>
         </div>
 
         <div className="mt-3">
-          <p className="text-xs font-semibold text-ink-soft">دورك يا</p>
+          <p className="text-xs font-semibold text-ink-soft">
+            {isIdentityConfirmed ? "دورك يا" : "تأكيد هوية اللاعب"}
+          </p>
           <h1 className="mt-1.5 text-3xl font-black tracking-tight text-ink">
-            اضغط لكشف الكارت يا {player.name}
+            {isIdentityConfirmed
+              ? `اضغط لكشف الكارت يا ${player.name}`
+              : player.name}
           </h1>
         </div>
 
@@ -157,55 +171,93 @@ const RoleReveal = ({
         </div>
       </div>
 
-      {/* 3D Flip Card Stage */}
-      <div className="mx-auto w-full max-w-[350px] [perspective:1100px]">
-        <div
-          role="button"
-          tabIndex={0}
-          onClick={() => (flipped ? hideCard() : revealCard())}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") {
-              e.preventDefault()
-              flipped ? hideCard() : revealCard()
-            }
-          }}
-          aria-label={
-            flipped
-              ? `إخفاء كارت ${player.name}`
-              : `كشف كارت الدور لـ ${player.name}`
-          }
-          className={cn(
-            "relative aspect-3/4 w-full cursor-pointer rounded-2xl transition-transform duration-500 will-change-transform [transform-style:preserve-3d]",
-            flipped && "[transform:rotateY(180deg)]"
-          )}
-        >
-          {/* Cover / Back Face */}
-          <div className="absolute inset-0 overflow-hidden rounded-[14px] [backface-visibility:hidden]">
-            <Image
-              fill
-              src={coverImage}
-              alt="غلاف كارت الدور"
-              className="h-full w-full object-cover select-none"
-              draggable={false}
-            />
-          </div>
+      {/* Stage: Identity Gate vs. 3D Flip Card */}
+      {!isIdentityConfirmed ? (
+        <div className="mx-auto aspect-3/4 w-full max-w-[350px]">
+          <div className="relative h-full w-full">
+            <div className="absolute inset-0 translate-x-1 translate-y-1 rounded-2xl bg-ink" />
+            <div className="relative flex h-full w-full flex-col items-center justify-between rounded-2xl border-2 border-ink bg-paper-warm p-6">
+              <div className="flex items-center gap-1.5 rounded-full border border-copper/40 bg-copper/15 px-3 py-1">
+                <ShieldCheck className="h-3.5 w-3.5 text-copper" />
+                <span className="text-xs font-extrabold text-copper">
+                  دور سري
+                </span>
+              </div>
 
-          {/* Revealed Role Image Face */}
-          <div className="absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-[14px] [backface-visibility:hidden]">
-            <Image
-              fill
-              src={frontImageSrc}
-              alt={`كارت دور ${roleLabel}`}
-              className="h-full w-full object-cover select-none"
-              draggable={false}
-            />
+              <div className="flex w-full flex-col items-center gap-2.5">
+                <p className="text-center text-xs font-bold text-ink-soft">
+                  الجهاز الآن مع مين؟
+                </p>
+                <p className="w-full truncate text-center text-3xl font-black tracking-tight text-ink">
+                  {player.name}
+                </p>
+                <p className="max-w-[240px] text-center text-xs leading-5 font-medium text-ink-soft">
+                  تأكد إن مفيش حد بيبص على الشاشة قبل ما تأكد إنك {player.name}.
+                </p>
+              </div>
+
+              <Button
+                type="button"
+                onClick={handleConfirmIdentity}
+                disabled={isAdvancing}
+                className="w-full gap-2 rounded-xl py-4 font-extrabold"
+              >
+                <UserCheck className="h-4 w-4" />
+                <span>{`أنا ${player.name} — أظهر الكارت`}</span>
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      ) : (
+        <div className="mx-auto w-full max-w-[350px] [perspective:1100px]">
+          <div
+            role="button"
+            tabIndex={0}
+            onClick={() => (flipped ? hideCard() : revealCard())}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault()
+                flipped ? hideCard() : revealCard()
+              }
+            }}
+            aria-label={
+              flipped
+                ? `إخفاء كارت ${player.name}`
+                : `كشف كارت الدور لـ ${player.name}`
+            }
+            className={cn(
+              "relative aspect-3/4 w-full cursor-pointer rounded-2xl transition-transform duration-500 will-change-transform [transform-style:preserve-3d]",
+              flipped && "[transform:rotateY(180deg)]"
+            )}
+          >
+            {/* Cover / Back Face */}
+            <div className="absolute inset-0 overflow-hidden rounded-[14px] [backface-visibility:hidden]">
+              <Image
+                fill
+                src={coverImage}
+                alt="غلاف كارت الدور"
+                className="h-full w-full object-cover select-none"
+                draggable={false}
+              />
+            </div>
+
+            {/* Revealed Role Image Face */}
+            <div className="absolute inset-0 [transform:rotateY(180deg)] overflow-hidden rounded-[14px] [backface-visibility:hidden]">
+              <Image
+                fill
+                src={frontImageSrc}
+                alt={`كارت دور ${roleLabel}`}
+                className="h-full w-full object-cover select-none"
+                draggable={false}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Next Player Control */}
       <div className="flex flex-col gap-2.5">
-        {hasSeenOnce && !isAdvancing && (
+        {isIdentityConfirmed && hasSeenOnce && !isAdvancing && (
           <Button
             type="button"
             variant="secondary"

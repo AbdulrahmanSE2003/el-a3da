@@ -1,6 +1,6 @@
 import "server-only"
 
-import { getSetMeta, isContentSetId } from "../lib/content-sets"
+import { getSetMeta, isContentSetId } from "@/lib/content/registry"
 import { getCategoryValues } from "../lib/question-categories"
 import type { ContentSetId } from "../lib/types"
 import {

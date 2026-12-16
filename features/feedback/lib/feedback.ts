@@ -1,5 +1,5 @@
-import { CONTENT_SETS, isContentSetId } from "@/features/admin/lib/content-sets"
-import type { ContentSetId } from "@/features/admin/lib/types"
+import { CONTENT_SETS, isContentSetId } from "@/lib/content/registry"
+import type { ContentSetId } from "@/lib/content/types"
 
 /* ------------------------------------------------------------------ */
 /* Shared feedback constants                                           */

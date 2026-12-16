@@ -223,8 +223,14 @@ let remoteSets: Record<string, FakeSet> = {}
 let versionRequestCount = 0
 let setRequestCount = 0
 let failNetwork = false
+let setDelays: Record<string, number> = {}
+let inFlightSetDownloads = 0
+let maxInFlightSetDownloads = 0
 /** عدد ردود 503 المؤقتة المطلوب إرجاعها قبل النجاح، لكل مجموعة. */
 let transientPlan: Record<string, number> = {}
+
+const sleep = (ms: number) =>
+  new Promise<void>((resolve) => setTimeout(resolve, ms))
 
 function installFetch() {
   globalThis.fetch = (async (input: RequestInfo | URL) => {
@@ -246,13 +252,20 @@ function installFetch() {
     if (match) {
       setRequestCount++
       const id = match[1]
-      if (transientPlan[id] > 0) {
-        transientPlan[id]--
-        return jsonResponse({ error: "service unavailable" }, 503)
+      inFlightSetDownloads++
+      maxInFlightSetDownloads = Math.max(maxInFlightSetDownloads, inFlightSetDownloads)
+      try {
+        if (transientPlan[id] > 0) {
+          transientPlan[id]--
+          return jsonResponse({ error: "service unavailable" }, 503)
+        }
+        const set = remoteSets[id]
+        if (!set) return jsonResponse({ error: "not found" }, 404)
+        if (setDelays[id]) await sleep(setDelays[id])
+        return jsonResponse(set)
+      } finally {
+        inFlightSetDownloads--
       }
-      const set = remoteSets[id]
-      if (!set) return jsonResponse({ error: "not found" }, 404)
-      return jsonResponse(set)
     }
 
     return jsonResponse({ error: "unexpected" }, 404)
@@ -320,6 +333,7 @@ function resetRemote(
   setRequestCount = 0
   failNetwork = false
   transientPlan = {}
+  setDelays = {}
 }
 
 async function resetDatabase() {
@@ -369,6 +383,7 @@ async function main() {
   console.log("\n1) Fresh install with no cache loads and caches all sets")
   await resetDatabase()
   resetRemote(versions, counts)
+  setDelays = Object.fromEntries(SET_IDS.map((id) => [id, 25]))
   sync.resetContentSyncState()
   let result = await sync.syncContent({ force: true })
   check("sync reported ok", result.ok, JSON.stringify(result.sets))
@@ -393,6 +408,11 @@ async function main() {
     "downloaded exactly six sets",
     setRequestCount === 6,
     `got ${setRequestCount}`
+  )
+  check(
+    "max concurrent set downloads is bounded (>1, <=4)",
+    maxInFlightSetDownloads > 1 && maxInFlightSetDownloads <= 4,
+    `max=${maxInFlightSetDownloads}`
   )
 
   console.log("\n2) Second sync with unchanged versions downloads nothing")

@@ -2,15 +2,14 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useRouter } from "next/navigation"
-import { Player, usePartyStore } from "@/store/party-store"
+import type { Player, PartyPlayer } from "@/store/party-store"
 import { createContentDeck } from "@/lib/create-content-deck"
 import { useContentSet } from "@/lib/content/use-content-set"
 
 export type SheikhPhase = "idle" | "revealed" | "questions"
 
-export function useSheikh() {
+export function useSheikh(players: PartyPlayer[]) {
   const router = useRouter()
-  const players = usePartyStore((state) => state.players)
 
   // محتوى الجلسة: بنحلّه مرة واحدة ونفضل عليه طول الجلسة. أي مزامنة في
   // الخلفية بتحصل بعد كده مش بتلمسه.

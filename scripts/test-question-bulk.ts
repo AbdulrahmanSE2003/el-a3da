@@ -18,7 +18,7 @@ import {
   parseBulkJson,
   validateBulkPayload,
 } from "@/features/admin/lib/question-bulk"
-import { getSetMeta } from "@/features/admin/lib/content-sets"
+import { getSetMeta } from "@/lib/content/registry"
 import {
   getCategoryLabel,
   getCategoryValues,
