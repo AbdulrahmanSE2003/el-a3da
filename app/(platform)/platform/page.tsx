@@ -6,6 +6,7 @@ import { activities } from "@/lib/constants"
 import { ChangelogModal } from "@/features/home/components/ChangeLogModal"
 import BackgroundAtmosphere from "@/components/atmosphere/BackgroundAtmosphere"
 import { DownloadModal } from "@/components/ui/DownloadModal"
+import { AccountButton } from "@/features/auth/components/account-button"
 
 const page = () => {
   return (
@@ -14,9 +15,10 @@ const page = () => {
       <BackgroundAtmosphere />
 
       <div className="relative z-10 mx-auto flex w-full max-w-xl flex-col">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-3">
           <Hero />
-          <div className={`flex items-center gap-3`}>
+          <div className="flex items-center gap-2 sm:gap-3">
+            <AccountButton />
             <DownloadModal />
             <ChangelogModal />
             {/* NOTE Commented now untill we finish update platform provide better guide */}

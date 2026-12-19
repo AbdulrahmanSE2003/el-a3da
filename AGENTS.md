@@ -1,3 +1,11 @@
+## Project-specific guidance
+
+Use the guides in `docs/ai-instructions/` as the primary reference for this repository. They take precedence over shared React and Next.js guides when conventions differ.
+
+- Read `docs/ai-instructions/project-overview.md` before planning changes to understand the project and its conventions.
+- Consult `docs/ai-instructions/architecture.md` before making architectural decisions. If it is empty, follow the project overview and existing code patterns.
+- Follow `docs/ai-instructions/component-structure-rules.md` when creating or modifying React components.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

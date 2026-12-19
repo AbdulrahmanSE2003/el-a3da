@@ -10,7 +10,8 @@
     "lint": "eslint",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
-    "test": "pnpm test:bomb && pnpm test:casino && pnpm test:registry && pnpm test:bulk && pnpm content:test && pnpm content:verify:test",
+    "test": "pnpm test:bomb && pnpm test:casino && pnpm test:registry && pnpm test:auth && pnpm test:bulk && pnpm content:test && pnpm content:verify:test",
+    "test:auth": "node --conditions=react-server --import tsx scripts/test-player-auth.ts && node --import tsx scripts/test-auth-session.ts && node --import tsx scripts/test-auth-signin.ts && node --import tsx scripts/test-auth-operations.ts",
     "test:bulk": "node --import tsx scripts/test-question-bulk.ts",
     "test:bulk:db": "node --conditions=react-server --import tsx scripts/test-question-bulk-db.ts",
     "content:ids": "tsx scripts/content-ids.ts",
@@ -66,6 +67,6 @@
     "typescript": "^5"
   },
   "engines": {
-    "node": ">=20.9.0"
+    "node": ">=20.19.0"
   }
 }

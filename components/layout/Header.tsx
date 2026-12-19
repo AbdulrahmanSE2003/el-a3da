@@ -1,9 +1,8 @@
 "use client"
 
 import { ArrowRight, Moon, Sun, Volume2, VolumeX } from "lucide-react"
-
 import Link from "next/link"
-
+import { AccountButton } from "@/features/auth/components/account-button"
 import { useTheme } from "next-themes"
 import { useMounted } from "@/hooks/use-mounted"
 import { useSound } from "@/lib/sounds"
@@ -42,7 +41,7 @@ const Header = ({
 
   return (
     <header className="relative z-10 w-full max-w-xl">
-      <div className="flex items-center justify-between border-b border-ink/10 pb-3">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-ink/10 pb-3">
         <Link
           onClick={handleClick}
           href={href || "/platform"}
@@ -52,7 +51,8 @@ const Header = ({
           <span>{linkText || "الرئيسية"}</span>
         </Link>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          <AccountButton />
           <button
             type="button"
             onClick={toggleTheme}
@@ -85,7 +85,7 @@ const Header = ({
               <span className="size-4" />
             )}
           </button>
-          <span className="rounded-md border border-copper/30 bg-copper/10 px-2.5 py-2 font-mono text-[10px] font-bold tracking-widest text-copper">
+          <span className="hidden sm:inline-block rounded-md border border-copper/30 bg-copper/10 px-2.5 py-2 font-mono text-[10px] font-bold tracking-widest text-copper">
             {stamp}
           </span>
         </div>

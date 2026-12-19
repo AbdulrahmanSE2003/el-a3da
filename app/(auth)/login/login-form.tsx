@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react"
 import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import { PasswordInput } from "@/components/ui/password-input"
 import { Label } from "@/components/ui/label"
 
 const GENERIC_ERROR = "البريد الإلكتروني أو كلمة المرور غير صحيحة."
@@ -89,10 +90,9 @@ export function LoginForm({ next }: { next: string }) {
 
       <div>
         <Label htmlFor="admin-password">كلمة المرور</Label>
-        <Input
+        <PasswordInput
           id="admin-password"
           name="password"
-          type="password"
           autoComplete="current-password"
           dir="ltr"
           required
@@ -113,7 +113,7 @@ export function LoginForm({ next }: { next: string }) {
         </p>
       )}
 
-      <Button type="submit" disabled={pending} className="w-full">
+      <Button type="submit" disabled={pending} data-auth-pending={pending} className="w-full">
         {pending ? "بيتم التحقق..." : "تسجيل الدخول"}
       </Button>
     </form>
